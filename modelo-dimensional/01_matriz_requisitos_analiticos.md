@@ -1,4 +1,4 @@
-# 01 — Matriz de Requisitos Analíticos
+# 01. Matriz de Requisitos Analíticos
 
 > Responsável: Leonor (A) · Fase 1 · Base: enunciado "Trabalho Prático" (ARMD 2026-27) e BD `MoreRhythm`
 
@@ -31,8 +31,8 @@ Legenda: **DD** = drill down · **RU** = roll up · Todas as análises incluem a
 |---|---|---|---|---|---|
 | 1 | Vendas com IVA | Semestre = 1, Ano = 2025 | Zona (cliente), Categoria | Data: Ano > Semestre · Geografia cliente: Zona · Produto: Categoria | Data, Cliente, Produto |
 | 2 | Frete alocado | Mês = fev/2025 | Cidade (cliente), Família | Geografia cliente: Cidade · Produto: Família | Data, Cliente, Produto |
-| 3 | Quantidade | Trimestre = 1, Ano = 2025 | Fornecedor, Funcionário | — (nível folha) | Data, Fornecedor, Funcionário |
-| 4 | Valor líquido, Valor IVA | Ano = 2025 | Cliente, Funcionário | — (nível folha) | Data, Cliente, Funcionário |
+| 3 | Quantidade | Trimestre = 1, Ano = 2025 | Fornecedor, Funcionário | nível folha | Data, Fornecedor, Funcionário |
+| 4 | Valor líquido, Valor IVA | Ano = 2025 | Cliente, Funcionário | nível folha | Data, Cliente, Funcionário |
 | 5 | Vendas com IVA | **Último dia do mês**, Ano = 2025 | Categoria | **DD** Categoria → Produto | Data, Produto |
 | 6 | Vendas com IVA | **Semana 6**, Ano = 2025; Zona cliente = Norte | Família | **DD** Família → Produto | Data, Cliente, Produto |
 | 7 | Quantidade | **Quadrimestre = 1**, Ano = 2025 | Cliente, Produto | **RU** Cliente → Tipo de cliente (e só até aí) | Data, Cliente, Produto |
@@ -44,10 +44,10 @@ Legenda: **DD** = drill down · **RU** = roll up · Todas as análises incluem a
 
 | Atributo | Dimensão | Análises |
 |---|---|---|
-| Semestre, Trimestre, Quadrimestre, Mês, Semana do ano, Dia, Estação, Ano | Data | 1–10 |
+| Semestre, Trimestre, Quadrimestre, Mês, Semana do ano, Dia, Estação, Ano | Data | 1 a 10 |
 | Indicador "último dia do mês" | Data | 5 |
 | Indicador "fim de semana" | Data | 10 |
-| Zona, Cidade, Cliente, Tipo de cliente | Cliente | 1, 2, 4, 6–10 |
+| Zona, Cidade, Cliente, Tipo de cliente | Cliente | 1, 2, 4, 6 a 10 |
 | Categoria, Família, Produto | Produto | 1, 2, 5, 6, 7, 8, 9, 10 |
 | Fornecedor, Zona do fornecedor | Fornecedor | 3, 10 |
 | Funcionário | Funcionário | 3, 4 |

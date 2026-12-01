@@ -192,7 +192,7 @@ Os dois pares novos não são visíveis por igualdade exata. Os contribuintes di
 | 8 e 22 | NIF | `365564344` | `365564434` |
 | 8 e 22 | Nome | Luz e Som, lda | Luz e Som Lda. |
 | 8 e 22 | Morada | Rua Almirante Pinheiro de Azevedo | R. Almirante Pinheiro Azevedo |
-| 10 e 18 | — | sem divergências | — |
+| 10 e 18 | | sem divergências | |
 
 A diferença de NIF é a única divergência que muda a identificação do cliente e não pode ser resolvida com os dados disponíveis.
 
@@ -340,4 +340,4 @@ Os resultados anteriores justificam as regras de carregamento documentadas em
 - contactos e atributos descritivos ausentes podem usar `NULL` ou membro `Desconhecido`, mas nunca substituem chaves ou medidas inválidas;
 - a comparação financeira usa tolerância de `0,01` e preserva os valores originais.
 
-Assim, o profiling deixa de ser apenas inventário de anomalias e passa a justificar diretamente as regras R01–R10, as estruturas de rejeição e o critério de exclusão do Data Mart.
+Assim, o profiling deixa de ser apenas inventário de anomalias e passa a justificar diretamente as regras R01 a R10, as estruturas de rejeição e o critério de exclusão do Data Mart.

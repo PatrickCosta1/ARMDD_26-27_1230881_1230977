@@ -1,4 +1,4 @@
-# 07 — Data Mart físico: instalação, validação e testes
+# 07. Data Mart físico: instalação, validação e testes
 
 > Responsável: Leonor (A) · Fase 2 · Esquema dimensional executável
 
@@ -7,7 +7,7 @@
 | Ordem | Ficheiro | Função |
 |---|---|---|
 | 1 | [04_ddl_data_mart.sql](04_ddl_data_mart.sql) | Cria `MoreRhythm_DM`, dimensões, `Fact_Vendas`, índices, membros "Desconhecido" (SK −1) e as moedas EUR/GBP |
-| 2 | [05_carga_dim_data_moeda.sql](05_carga_dim_data_moeda.sql) | Popula `Dim_Data` (2020–2035, feriados nacionais, Páscoa calculada) e `Dim_Taxa_Cambio` (EUR = 1). Idempotente |
+| 2 | [05_carga_dim_data_moeda.sql](05_carga_dim_data_moeda.sql) | Popula `Dim_Data` (2020 a 2035, feriados nacionais, Páscoa calculada) e `Dim_Taxa_Cambio` (EUR = 1). Idempotente |
 | 3 | [06_testes_data_mart.sql](06_testes_data_mart.sql) | 34 testes de chaves, restrições, tipos, calendário e SCD2; os dados de teste são revertidos (`ROLLBACK`) |
 
 Exemplo de execução (SQL Server, autenticação Windows). O nome da base de dados e o intervalo de anos são parâmetros SQLCMD; nada tem caminhos absolutos:
@@ -51,7 +51,7 @@ Executados em SQL Server local, numa base de dados descartável (criada, testada
 
 | Grupo | O que valida |
 |---|---|
-| 1. `Dim_Data` | 5 845 linhas (2020–2035 + SK −1), sem lacunas; Páscoa de 2024, 2025 e 2026, Sexta-feira Santa e Corpo de Deus de 2025; 13 feriados nacionais em 2025; semana ISO (2025-02-03 a 02-09 é a semana 6 de 2025); ano ISO nas viragens de ano; 12 últimos dias de mês; 26 dias de fim de semana no 2.º trimestre; Primavera de 2025 com 93 dias; semestre, trimestre e quadrimestre |
+| 1. `Dim_Data` | 5 845 linhas (2020 a 2035 + SK −1), sem lacunas; Páscoa de 2024, 2025 e 2026, Sexta-feira Santa e Corpo de Deus de 2025; 13 feriados nacionais em 2025; semana ISO (2025-02-03 a 02-09 é a semana 6 de 2025); ano ISO nas viragens de ano; 12 últimos dias de mês; 26 dias de fim de semana no 2.º trimestre; Primavera de 2025 com 93 dias; semestre, trimestre e quadrimestre |
 | 2. Moeda | EUR e GBP existem; EUR = 1 em todos os dias; sem taxas GBP até o ETL as carregar |
 | 3. SCD2 e facto | A pesquisa por data da fatura devolve a versão certa (Centro em 15/03, Norte em 01/04); uma só versão corrente; vendas por zona histórica corretas; `SK_Data_Pagamento = −1` resolve para "Sem data" |
 | 4. Violações | São rejeitados: linha de fatura duplicada, FK inexistente, falta de taxa de câmbio no dia, taxa ≤ 0, data de fatura −1, duas versões correntes, vigência incoerente, `Data_Fim < Data_Inicio`, versão (BK, `Data_Inicio`) repetida, data repetida |

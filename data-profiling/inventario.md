@@ -47,30 +47,30 @@ O nome `suplliers` é mantido tal como existe na base de dados de origem.
 
 ### 4.1. Clientes, funcionários e geografia
 
-- **`customers`** — identifica os clientes através do número interno e contém informação fiscal, contactos, morada, zona, tipo, vendedor, condições de pagamento e segmento.
-- **`employees`** — contém os dados dos funcionários, incluindo código, nome, grupo, departamento e referência à chefia.
-- **`zones`** — associa códigos a designações de zonas geográficas.
+- `customers`: identifica os clientes através do número interno e contém informação fiscal, contactos, morada, zona, tipo, vendedor, condições de pagamento e segmento.
+- `employees`: contém os dados dos funcionários, incluindo código, nome, grupo, departamento e referência à chefia.
+- `zones`: associa códigos a designações de zonas geográficas.
 
 ### 4.2. Produtos e classificação
 
-- **`products`** — contém a referência e designação do produto, família, categoria, fornecedor, stock, stock mínimo, preços, classificação e taxa de IVA.
-- **`families`** — contém a referência, o nome e a classificação das famílias de produtos.
-- **`categories`** — contém o código e a designação de cada categoria.
+- `products`: contém a referência e designação do produto, família, categoria, fornecedor, stock, stock mínimo, preços, classificação e taxa de IVA.
+- `families`: contém a referência, o nome e a classificação das famílias de produtos.
+- `categories`: contém o código e a designação de cada categoria.
 
 ### 4.3. Vendas e faturação
 
-- **`invoices`** — contém os cabeçalhos das faturas, com data, cliente, funcionário, data de pagamento, moeda, total dos produtos, custo de expedição, valores de IVA e total final.
-- **`invoices_lines`** — contém as linhas das faturas, incluindo o identificador da fatura, produto, quantidade, preço unitário, total da linha e IVA.
+- `invoices`: contém os cabeçalhos das faturas, com data, cliente, funcionário, data de pagamento, moeda, total dos produtos, custo de expedição, valores de IVA e total final.
+- `invoices_lines`: contém as linhas das faturas, incluindo o identificador da fatura, produto, quantidade, preço unitário, total da linha e IVA.
 
 ### 4.4. Compras e fornecedores
 
-- **`suplliers`** — contém a identificação dos fornecedores, contactos, morada, zona, tipo, condições de pagamento e nacionalidade.
-- **`purchases`** — contém os cabeçalhos dos documentos de compra, com fornecedor, funcionário, zona, datas e valores monetários.
-- **`purchases_lines`** — contém as linhas dos documentos de compra, incluindo produto, quantidade, preço unitário e total da linha.
+- `suplliers`: contém a identificação dos fornecedores, contactos, morada, zona, tipo, condições de pagamento e nacionalidade.
+- `purchases`: contém os cabeçalhos dos documentos de compra, com fornecedor, funcionário, zona, datas e valores monetários.
+- `purchases_lines`: contém as linhas dos documentos de compra, incluindo produto, quantidade, preço unitário e total da linha.
 
 ### 4.5. Movimentos de stock
 
-- **`stocks_movements`** — regista os movimentos de stock por produto, com data, documento associado, quantidade, preço unitário, valor total e IVA.
+- `stocks_movements`: regista os movimentos de stock por produto, com data, documento associado, quantidade, preço unitário, valor total e IVA.
 
 ## 5. Chaves primárias
 

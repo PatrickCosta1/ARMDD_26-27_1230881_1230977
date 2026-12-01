@@ -123,7 +123,7 @@ Cada tabela `stg_<origem>` mantém as colunas de negócio da origem, sem convers
 | `source_pk` | `nvarchar(250)` | Chave primária serializada de forma estável |
 | `extraction_timestamp` | `datetime2(3)` | Instante UTC da extração |
 | `validation_status` | `varchar(20)` | `VALID`, `CORRIGIDO`, `PENDING` ou `REJECTED` |
-| `validation_rule` | `varchar(10)` | Regra R01–R11, quando aplicável |
+| `validation_rule` | `varchar(10)` | Regra R01 a R11, quando aplicável |
 | `validation_message` | `nvarchar(1000)` | Mensagem legível da validação |
 | `raw_row_hash` | `varbinary(32)` | Hash dos valores de origem, para idempotência |
 

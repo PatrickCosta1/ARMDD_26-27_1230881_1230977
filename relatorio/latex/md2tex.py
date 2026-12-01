@@ -343,7 +343,7 @@ def converter(md, base, pasta_fig):
             texto = l[nivel + 1:].strip()
             texto = re.sub(r"^(?:[A-Z]\.)?\d+(?:\.\d+)*\.?\s+", "", texto)   # numeracao propria do LaTeX
             if nivel == 1 and texto.startswith("Anexo"):
-                texto = re.sub(r"^Anexo\s+[A-Z]\s*[\u2014\u2013-]\s*", "", texto)
+                texto = re.sub(r"^Anexo\s+[A-Z]\s*[\u2014\u2013:-]\s*", "", texto)
                 if not em_anexo:
                     out.append(r"\appendix")
                     out.append(r"\titleformat{\section}{\Large\bfseries\color{azul}}{Anexo~\thesection}{0.6em}{}[\titlerule]")

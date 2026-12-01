@@ -18,7 +18,7 @@ O enunciado exige, para cada atributo, a origem, as operações de transformaç�
 
 | Atributo destino (tipo) | Origem | Transformação / limpeza | SCD |
 |---|---|---|---|
-| BK_Cliente `numeric(10,0)` | `customers.number` | `COALESCE(survivor_customer_number, number)`, juntando `stg_customers` a `stg_customer_duplicate_groups` por `source_customer_number` com `review_status = 'ACTIVE'`. Só os sobreviventes originam linhas da dimensão | — |
+| BK_Cliente `numeric(10,0)` | `customers.number` | `COALESCE(survivor_customer_number, number)`, juntando `stg_customers` a `stg_customer_duplicate_groups` por `source_customer_number` com `review_status = 'ACTIVE'`. Só os sobreviventes originam linhas da dimensão | |
 | Nome `nvarchar(55)` | `customers.name` | `limpa`; vazio → rejeitar (identificação) | 1 |
 | NIF `varchar(20)` | `customers.taxpayer_number` | Remover espaços e separadores; vazio ou só zeros → `N/D` (R02). Não entra na deteção de duplicados se `N/D` | 1 |
 | Contacto `nvarchar(30)` | `customers.contact` | `limpa` | 1 |
@@ -34,32 +34,32 @@ O enunciado exige, para cada atributo, a origem, as operações de transformaç�
 | Segmento `nvarchar(25)` | `customers.segment` | `limpa` | **2** |
 | Vendedor_Atribuido `nvarchar(30)` | `employees.name` via `customers.seller` | `seller = 0` → `NULL` (4 clientes). O hash SCD2 usa o **número** do vendedor, não o nome | **2** |
 | Dias_Pagamento `smallint` | `customers.days_pay_invoices` | Cópia | 1 |
-| *(excluído)* | `customers.BBAN` | Dado financeiro desnecessário (minimização de dados) | — |
+| *(excluído)* | `customers.BBAN` | Dado financeiro desnecessário (minimização de dados) | |
 
-**Clientes e fornecedores sem zona (R03):** não carregam na dimensão e ficam em `dqp_customers` e `dqp_suplliers`. Como uma fatura que aponta para um cliente rejeitado também é rejeitada (R08), isto não perde vendas na amostra: os clientes 2 e 20 não têm faturas. O mesmo vale para os produtos sem designação, família ou categoria (R04: `Z001` e `CORSR`, sem linhas de fatura).
+Clientes e fornecedores sem zona (R03): não carregam na dimensão e ficam em `dqp_customers` e `dqp_suplliers`. Como uma fatura que aponta para um cliente rejeitado também é rejeitada (R08), isto não perde vendas na amostra: os clientes 2 e 20 não têm faturas. O mesmo vale para os produtos sem designação, família ou categoria (R04: `Z001` e `CORSR`, sem linhas de fatura).
 
-**Clientes duplicados (R01):** os pares 10/18, 8/22 e 5/26 são consolidados num único cliente (sobreviventes 18, 8 e 5). `Dim_Cliente` tem uma linha por cliente real, com a chave de negócio do sobrevivente, e os clientes absorvidos não geram linhas próprias. Cada atributo usa o valor do sobrevivente se for válido; se for ausente ou inválido usa o valor válido do membro absorvido (por exemplo o email `coro@sapo.pt` do cliente 26 no grupo 5/26). Quando os dois valores são válidos e diferentes (NIF, nome e morada nos grupos 5/26 e 8/22), prevalece o do sobrevivente e a divergência fica em `review_note`. O mapa é persistente: uma decisão `ACTIVE` não é recalculada quando os atributos mudam e só se desfaz por revisão (`DISMISSED`).
+Clientes duplicados (R01): os pares 10/18, 8/22 e 5/26 são consolidados num único cliente (sobreviventes 18, 8 e 5). `Dim_Cliente` tem uma linha por cliente real, com a chave de negócio do sobrevivente, e os clientes absorvidos não geram linhas próprias. Cada atributo usa o valor do sobrevivente se for válido; se for ausente ou inválido usa o valor válido do membro absorvido (por exemplo o email `coro@sapo.pt` do cliente 26 no grupo 5/26). Quando os dois valores são válidos e diferentes (NIF, nome e morada nos grupos 5/26 e 8/22), prevalece o do sobrevivente e a divergência fica em `review_note`. O mapa é persistente: uma decisão `ACTIVE` não é recalculada quando os atributos mudam e só se desfaz por revisão (`DISMISSED`).
 
 ## 3. `Dim_Produto` ← `stg_products`, `stg_families`, `stg_categories`
 
 | Atributo destino (tipo) | Origem | Transformação / limpeza | SCD |
 |---|---|---|---|
-| BK_Produto `char(18)` | `products.reference` | Cópia (sem `RTRIM`, para coincidir com `invoices_lines.product`) | — |
+| BK_Produto `char(18)` | `products.reference` | Cópia (sem `RTRIM`, para coincidir com `invoices_lines.product`) | |
 | Designacao `nvarchar(60)` | `products.designation` | `limpa`; `NULL` → **produto rejeitado** (R04; 2 produtos, sem vendas) | 1 |
-| BK_Familia `varchar(18)` | `products.family` | Cópia; `NULL` → produto rejeitado (R04) | — |
+| BK_Familia `varchar(18)` | `products.family` | Cópia; `NULL` → produto rejeitado (R04) | |
 | Familia `nvarchar(60)` | `families.name` | Sem família → **produto rejeitado** (R04) | **2** |
 | Classificacao_Familia `nvarchar(20)` | `families.classification` | `limpa`; vazio → `NULL` (8 famílias) | **2** |
-| BK_Categoria `int` | `products.category` | Cópia; `NULL` → produto rejeitado (R04) | — |
+| BK_Categoria `int` | `products.category` | Cópia; `NULL` → produto rejeitado (R04) | |
 | Categoria `nvarchar(35)` | `categories.Category` | Sem categoria → **produto rejeitado** (R04) | **2** |
-| Classificacao_Produto `nvarchar(20)` | `products.classification` | `limpa`; se vazia usa `families.classification` (*fallback* da decisão 6) | **2** |
+| Classificacao_Produto `nvarchar(20)` | `products.classification` | `limpa`; se vazia usa `families.classification` (*fallback* para a classificação da família) | **2** |
 | Taxa_IVA `decimal(5,2)` | `products.vat_rate` (`numeric(2,0)`) | Cópia; `NULL` permitido (na amostra, os 2 produtos sem taxa são os rejeitados por R04) | **2** |
-| *(excluídos)* | `stock`, `minimum_stock`, `current_sell_price`, `last_cost_price` | Semi-aditivos ou variáveis; o preço real está no facto | — |
+| *(excluídos)* | `stock`, `minimum_stock`, `current_sell_price`, `last_cost_price` | Semi-aditivos ou variáveis; o preço real está no facto | |
 
 ## 4. `Dim_Fornecedor` ← `stg_suplliers`, `stg_zones`
 
 | Atributo destino (tipo) | Origem | Transformação / limpeza | SCD |
 |---|---|---|---|
-| BK_Fornecedor `numeric(10,0)` | `suplliers.number` | Cópia | — |
+| BK_Fornecedor `numeric(10,0)` | `suplliers.number` | Cópia | |
 | Nome `nvarchar(55)` | `suplliers.name` | `limpa` | 1 |
 | NIF `varchar(20)` | `suplliers.taxpayer_number` | Como no cliente (`N/D` se vazio ou zeros) | 1 |
 | Tipo_Fornecedor `nvarchar(20)` | `suplliers.type` | `limpa` | **2** |
@@ -75,7 +75,7 @@ Membro técnico **SK −1 "Sem fornecedor"** para os 12 produtos com `products.s
 
 | Atributo destino (tipo) | Origem | Transformação / limpeza | SCD |
 |---|---|---|---|
-| BK_Funcionario `numeric(6,0)` | `employees.number` | Cópia | — |
+| BK_Funcionario `numeric(6,0)` | `employees.number` | Cópia | |
 | Codigo `varchar(20)` | `employees.code` | `limpa` | 1 |
 | Nome `nvarchar(30)` | `employees.name` | `limpa` | 1 |
 | Email `varchar(100)` | `employees.email` | `limpa`; vazio ou com formato inválido → `NULL` (R02: dois `@` nos funcionários 2 e 5); o original fica na Staging | 1 |
@@ -93,7 +93,7 @@ Não vêm da Staging. `Dim_Data` e `Dim_Taxa_Cambio` (EUR = 1) são populadas po
 | Atributo destino (tipo) | Origem | Transformação / limpeza |
 |---|---|---|
 | SK_Data_Fatura `int` | `invoices.invoice_date` | `yyyymmdd`; data fora de `Dim_Data` → rejeitar |
-| SK_Data_Pagamento `int` | `invoices.payment_date` | `yyyymmdd`; `NULL` → `−1`. Na amostra a data está sempre preenchida e pode ser de vencimento (a confirmar) |
+| SK_Data_Pagamento `int` | `invoices.payment_date` | `yyyymmdd`; `NULL` → `−1`. Na amostra a data está sempre preenchida |
 | SK_Cliente `int` | `invoices.customer` | Cliente → sobrevivente (`COALESCE(survivor_customer_number, customer)` em `stg_customer_duplicate_groups`, estado `ACTIVE`) e *Lookup* da versão corrente (`Versao_Atual = 1`) em `Dim_Cliente` por `BK_Cliente` |
 | SK_Produto `int` | `invoices_lines.product` | Idem, em `Dim_Produto` |
 | SK_Fornecedor `int` | `products.supplyer` do produto da linha | Idem, em `Dim_Fornecedor`; `NULL` → `−1` |
@@ -114,7 +114,7 @@ Não vêm da Staging. `Dim_Data` e `Dim_Taxa_Cambio` (EUR = 1) são populadas po
 | ID_Lote_ETL `bigint` | `stg_load_control.load_id` | Lote que inseriu ou atualizou |
 | Hash_Linha `varbinary(32)` | `raw_row_hash` da linha e da fatura | `SHA2_256` da concatenação dos dois hashes: a linha só é reaplicada se mudar a linha **ou** o cabeçalho |
 
-**Limitação conhecida:** `Dim_Fornecedor` não faz parte da hierarquia SCD de `Dim_Produto`. O fornecedor da linha é o que `products.supplyer` tem na altura da carga e não se historiciza se o produto mudar de fornecedor.
+Limitação conhecida: `Dim_Fornecedor` não faz parte da hierarquia SCD de `Dim_Produto`. O fornecedor da linha é o que `products.supplyer` tem na altura da carga e não se historiciza se o produto mudar de fornecedor.
 
 A tabela de factos não tem estratégia SCD: as suas linhas apontam para a versão corrente de cada dimensão e só se atualizam quando a linha de origem muda. `Dim_Data`, `Dim_Taxa_Cambio` e os membros `−1` são imutáveis (sem SCD) e `Dim_Moeda` só tem correções (tipo 1).
 

@@ -3,7 +3,7 @@
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker>
   </defs>
   <rect width="1100" height="560" fill="#ffffff"/>
-  <text x="550" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#222">Arquitetura do armazém de dados — More Rhythm</text>
+  <text x="550" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#222">Arquitetura do armazém de dados da More Rhythm</text>
 
   <!-- Fonte -->
   <rect x="20" y="70" width="210" height="300" rx="8" fill="#eef3f8" stroke="#2c6fa8" stroke-width="2"/>
@@ -70,7 +70,7 @@
 
   <!-- SSIS -->
   <rect x="20" y="400" width="890" height="64" rx="8" fill="#f5f5f5" stroke="#777" stroke-dasharray="6 4"/>
-  <text x="465" y="424" text-anchor="middle" font-size="13" font-weight="700" fill="#333">Integration Services Project (Visual Studio) — orquestra extração, transformação, limpeza, integração e carregamento</text>
+  <text x="465" y="424" text-anchor="middle" font-size="13" font-weight="700" fill="#333">Integration Services Project (Visual Studio): orquestra extração, transformação, limpeza, integração e carregamento</text>
   <text x="465" y="446" text-anchor="middle" font-size="12" fill="#444">Sem caminhos absolutos: servidores e bases de dados (origem, staging, data mart) vêm de um ficheiro de parâmetros</text>
 
   <!-- Parametros -->
