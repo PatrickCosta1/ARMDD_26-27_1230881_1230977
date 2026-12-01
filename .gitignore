@@ -1,0 +1,27 @@
+plano.txt
+enunciado.md
+modelo-relacional.png
+slides
+Assessment Criteria for ARMDD Practical Work (1st Part).pdf
+
+moodle/
+images.jpg
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
+*.zip
+.env
+~$*
+.DS_Store
+Thumbs.db
+
+# Projeto SSIS (Visual Studio)
+.vs/
+bin/
+obj/
+*.dtproj.user
+*.ispac
+*.suo
