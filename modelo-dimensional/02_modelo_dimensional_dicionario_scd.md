@@ -9,9 +9,9 @@
 | 1. Processo de negócio | **Vendas a clientes (faturação)** da More Rhythm, SA |
 | 2. Granularidade | **Uma linha de fatura** (um produto numa fatura). É o nível mais elementar disponível (`invoices_lines`), como o enunciado exige |
 | 3. Dimensões | Data (2 papéis), Cliente, Produto, Fornecedor, Funcionário, Moeda |
-| 4. Factos | Quantidade, valor líquido, IVA, frete alocado (originais e em EUR) |
+| 4. Factos | Quantidade, valor líquido, IVA, frete alocado e valor total (originais e em EUR) |
 
-Esquema: estrela, com uma só tabela de factos (`Fact_Vendas`). Não há *snowflaking*: as hierarquias (zona > cidade, categoria, família) ficam desnormalizadas na dimensão.
+Esquema: estrela, com a tabela de factos de vendas (`Fact_Vendas`) e uma tabela de factos de conversão de moeda (`Fact_Taxa_Cambio`, que a aula de modelação chama *currency conversion fact table*). Não há *snowflaking*: as hierarquias (zona > cidade, categoria, família) ficam desnormalizadas na dimensão.
 
 ### Porquê esta granularidade
 
@@ -27,13 +27,14 @@ O `shipping_cost` está na fatura, não na linha (em 35 das 37 faturas da amostr
 - A última linha de cada fatura absorve o resto do arredondamento, para que `Σ frete_linha = shipping_cost`.
 - Alternativas rejeitadas: (a) repetir o frete em todas as linhas, que duplicaria o valor ao somar; (b) uma tabela de factos ao nível da fatura, que impediria a análise 2 por família; (c) alocar por quantidade, que penaliza artigos baratos.
 - Controlo: `SUM(frete_alocado)` por fatura tem de ser igual a `invoices.shipping_cost`. Este teste entra no ETL.
-- A alocação é feita na Staging (decisão partilhada com o Patrick).
+- Se a soma dos valores das linhas de uma fatura for zero, o frete divide-se em partes iguais. Os cálculos usam 6 casas decimais e só depois da conversão para euros se arredonda aos cêntimos.
+- A alocação é feita na query de origem do facto, no pacote de carga (decisão partilhada com o Patrick).
 
 ### Moeda (Euro como moeda de uniformização)
 
-- Os valores guardam-se em moeda original e em EUR (`*_eur`), mais a `taxa_cambio` aplicada. Uma só coluna em EUR bastaria para as análises, mas a original preserva a rastreabilidade.
-- A taxa é a do dia da fatura (`Dim_Taxa_Cambio`, uma linha por moeda e dia; para EUR a taxa é 1).
-- Na amostra só existe `EURO`. A estrutura já suporta a sucursal do Reino Unido (GBP) sem alterações.
+- Os valores guardam-se em moeda original e em EUR (`*_EUR`). Uma só coluna em EUR bastaria para as análises, mas a original preserva a rastreabilidade. O facto de vendas não guarda a taxa aplicada.
+- A taxa é a do dia da fatura e está em `Fact_Taxa_Cambio`: uma linha por dia e por par de moedas (origem e destino), em todas as combinações e nos dois sentidos; EUR para EUR é 1. Chaves: `SK_Data`, `SK_Moeda_Origem`, `SK_Moeda_Destino`; medida: `Taxa_Cambio`.
+- Na amostra só existe `EURO`. A estrutura já suporta a sucursal do Reino Unido (GBP) sem alterações; as cotações GBP serão ilustrativas e documentadas, porque a origem só tem euros.
 
 ## 2. Diagrama
 
@@ -48,48 +49,46 @@ erDiagram
     Dim_Fornecedor ||--o{ Fact_Vendas : "SK_Fornecedor"
     Dim_Funcionario ||--o{ Fact_Vendas : "SK_Funcionario"
     Dim_Moeda ||--o{ Fact_Vendas : "SK_Moeda"
-    Dim_Moeda ||--o{ Dim_Taxa_Cambio : "SK_Moeda"
-    Dim_Data ||--o{ Dim_Taxa_Cambio : "SK_Data"
+    Dim_Moeda ||--o{ Fact_Taxa_Cambio : "SK_Moeda_Origem"
+    Dim_Moeda ||--o{ Fact_Taxa_Cambio : "SK_Moeda_Destino"
+    Dim_Data ||--o{ Fact_Taxa_Cambio : "SK_Data"
 ```
 
 ## 3. Dicionário de dados
 
-Convenções: `Hash_SCD1` / `Hash_SCD2` (`varbinary(32)`, não nulos, nas quatro dimensões com SCD) guardam o SHA2-256 das colunas SCD1 e SCD2 normalizadas, para detetar alterações na carga sem comparar coluna a coluna; `SK_` = chave substituta (surrogate key, `int IDENTITY`); `BK_` = chave de negócio vinda da origem. Cada dimensão tem um membro "Desconhecido" com SK = −1. PK = chave primária, FK = chave estrangeira, N = nulável. Os tipos são de SQL Server.
+Convenções: não há *hashes*. A deteção de alterações nas dimensões é feita pelo componente Slowly Changing Dimension do SSIS (atributos *changing* = tipo 1, *historical* = tipo 2) e, no facto, pelos Lookups «já existe?» e «igual?» da carga; `SK_` = chave substituta (surrogate key, `int IDENTITY`); `BK_` = chave de negócio vinda da origem. Cada dimensão tem um membro "Desconhecido" com SK = −1. PK = chave primária, FK = chave estrangeira, N = nulável. Os tipos são de SQL Server.
 
 ### 3.1 `Fact_Vendas`
 
-Granularidade: uma linha de fatura. Chave natural: `BK_Linha_Fatura` (única).
+Granularidade: uma linha de fatura. **Chave primária composta**, o conjunto das chaves das dimensões: `(SK_Data_Fatura, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda, Numero_Fatura)`, com a data em primeiro lugar (otimização por data). Não há chave substituta própria; a fatura é dimensão degenerada. A unicidade desta chave na origem foi verificada: as 93 linhas da amostra dão 93 pares fatura + produto. Se a origem passar a ter um produto repetido na mesma fatura, acrescenta-se `Numero_Linha` à chave. Chave natural para a carga incremental: `BK_Linha_Fatura` (única).
 
 | Coluna | Tipo | PK/FK | Nulável | Descrição | Origem |
 |---|---|---|---|---|---|
-| SK_Venda | bigint IDENTITY | PK | N | Chave substituta da linha de factos | |
-| SK_Data_Fatura | int | FK → Dim_Data | N | Data da fatura (papel principal) | `invoices.invoice_date` |
+| SK_Data_Fatura | int | PK, FK → Dim_Data | N | Data da fatura (papel principal; 1.ª coluna da chave) | `invoices.invoice_date` |
+| SK_Cliente | int | PK, FK → Dim_Cliente | N | Versão do cliente (sobrevivente, se houver duplicado) à data da venda | `invoices.customer` e mapa de duplicados |
+| SK_Produto | int | PK, FK → Dim_Produto | N | Versão do produto à data da venda | `invoices_lines.product` |
+| SK_Fornecedor | int | PK, FK → Dim_Fornecedor | N | Fornecedor do produto vendido; **−1 ("Sem fornecedor")** quando `products.supplyer` é nulo (12 produtos na amostra) | `products.supplyer` |
+| SK_Funcionario | int | PK, FK → Dim_Funcionario | N | Funcionário que emitiu a fatura | `invoices.employee` |
+| SK_Moeda | smallint | PK, FK → Dim_Moeda | N | Moeda original da fatura | `invoices.currency` |
+| Numero_Fatura | char(25) | PK, dim. degenerada | N | Identificador da fatura | `invoices.invoice_stamp_id` |
 | SK_Data_Pagamento | int | FK → Dim_Data | N | Data de pagamento (papel secundário). Na origem `payment_date` é sempre preenchida (03/02 a 31/12/2025, nunca anterior à fatura) | `invoices.payment_date` |
-| SK_Cliente | int | FK → Dim_Cliente | N | Versão do cliente (sobrevivente, se houver duplicado) à data da venda | `invoices.customer` e mapa de duplicados |
-| SK_Produto | int | FK → Dim_Produto | N | Versão do produto à data da venda | `invoices_lines.product` |
-| SK_Fornecedor | int | FK → Dim_Fornecedor | N | Fornecedor do produto vendido; **−1 ("Sem fornecedor")** quando `products.supplyer` é nulo (12 produtos na amostra) | `products.supplyer` |
-| SK_Funcionario | int | FK → Dim_Funcionario | N | Funcionário que emitiu a fatura | `invoices.employee` |
-| SK_Moeda | smallint | FK → Dim_Moeda | N | Moeda original da fatura | `invoices.currency` |
-| Numero_Fatura | char(25) | dim. degenerada | N | Identificador da fatura | `invoices.invoice_stamp_id` |
 | BK_Linha_Fatura | char(25) | UK | N | Identificador da linha (lineage e carga incremental) | `invoices_lines.invoice_line_stamp_id` |
-| BK_Cliente_Origem | numeric(10,0) | | N | Cliente de origem da fatura, antes de consolidar duplicados. Permite reapontar o facto se um duplicado for detetado mais tarde | `invoices.customer` |
 | Quantidade | decimal(14,4) | | N | Unidades vendidas (negativa em devoluções) | `invoices_lines.quantity` |
 | Preco_Unitario | decimal(19,6) | | N | Preço unitário, moeda original (não aditivo) | `invoices_lines.unit_price` |
 | Valor_Liquido | decimal(19,6) | | N | Venda sem IVA e sem frete, moeda original | `invoices_lines.line_total` |
 | Valor_IVA | decimal(19,6) | | N | IVA da linha, moeda original | `invoices_lines.line_vat` |
 | Frete_Alocado | decimal(19,6) | | N | Frete repartido pela linha, moeda original | calculado (ver «Custo de expedição») |
-| Taxa_Cambio | decimal(18,8) | | N | Taxa moeda original → EUR no dia da fatura | `Dim_Taxa_Cambio` |
-| Valor_Liquido_EUR | decimal(19,6) | | N | `Valor_Liquido × Taxa_Cambio` | calculado |
-| Valor_IVA_EUR | decimal(19,6) | | N | `Valor_IVA × Taxa_Cambio` | calculado |
-| Frete_Alocado_EUR | decimal(19,6) | | N | `Frete_Alocado × Taxa_Cambio` | calculado |
+| Valor_Total | decimal(19,6) | | N | `Valor_Liquido + Valor_IVA + Frete_Alocado`; a soma por fatura reconcilia com `invoices.final_total` | calculado |
+| Valor_Liquido_EUR | decimal(19,6) | | N | `Valor_Liquido` × taxa do dia (`Fact_Taxa_Cambio`) | calculado |
+| Valor_IVA_EUR | decimal(19,6) | | N | `Valor_IVA` × taxa do dia | calculado |
+| Frete_Alocado_EUR | decimal(19,6) | | N | `Frete_Alocado` × taxa do dia | calculado |
+| Valor_Total_EUR | decimal(19,6) | | N | `Valor_Liquido_EUR + Valor_IVA_EUR + Frete_Alocado_EUR` | calculado |
 | Data_Criacao_Origem | datetime2(0) | | N | `create_date + create_time` da linha | `invoices_lines.create_*` |
 | Data_Atualizacao_Origem | datetime2(0) | | N | `last_update_date + last_update_time` (incremental) | `invoices_lines.last_update_*` |
-| ID_Lote_ETL | bigint | | N | Execução do ETL que inseriu/atualizou (`stg_load_control.load_id`) | ETL |
-| Hash_Linha | varbinary(32) | | N | `raw_row_hash` da linha na Staging; a mesma linha com o mesmo hash não é reaplicada (idempotência) | Staging |
 
 `SK_Data_Pagamento` usa SK −1 ("sem data") quando a fatura ainda não foi paga.
 
-Restrições físicas adicionais: (ver [04_ddl_data_mart.sql](04_ddl_data_mart.sql)): FK composta `(SK_Data_Fatura, SK_Moeda) → Dim_Taxa_Cambio`, que impede carregar uma linha sem taxa de câmbio no dia da fatura (decisão sobre a moeda, em «Contrato de carregamento e decisões fechadas»); `CK_Fact_Taxa_Positiva` (`Taxa_Cambio > 0`); `CK_Fact_Fatura_Dia` (`SK_Data_Fatura <> −1`, a data da fatura é obrigatória).
+Restrições físicas (ver [04_ddl_data_mart.sql](04_ddl_data_mart.sql)): `CK_Fact_Fatura_Dia` (`SK_Data_Fatura <> −1`, a data da fatura é obrigatória). As chaves estrangeiras criam-se **depois** da carga e apagam-se antes (`CreateFKs.sql` / `DropFKs.sql`), como no laboratório. Há um índice de coluna única por chave estrangeira (a data da fatura já é coberta pela chave primária, que a tem em primeiro lugar) e um índice único em `BK_Linha_Fatura`. Uma linha sem taxa de câmbio no dia da fatura é rejeitada na carga (Lookup a `Fact_Taxa_Cambio`).
 
 ### 3.2 `Dim_Data` (papéis: Data da Fatura, Data de Pagamento)
 
@@ -146,7 +145,7 @@ Origem: `customers` + `zones` + `stg_customer_duplicate_groups`. Uma linha por c
 | Vendedor_Atribuido | nvarchar(30) | | **S** | Nome do funcionário em `customers.seller`; `seller = 0` (4 clientes) significa "sem vendedor" e fica NULL | **2** |
 | Dias_Pagamento | smallint | | **S** | Prazo de pagamento | 1 |
 | Data_Inicio | date | | N | Início de validade da versão | |
-| Data_Fim | date | | N | Fim de validade (9999-12-31 se atual) | |
+| Data_Fim | date | | **S** | Fim de validade; **NULL na versão corrente** (convenção do laboratório) | |
 | Versao_Atual | bit | | N | 1 se for a versão corrente | |
 | Data_Criacao_Origem / Data_Atualizacao_Origem | datetime2(0) | | N | Rastreabilidade | |
 
@@ -223,7 +222,7 @@ Origem: `employees`.
 
 Hierarquias: Departamento > Grupo > Funcionário, e Chefe > Funcionário (hierarquia irregular, pai-filho, achatada em 2 níveis).
 
-### 3.7 `Dim_Moeda` e `Dim_Taxa_Cambio`
+### 3.7 `Dim_Moeda` e `Fact_Taxa_Cambio`
 
 | Coluna | Tipo | PK/FK | Nulável | Descrição |
 |---|---|---|---|---|
@@ -232,12 +231,13 @@ Hierarquias: Departamento > Grupo > Funcionário, e Chefe > Funcionário (hierar
 | Codigo_ISO | char(3) | UK | N | EUR, GBP |
 | Nome | nvarchar(30) | | N | Euro, Libra esterlina |
 | Simbolo | nvarchar(3) | | N | €, £ |
-| **Dim_Taxa_Cambio** | | | | |
-| SK_Data | int | PK/FK → Dim_Data | N | Dia da cotação |
-| SK_Moeda | smallint | PK/FK → Dim_Moeda | N | Moeda origem |
-| Taxa_Para_EUR | decimal(18,8) | | N | 1 unidade de moeda = X EUR |
+| **Fact_Taxa_Cambio** | | | | |
+| SK_Data | int | PK, FK → Dim_Data | N | Dia da cotação |
+| SK_Moeda_Origem | smallint | PK, FK → Dim_Moeda | N | Moeda de origem |
+| SK_Moeda_Destino | smallint | PK, FK → Dim_Moeda | N | Moeda de destino |
+| Taxa_Cambio | decimal(18,8) | | N | 1 unidade da moeda de origem = X unidades da moeda de destino (`> 0`) |
 
-`Dim_Moeda` tem SCD 1 (só correções). As taxas são imutáveis (uma linha por dia), logo sem SCD. Na origem `currency = 'EURO'` é mapeado para `EUR`.
+`Fact_Taxa_Cambio` é a tabela de factos de conversão de moeda: uma linha por dia e por par de moedas, em todas as combinações e nos dois sentidos (EUR para EUR = 1; GBP para EUR e EUR para GBP). A chave primária é o conjunto das três chaves. `Dim_Moeda` tem SCD 1 (só correções). As taxas são imutáveis (uma linha por dia e par), logo sem SCD. Na origem `currency = 'EURO'` é mapeado para `EUR`.
 
 ## 4. Hierarquias (resumo)
 
@@ -258,15 +258,15 @@ Hierarquias: Departamento > Grupo > Funcionário, e Chefe > Funcionário (hierar
 
 ## 5. Estratégias SCD: resumo e justificação
 
-A origem regista data/hora de criação e de cada alteração (`create_*`, `last_update_*`), mas não guarda histórico dos valores anteriores. O histórico começa por isso no primeiro carregamento. A deteção de alterações faz-se por comparação com a versão atual (`Hash_SCD1` / `Hash_SCD2`) e, nas tabelas com datas de auditoria fiáveis (clientes, funcionários, famílias, faturas e linhas), só nos registos cuja `last_update` seja mais recente que a última carga. Em produtos e fornecedores, onde 8 de 67 e 8 de 14 registos têm `last_update` anterior à criação, e em zonas e categorias, que não têm auditoria, lê-se tudo e a alteração deteta-se pelo *hash*.
+A origem regista data/hora de criação e de cada alteração (`create_*`, `last_update_*`), mas não guarda histórico dos valores anteriores. O histórico começa por isso no primeiro carregamento. A deteção de alterações é feita pelo componente Slowly Changing Dimension, que compara cada registo com a versão corrente (atributos *changing* = tipo 1, *historical* = tipo 2), sem *hashes* (a aula de ETL reserva o CRC/*hash* para extrações estáticas sem datas de auditoria, que não é o caso). Nas tabelas com datas de auditoria fiáveis (clientes, funcionários, famílias, faturas e linhas) só se extraem os registos cuja `last_update` seja mais recente que a última carga. Em produtos e fornecedores, onde 8 de 67 e 8 de 14 registos têm `last_update` anterior à criação, e em zonas e categorias, que não têm auditoria, lê-se tudo e o componente SCD trata das alterações.
 
 | Tipo | Quando se usa | Efeito |
 |---|---|---|
 | **SCD 1** (sobrescreve) | Correções e atributos que não explicam resultados passados: nome, NIF, email, telefone, morada, contactos, prazos de pagamento, designação do produto | Atualiza a versão atual; sem histórico |
 | **SCD 2** (nova versão) | Atributos que **classificam** o facto e cuja mudança alteraria relatórios passados: zona, cidade, tipo, segmento, vendedor (cliente); família, categoria, classificação, taxa de IVA (produto); zona, cidade, tipo (fornecedor); grupo, departamento, chefe (funcionário) | Fecha a versão atual (`Data_Fim`, `Versao_Atual = 0`) e cria outra |
-| Sem SCD | `Dim_Data`, `Dim_Taxa_Cambio` | Imutáveis |
+| Sem SCD | `Dim_Data`, `Fact_Taxa_Cambio` | Imutáveis |
 
-Convenção de vigência (garantida por restrições físicas): a 1.ª versão de cada BK começa em `1900-01-01`, porque a origem não guarda os valores antigos e a primeira versão tem de cobrir todo o passado; ao abrir uma nova versão, a anterior fecha com `Data_Fim = Data_Inicio_nova − 1 dia` (intervalos sem sobreposição). `CK_Dim_*_Vigencia` impõe `Data_Fim ≥ Data_Inicio` e `Versao_Atual = 1 ⇔ Data_Fim = 9999-12-31`; o índice único filtrado `IX_Dim_*_Atual` impede duas versões correntes do mesmo BK.
+Convenção de vigência (a do laboratório, que o componente Slowly Changing Dimension exige): `Data_Inicio` é preenchida quando a versão é criada, `Data_Fim` é **NULL na versão corrente** e `Versao_Atual` é preenchida por uma coluna derivada no fluxo (1 = corrente). Ao abrir uma nova versão, o componente fecha a anterior com a sua `Data_Fim`. `CK_Dim_*_Vigencia` impõe: versão corrente ⇔ `Data_Fim` NULL; versão fechada ⇒ `Data_Fim ≥ Data_Inicio`. Substitui a convenção da primeira versão (`1900-01-01` e `9999-12-31`, com índices filtrados), que o assistente do componente não suporta. Cada dimensão tem um índice **não agrupado na chave de negócio**, indispensável para a pesquisa da versão corrente em cada carga (no laboratório, sem ele, 140 mil linhas demoraram cerca de uma hora). Os factos ligam sempre à versão corrente (Lookup com `Versao_Atual = 1`).
 
 Justificações-chave:
 
@@ -285,7 +285,7 @@ O enunciado exige eliminar as redundâncias, iguais ou aproximadas. O profiling 
 - Sobrevivente: o membro com a atualização mais recente (empate: menor número). Resultado: 18, 8 e 5.
 - Mapa: `stg_customer_duplicate_groups` guarda, por cliente de origem, o grupo, o sobrevivente e o critério. Os identificadores originais não se perdem. A decisão é persistente: só se desfaz por revisão explícita, porque recalculá-la a cada carga partiria o histórico quando um atributo mudasse.
 - `Dim_Cliente`: uma linha por cliente real. Cada atributo usa o valor válido do sobrevivente, ou o do membro absorvido se o do sobrevivente for ausente ou inválido.
-- Facto: `SK_Cliente` resolve a versão do sobrevivente à data da fatura. `BK_Cliente_Origem` guarda o cliente de origem, o que permite reapontar faturas já carregadas se um novo duplicado for detetado.
+- Facto: `SK_Cliente` resolve a versão do sobrevivente (o cliente da fatura passa pelo mapa de duplicados antes do Lookup). O cliente de origem de cada fatura não se guarda no facto: está no staging e no mapa. Reapontar faturas já carregadas, se um novo duplicado for detetado mais tarde, fica como limitação conhecida (secção de melhoramentos).
 - Fornecedores 8 e 14 têm o mesmo NIF mas localidade, zona e produtos diferentes: são estabelecimentos distintos e não se consolidam (a zona do fornecedor é usada na análise 10).
 
 ## 6.1 Tratamento de dados em falta e inválidos (alinhado com as regras R01 a R11 do Patrick)
@@ -317,7 +317,7 @@ Todas as 10 análises estão cobertas pelas dimensões e atributos descritos na 
 1. As 4 linhas de fatura com quantidade ou preço negativo ficam rejeitadas até confirmação da semântica; não são convertidas para positivos.
 2. As 2 faturas com cabeçalho diferente da soma das linhas (R07) e as 2 com frete incoerente (R11) são rejeitadas integralmente. No conjunto são 7 faturas de 37 (4 989,88; 10,1 % do valor).
 3. Um atributo descritivo opcional em falta usa o membro `Desconhecido` ou `NULL`; um atributo de que as análises dependem (zona do cliente, designação, família e categoria do produto), uma chave, uma medida ou uma relação inválida leva à rejeição na Staging.
-4. Os clientes duplicados (10/18, 8/22 e 5/26) são consolidados num sobrevivente, com mapa persistente e `BK_Cliente_Origem` no facto; o enunciado exige eliminar duplicados iguais ou aproximados.
+4. Os clientes duplicados (10/18, 8/22 e 5/26) são consolidados num sobrevivente, com mapa persistente (`stg_customer_duplicate_groups`); o enunciado exige eliminar duplicados iguais ou aproximados.
 5. Vendas com IVA significa `Valor_Liquido + Valor_IVA`, sem frete. O frete só entra em `Total_Faturado` e nas análises de frete.
 6. A classificação de produto usa `products.classification`; quando ausente, usa `families.classification` apenas como fallback documentado e marca a origem do valor.
 7. A taxa de câmbio é a taxa por moeda e data da fatura; EUR usa 1. Na ausência de taxa, o registo é rejeitado.

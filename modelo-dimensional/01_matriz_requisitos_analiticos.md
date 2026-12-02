@@ -10,7 +10,10 @@
 | **Valor líquido** | Venda sem IVA e sem frete | Sim | `invoices_lines.line_total` |
 | **Valor IVA** | IVA da linha | Sim | `invoices_lines.line_vat` |
 | **Frete alocado** | Custo de expedição da fatura repartido pelas linhas | Sim | `invoices.shipping_cost` (alocado, ver «Custo de expedição») |
+| **Valor total** | Valor líquido + Valor IVA + Frete alocado (o total da linha; a soma por fatura reconcilia com `invoices.final_total`) | Sim | calculado na carga e guardado (`Valor_Total` e `Valor_Total_EUR`) |
 | Preço unitário | Preço de venda da linha | Não (só média) | `invoices_lines.unit_price` |
+
+Todas as medidas de valor existem na moeda original e em euros (`*_EUR`); a conversão usa a taxa do dia da fatura, que está em `Fact_Taxa_Cambio` (o facto de vendas não guarda a taxa).
 
 **Medidas derivadas** (calculadas, não guardadas):
 
@@ -18,7 +21,6 @@
 |---|---|
 | Vendas com IVA (produtos) | Valor líquido + Valor IVA; não inclui frete |
 | Vendas sem IVA com frete | Valor líquido + Frete alocado |
-| Total faturado | Valor líquido + Frete alocado + Valor IVA (reconcilia com `invoices.final_total`) |
 | Nº de faturas | `DISTINCT COUNT` de `numero_fatura` |
 
 > Decisão da Fase 1: "com IVA" é `líquido + IVA` e não inclui frete. O frete só entra quando é pedido explicitamente; na BD, o IVA incide só sobre os produtos.
