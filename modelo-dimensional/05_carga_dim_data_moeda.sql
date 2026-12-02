@@ -1,7 +1,8 @@
 /*==============================================================================
   Data Mart de Vendas - More Rhythm, SA
-  Carga inicial de Dim_Data (2020-2035) e Dim_Taxa_Cambio (EUR = 1)
-  Pre-requisito: 04_ddl_data_mart.sql
+  Carga inicial de Dim_Data (2020-2035) e Fact_Taxa_Cambio (EUR para EUR = 1)
+  Pre-requisito: 04_ddl_data_mart.sql (gerado a partir dos scripts do projeto SSIS) e
+                 as moedas em Dim_Moeda (EUR, GBP)
   Idempotente: so insere datas / taxas que ainda nao existem.
   Parametros (SQLCMD):  :setvar DM_DB MoreRhythm_DM
                         :setvar ANO_INICIO 2020   :setvar ANO_FIM 2035
@@ -105,14 +106,13 @@ CROSS APPLY (SELECT (DATEDIFF(DAY, '19000101', d.D) % 7) + 1 AS DS) w   -- 1900-
 LEFT JOIN #Feriados fe ON fe.D = d.D
 WHERE NOT EXISTS (SELECT 1 FROM dbo.Dim_Data x WHERE x.SK_Data = YEAR(d.D) * 10000 + MONTH(d.D) * 100 + DAY(d.D));
 
-/* Taxa de cambio: EUR = 1 para todos os dias do calendario (nao ha outras moedas na origem) */
-INSERT INTO dbo.Dim_Taxa_Cambio (SK_Data, SK_Moeda, Taxa_Para_EUR)
-SELECT dd.SK_Data, m.SK_Moeda, 1
+/* Taxa de cambio: EUR para EUR = 1 em todos os dias do calendario (nao ha outras moedas na origem).
+   As restantes combinacoes (GBP para EUR e EUR para GBP) sao carregadas por Carregar_Fact_Taxa_Cambio. */
+INSERT INTO dbo.Fact_Taxa_Cambio (SK_Data, SK_Moeda_Origem, SK_Moeda_Destino, Taxa_Cambio)
+SELECT dd.SK_Data, m.SK_Moeda, m.SK_Moeda, 1
 FROM dbo.Dim_Data dd
 CROSS JOIN dbo.Dim_Moeda m
 WHERE m.Codigo_ISO = 'EUR' AND dd.SK_Data <> -1
-  AND NOT EXISTS (SELECT 1 FROM dbo.Dim_Taxa_Cambio t WHERE t.SK_Data = dd.SK_Data AND t.SK_Moeda = m.SK_Moeda);
-
-/* GBP: a carga de cotacoes (BCE / Banco de Portugal) fica a cargo do ETL quando existir sucursal no Reino Unido. */
+  AND NOT EXISTS (SELECT 1 FROM dbo.Fact_Taxa_Cambio t WHERE t.SK_Data = dd.SK_Data AND t.SK_Moeda_Origem = m.SK_Moeda AND t.SK_Moeda_Destino = m.SK_Moeda);
 DROP TABLE #Dias, #Pascoa, #Feriados;
 GO
