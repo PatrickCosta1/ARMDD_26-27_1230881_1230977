@@ -3,20 +3,20 @@
   DTS:refId="Package"
   DTS:CreationName="Microsoft.Package"
   DTS:DelayValidation="True"
-  DTS:DTSID="{4300DE9C-EDDB-425A-A8EA-49C15C130343}"
+  DTS:DTSID="{FDE73D5D-5CB7-4C4E-B31B-201E5B0A84B0}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="2070"
   DTS:ObjectName="Extrair_Origem"
   DTS:PackageType="5"
   DTS:VersionBuild="1"
-  DTS:VersionGUID="{C5E62D4F-BF17-4D93-B57C-8140B9DA0709}">
+  DTS:VersionGUID="{A5C19A75-2756-4DBE-BDA1-56CD9717D93C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{536FFC97-E512-4C32-8E86-278AE32D3DFE}"
+      DTS:DTSID="{72EF1B12-D280-4C9E-A0AC-103BBD370B38}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="LoadId">
@@ -25,7 +25,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{C7E96E96-0540-44CB-B0BA-151EEFC95DC2}"
+      DTS:DTSID="{CDCA93E7-1F5E-444E-BA17-E5A9967CA288}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="LastExtraction">
@@ -34,7 +34,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{AF946117-3A70-4A6E-89E3-B69B49CC1593}"
+      DTS:DTSID="{6C22DE4F-CA5A-4050-A295-BB8193A7BA0C}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsZones">
@@ -43,7 +43,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{C1DEE794-8BCE-4585-9A46-B25D02158706}"
+      DTS:DTSID="{239C49E1-2D2B-4896-A759-A713244238EE}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsCategories">
@@ -52,7 +52,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{8F8C7E61-7326-422B-95DE-CE53E21260F9}"
+      DTS:DTSID="{9C7205F3-CB63-4FF2-A91B-22C99D186446}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsFamilies">
@@ -61,7 +61,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{81449826-D7DB-41E0-80FD-D50D5DA1CF0D}"
+      DTS:DTSID="{ADEACEB8-5E97-4594-91EA-3DA53A412B25}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsSuplliers">
@@ -70,7 +70,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{DC34ACFE-B633-4DEA-AA92-CA9C5539B2B9}"
+      DTS:DTSID="{2EA09D62-3A9A-4210-83D0-D6A1F07380CF}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsEmployees">
@@ -79,7 +79,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{1552B72F-D35D-48BB-A335-8BCCD94C715E}"
+      DTS:DTSID="{8D06CBC4-2A84-452D-9381-5D2AB4F780AF}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsCustomers">
@@ -88,7 +88,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{9376492D-A186-477C-B677-ACDFEC479A41}"
+      DTS:DTSID="{DC18FF5B-969F-4C6E-BCB0-FEA0759D760D}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsProducts">
@@ -97,7 +97,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{790190ED-FA03-4748-B3C6-D3814F5CD6CE}"
+      DTS:DTSID="{2ADE3A6E-AF17-47A8-B237-721184C06CE4}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsInvoices">
@@ -106,10 +106,48 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{DC02C6A7-E560-408B-8B84-7A06CB0A1E1F}"
+      DTS:DTSID="{20E69107-168B-427E-8FE6-56A260AE9F93}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsInvoicesLines">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{32402007-6E8A-4184-8781-1C853D36CC38}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsPurchases">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4E42C92E-E943-4DDA-8616-745B800B5522}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsPurchasesLines">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9B615F82-6FB4-4A9B-A4F6-8A4B564F322F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsStocksMovements">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::RowsZones]+@[User::RowsCategories]+@[User::RowsFamilies]+@[User::RowsSuplliers]+@[User::RowsEmployees]+@[User::RowsCustomers]+@[User::RowsProducts]+@[User::RowsInvoices]+@[User::RowsInvoicesLines]+@[User::RowsPurchases]+@[User::RowsPurchasesLines]+@[User::RowsStocksMovements]"
+      DTS:DTSID="{7183545C-2F70-443D-AFF3-E5A4301938E7}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsTotal">
       <DTS:VariableValue
         DTS:DataType="3">0</DTS:VariableValue>
     </DTS:Variable>
@@ -119,7 +157,7 @@
       DTS:refId="Package\Preparar"
       DTS:CreationName="STOCK:SEQUENCE"
       DTS:Description="Sequence Container"
-      DTS:DTSID="{9EACF0E7-DA5A-4089-8344-4AD0AC004755}"
+      DTS:DTSID="{400B1C67-B99A-4879-A9C9-8AE29BA2852D}"
       DTS:ExecutableType="STOCK:SEQUENCE"
       DTS:LocaleID="-1"
       DTS:ObjectName="Preparar">
@@ -129,7 +167,7 @@
           DTS:refId="Package\Preparar\Abrir lote"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"
-          DTS:DTSID="{A23822AB-8F83-4F56-8A6E-D8788B7A30DE}"
+          DTS:DTSID="{09271ED6-0746-4AE3-8618-5C4288D040B6}"
           DTS:ExecutableType="Microsoft.ExecuteSQLTask"
           DTS:LocaleID="-1"
           DTS:ObjectName="Abrir lote"
@@ -157,7 +195,7 @@
       DTS:refId="Package\Tabelas de referencia"
       DTS:CreationName="STOCK:SEQUENCE"
       DTS:Description="Sequence Container"
-      DTS:DTSID="{1CCD3F14-F810-45BF-8511-7702E4A36B30}"
+      DTS:DTSID="{C3C18EA3-78BF-414A-AC64-6B9664B3389C}"
       DTS:ExecutableType="STOCK:SEQUENCE"
       DTS:LocaleID="-1"
       DTS:ObjectName="Tabelas de referencia">
@@ -168,7 +206,7 @@
           DTS:CreationName="Microsoft.Pipeline"
           DTS:DelayValidation="True"
           DTS:Description="Data Flow Task"
-          DTS:DTSID="{40C16BAF-04F2-4475-A680-59C2DF2B3AE2}"
+          DTS:DTSID="{3916A202-A50B-4705-85C3-1714E9EC1633}"
           DTS:ExecutableType="Microsoft.Pipeline"
           DTS:LocaleID="-1"
           DTS:ObjectName="Extrair zones"
@@ -428,7 +466,7 @@
           DTS:CreationName="Microsoft.Pipeline"
           DTS:DelayValidation="True"
           DTS:Description="Data Flow Task"
-          DTS:DTSID="{76872A97-323F-4314-8F16-D3EC6D0D4D4A}"
+          DTS:DTSID="{D63DAE9C-61E5-45A6-A5A5-F40D30EC1564}"
           DTS:ExecutableType="Microsoft.Pipeline"
           DTS:LocaleID="-1"
           DTS:ObjectName="Extrair categories"
@@ -678,7 +716,7 @@
           DTS:CreationName="Microsoft.Pipeline"
           DTS:DelayValidation="True"
           DTS:Description="Data Flow Task"
-          DTS:DTSID="{F4D02D21-57B4-41D7-8987-C426D1DF7F57}"
+          DTS:DTSID="{47B81954-D977-488D-A894-EE4539E44F37}"
           DTS:ExecutableType="Microsoft.Pipeline"
           DTS:LocaleID="-1"
           DTS:ObjectName="Extrair families"
@@ -1098,7 +1136,7 @@
           DTS:CreationName="Microsoft.Pipeline"
           DTS:DelayValidation="True"
           DTS:Description="Data Flow Task"
-          DTS:DTSID="{FB3EF157-A86E-4525-A4D1-4F01B755C7E0}"
+          DTS:DTSID="{3CD1B976-F020-4E43-B658-CC8B33B23D85}"
           DTS:ExecutableType="Microsoft.Pipeline"
           DTS:LocaleID="-1"
           DTS:ObjectName="Extrair suplliers"
@@ -1974,7 +2012,7 @@
           DTS:CreationName="Microsoft.Pipeline"
           DTS:DelayValidation="True"
           DTS:Description="Data Flow Task"
-          DTS:DTSID="{D56E1891-B2B0-4805-BA5C-1E7D7914AE3A}"
+          DTS:DTSID="{BE33927C-6799-408A-99EE-C6B4203CA998}"
           DTS:ExecutableType="Microsoft.Pipeline"
           DTS:LocaleID="-1"
           DTS:ObjectName="Extrair employees"
@@ -2547,7 +2585,7 @@
       DTS:refId="Package\Dados de negocio"
       DTS:CreationName="STOCK:SEQUENCE"
       DTS:Description="Sequence Container"
-      DTS:DTSID="{FD1B1DE4-64F0-4AF4-B77B-EBD0CD7CD857}"
+      DTS:DTSID="{4C02F032-67C0-4827-A5C5-11EBEEA2C2A6}"
       DTS:ExecutableType="STOCK:SEQUENCE"
       DTS:LocaleID="-1"
       DTS:ObjectName="Dados de negocio">
@@ -2558,7 +2596,7 @@
           DTS:CreationName="Microsoft.Pipeline"
           DTS:DelayValidation="True"
           DTS:Description="Data Flow Task"
-          DTS:DTSID="{E6757482-216A-48CB-9D44-3E087AE477AD}"
+          DTS:DTSID="{F64D31BA-1B40-4036-8CC2-C2669A7E68C6}"
           DTS:ExecutableType="Microsoft.Pipeline"
           DTS:LocaleID="-1"
           DTS:ObjectName="Extrair customers"
@@ -2585,7 +2623,7 @@
                     <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
                     <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
                     <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
-                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping">"Parameter0:Input",{C7E96E96-0540-44CB-B0BA-151EEFC95DC2};"Parameter1:Input",{C7E96E96-0540-44CB-B0BA-151EEFC95DC2};</property>
+                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping">"Parameter0:Input",{CDCA93E7-1F5E-444E-BA17-E5A9967CA288};"Parameter1:Input",{CDCA93E7-1F5E-444E-BA17-E5A9967CA288};</property>
                   </properties>
                   <connections>
                     <connection
@@ -3472,7 +3510,7 @@
           DTS:CreationName="Microsoft.Pipeline"
           DTS:DelayValidation="True"
           DTS:Description="Data Flow Task"
-          DTS:DTSID="{446AE381-4B07-4DC4-A50E-7895887D817A}"
+          DTS:DTSID="{FA263F29-A96B-492D-98F8-89629A907598}"
           DTS:ExecutableType="Microsoft.Pipeline"
           DTS:LocaleID="-1"
           DTS:ObjectName="Extrair products"
@@ -3499,7 +3537,7 @@
                     <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
                     <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
                     <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
-                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping">"Parameter0:Input",{C7E96E96-0540-44CB-B0BA-151EEFC95DC2};"Parameter1:Input",{C7E96E96-0540-44CB-B0BA-151EEFC95DC2};</property>
+                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping">"Parameter0:Input",{CDCA93E7-1F5E-444E-BA17-E5A9967CA288};"Parameter1:Input",{CDCA93E7-1F5E-444E-BA17-E5A9967CA288};</property>
                   </properties>
                   <connections>
                     <connection
@@ -4186,7 +4224,7 @@
           DTS:CreationName="Microsoft.Pipeline"
           DTS:DelayValidation="True"
           DTS:Description="Data Flow Task"
-          DTS:DTSID="{F049336D-68D5-45E3-94A4-7FA5C995E341}"
+          DTS:DTSID="{D1973B9F-DFDF-40F2-964C-0677AB90AB11}"
           DTS:ExecutableType="Microsoft.Pipeline"
           DTS:LocaleID="-1"
           DTS:ObjectName="Extrair invoices"
@@ -4213,7 +4251,7 @@
                     <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
                     <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
                     <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
-                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping">"Parameter0:Input",{C7E96E96-0540-44CB-B0BA-151EEFC95DC2};"Parameter1:Input",{C7E96E96-0540-44CB-B0BA-151EEFC95DC2};</property>
+                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping">"Parameter0:Input",{CDCA93E7-1F5E-444E-BA17-E5A9967CA288};"Parameter1:Input",{CDCA93E7-1F5E-444E-BA17-E5A9967CA288};</property>
                   </properties>
                   <connections>
                     <connection
@@ -4890,7 +4928,7 @@
           DTS:CreationName="Microsoft.Pipeline"
           DTS:DelayValidation="True"
           DTS:Description="Data Flow Task"
-          DTS:DTSID="{B9A61E6E-F686-4D1A-ACF3-67682AC54860}"
+          DTS:DTSID="{A9A6D53F-CDA8-4F0F-82B3-40B6941C9FE3}"
           DTS:ExecutableType="Microsoft.Pipeline"
           DTS:LocaleID="-1"
           DTS:ObjectName="Extrair invoices_lines"
@@ -4917,7 +4955,7 @@
                     <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
                     <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
                     <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
-                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping">"Parameter0:Input",{C7E96E96-0540-44CB-B0BA-151EEFC95DC2};"Parameter1:Input",{C7E96E96-0540-44CB-B0BA-151EEFC95DC2};</property>
+                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping">"Parameter0:Input",{CDCA93E7-1F5E-444E-BA17-E5A9967CA288};"Parameter1:Input",{CDCA93E7-1F5E-444E-BA17-E5A9967CA288};</property>
                   </properties>
                   <connections>
                     <connection
@@ -5459,12 +5497,2035 @@
         </DTS:Executable>
       </DTS:Executables>
     </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Compras e stocks"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{6B0646F1-1121-4C40-9F28-210A4B28D199}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Compras e stocks">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Compras e stocks\Extrair purchases"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{F45BCA4D-4F07-4719-A02B-205FBCAB0CE3}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Extrair purchases"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Compras e stocks\Extrair purchases\Origem purchases"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="Origem purchases"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset"></property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [purchase_stamp], [document_name], [document_number], [document_date], [supplier], [employee], [payment_date], [zone], [products_total], [vat_value], [final_total], [create_date], [create_time], [last_update_date], [last_update_time] FROM [dbo].[purchases]</property>
+                    <property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
+                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Connections[OleDbConnection]"
+                      connectionManagerID="{0BDB563D-1648-4CF6-91D2-B1ADB13C84A3}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[Origem]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[purchase_stamp]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[purchase_stamp]"
+                          codePage="1252"
+                          length="25"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[purchase_stamp]"
+                          name="purchase_stamp"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[document_name]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[document_name]"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[document_name]"
+                          name="document_name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[document_number]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[document_number]"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[document_number]"
+                          name="document_number"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[document_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[document_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[document_date]"
+                          name="document_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[supplier]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[supplier]"
+                          precision="10"
+                          scale="0"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[supplier]"
+                          name="supplier"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[employee]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[employee]"
+                          precision="6"
+                          scale="0"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[employee]"
+                          name="employee"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[payment_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[payment_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[payment_date]"
+                          name="payment_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[zone]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[zone]"
+                          precision="5"
+                          scale="0"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[zone]"
+                          name="zone"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[products_total]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[products_total]"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[products_total]"
+                          name="products_total"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[vat_value]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[vat_value]"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[vat_value]"
+                          name="vat_value"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[final_total]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[final_total]"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[final_total]"
+                          name="final_total"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[create_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[create_date]"
+                          name="create_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[create_time]"
+                          dataType="dbTime2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                          scale="7"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[create_time]"
+                          name="create_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                          name="last_update_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                          dataType="dbTime2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                          scale="7"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                          name="last_update_time"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[purchase_stamp]"
+                          dataType="str"
+                          codePage="1252"
+                          length="25"
+                          name="purchase_stamp" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[document_name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="document_name" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[document_number]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="document_number" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[document_date]"
+                          dataType="dbDate"
+                          name="document_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[supplier]"
+                          dataType="numeric"
+                          precision="10"
+                          scale="0"
+                          name="supplier" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[employee]"
+                          dataType="numeric"
+                          precision="6"
+                          scale="0"
+                          name="employee" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[payment_date]"
+                          dataType="dbDate"
+                          name="payment_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[zone]"
+                          dataType="numeric"
+                          precision="5"
+                          scale="0"
+                          name="zone" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[products_total]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="products_total" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[vat_value]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="vat_value" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[final_total]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="final_total" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                          dataType="dbDate"
+                          name="create_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="create_time" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                          dataType="dbDate"
+                          name="last_update_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="last_update_time" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[purchase_stamp]"
+                          dataType="str"
+                          codePage="1252"
+                          length="25"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[purchase_stamp]"
+                          name="purchase_stamp" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[document_name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[document_name]"
+                          name="document_name" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[document_number]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[document_number]"
+                          name="document_number" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[document_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[document_date]"
+                          name="document_date" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[supplier]"
+                          dataType="numeric"
+                          precision="10"
+                          scale="0"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[supplier]"
+                          name="supplier" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[employee]"
+                          dataType="numeric"
+                          precision="6"
+                          scale="0"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[employee]"
+                          name="employee" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[payment_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[payment_date]"
+                          name="payment_date" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[zone]"
+                          dataType="numeric"
+                          precision="5"
+                          scale="0"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[zone]"
+                          name="zone" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[products_total]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[products_total]"
+                          name="products_total" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[vat_value]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[vat_value]"
+                          name="vat_value" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[final_total]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[final_total]"
+                          name="final_total" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                          name="create_date" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                          name="create_time" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                          name="last_update_date" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                          name="last_update_time" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Compras e stocks\Extrair purchases\Contar linhas"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow."
+                  name="Contar linhas">
+                  <properties>
+                    <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::RowsPurchases</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\Compras e stocks\Extrair purchases\Contar linhas.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Compras e stocks\Extrair purchases\Contar linhas.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\Compras e stocks\Extrair purchases\Contar linhas.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Staging stg_purchases"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[stg_purchases]</property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+                    <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination." name="FastLoadKeepIdentity">false</property>
+                    <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination." name="FastLoadKeepNulls">true</property>
+                    <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 10000</property>
+                    <property dataType="System.Int32" description="Specifies when commits are issued during data insertion." name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Connections[OleDbConnection]"
+                      connectionManagerID="{C555594D-66DC-4688-9E5C-44EE70A1364C}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[purchase_stamp]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="25"
+                          cachedName="purchase_stamp"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[purchase_stamp]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[purchase_stamp]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[document_name]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="20"
+                          cachedName="document_name"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[document_name]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[document_name]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[document_number]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="20"
+                          cachedName="document_number"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[document_number]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[document_number]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[document_date]"
+                          cachedDataType="dbDate"
+                          cachedName="document_date"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[document_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[document_date]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[supplier]"
+                          cachedDataType="numeric"
+                      cachedPrecision="10"
+                      cachedScale="0"
+                          cachedName="supplier"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[supplier]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[supplier]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[employee]"
+                          cachedDataType="numeric"
+                      cachedPrecision="6"
+                      cachedScale="0"
+                          cachedName="employee"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[employee]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[employee]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[payment_date]"
+                          cachedDataType="dbDate"
+                          cachedName="payment_date"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[payment_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[payment_date]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[zone]"
+                          cachedDataType="numeric"
+                      cachedPrecision="5"
+                      cachedScale="0"
+                          cachedName="zone"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[zone]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[products_total]"
+                          cachedDataType="numeric"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                          cachedName="products_total"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[products_total]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[products_total]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[vat_value]"
+                          cachedDataType="numeric"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                          cachedName="vat_value"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[vat_value]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[vat_value]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[final_total]"
+                          cachedDataType="numeric"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                          cachedName="final_total"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[final_total]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[final_total]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[create_date]"
+                          cachedDataType="dbDate"
+                          cachedName="create_date"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[create_date]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[create_time]"
+                          cachedDataType="dbTime2"
+                      cachedScale="7"
+                          cachedName="create_time"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[create_time]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                          cachedDataType="dbDate"
+                          cachedName="last_update_date"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                          cachedDataType="dbTime2"
+                      cachedScale="7"
+                          cachedName="last_update_time"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[purchase_stamp]"
+                          dataType="str"
+                          codePage="1252"
+                          length="25"
+                          name="purchase_stamp" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[document_name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="document_name" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[document_number]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="document_number" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[document_date]"
+                          dataType="dbDate"
+                          name="document_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[supplier]"
+                          dataType="numeric"
+                          precision="10"
+                          scale="0"
+                          name="supplier" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[employee]"
+                          dataType="numeric"
+                          precision="6"
+                          scale="0"
+                          name="employee" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[payment_date]"
+                          dataType="dbDate"
+                          name="payment_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                          dataType="numeric"
+                          precision="5"
+                          scale="0"
+                          name="zone" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[products_total]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="products_total" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[vat_value]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="vat_value" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[final_total]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="final_total" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          dataType="dbDate"
+                          name="create_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="create_time" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          dataType="dbDate"
+                          name="last_update_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="last_update_time" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Compras e stocks\Extrair purchases.Paths[OLE DB Source Output]"
+                  endId="Package\Compras e stocks\Extrair purchases\Contar linhas.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\Compras e stocks\Extrair purchases\Origem purchases.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\Compras e stocks\Extrair purchases.Paths[Row Count Output 1]"
+                  endId="Package\Compras e stocks\Extrair purchases\Staging stg_purchases.Inputs[OLE DB Destination Input]"
+                  name="Row Count Output 1"
+                  startId="Package\Compras e stocks\Extrair purchases\Contar linhas.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Compras e stocks\Extrair purchases_lines"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{15E1E3A8-CE04-418D-88CE-A77DEB304F6F}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Extrair purchases_lines"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="Origem purchases_lines"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset"></property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [purchase_line_stamp], [purchase_stamp], [document_name], [document_number], [document_date], [product], [quantity], [unit_price], [line_total], [create_date], [create_time], [last_update_date], [last_update_time] FROM [dbo].[purchases_lines]</property>
+                    <property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
+                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Connections[OleDbConnection]"
+                      connectionManagerID="{0BDB563D-1648-4CF6-91D2-B1ADB13C84A3}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[Origem]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[purchase_line_stamp]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[purchase_line_stamp]"
+                          codePage="1252"
+                          length="25"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[purchase_line_stamp]"
+                          name="purchase_line_stamp"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[purchase_stamp]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[purchase_stamp]"
+                          codePage="1252"
+                          length="25"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[purchase_stamp]"
+                          name="purchase_stamp"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[document_name]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[document_name]"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[document_name]"
+                          name="document_name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[document_number]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[document_number]"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[document_number]"
+                          name="document_number"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[document_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[document_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[document_date]"
+                          name="document_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[product]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[product]"
+                          codePage="1252"
+                          length="18"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[product]"
+                          name="product"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[quantity]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[quantity]"
+                          precision="14"
+                          scale="4"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[quantity]"
+                          name="quantity"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[unit_price]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[unit_price]"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[unit_price]"
+                          name="unit_price"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[line_total]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[line_total]"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[line_total]"
+                          name="line_total"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[create_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[create_date]"
+                          name="create_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[create_time]"
+                          dataType="dbTime2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                          scale="7"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[create_time]"
+                          name="create_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                          name="last_update_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                          dataType="dbTime2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                          scale="7"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                          name="last_update_time"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[purchase_line_stamp]"
+                          dataType="str"
+                          codePage="1252"
+                          length="25"
+                          name="purchase_line_stamp" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[purchase_stamp]"
+                          dataType="str"
+                          codePage="1252"
+                          length="25"
+                          name="purchase_stamp" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[document_name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="document_name" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[document_number]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="document_number" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[document_date]"
+                          dataType="dbDate"
+                          name="document_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[product]"
+                          dataType="str"
+                          codePage="1252"
+                          length="18"
+                          name="product" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[quantity]"
+                          dataType="numeric"
+                          precision="14"
+                          scale="4"
+                          name="quantity" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[unit_price]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="unit_price" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[line_total]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="line_total" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                          dataType="dbDate"
+                          name="create_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="create_time" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                          dataType="dbDate"
+                          name="last_update_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="last_update_time" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[purchase_line_stamp]"
+                          dataType="str"
+                          codePage="1252"
+                          length="25"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[purchase_line_stamp]"
+                          name="purchase_line_stamp" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[purchase_stamp]"
+                          dataType="str"
+                          codePage="1252"
+                          length="25"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[purchase_stamp]"
+                          name="purchase_stamp" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[document_name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[document_name]"
+                          name="document_name" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[document_number]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[document_number]"
+                          name="document_number" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[document_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[document_date]"
+                          name="document_date" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[product]"
+                          dataType="str"
+                          codePage="1252"
+                          length="18"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[product]"
+                          name="product" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[quantity]"
+                          dataType="numeric"
+                          precision="14"
+                          scale="4"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[quantity]"
+                          name="quantity" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[unit_price]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[unit_price]"
+                          name="unit_price" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[line_total]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[line_total]"
+                          name="line_total" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                          name="create_date" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                          name="create_time" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                          name="last_update_date" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                          name="last_update_time" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Compras e stocks\Extrair purchases_lines\Contar linhas"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow."
+                  name="Contar linhas">
+                  <properties>
+                    <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::RowsPurchasesLines</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\Compras e stocks\Extrair purchases_lines\Contar linhas.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Compras e stocks\Extrair purchases_lines\Contar linhas.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\Compras e stocks\Extrair purchases_lines\Contar linhas.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Staging stg_purchases_lines"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[stg_purchases_lines]</property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+                    <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination." name="FastLoadKeepIdentity">false</property>
+                    <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination." name="FastLoadKeepNulls">true</property>
+                    <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 10000</property>
+                    <property dataType="System.Int32" description="Specifies when commits are issued during data insertion." name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Connections[OleDbConnection]"
+                      connectionManagerID="{C555594D-66DC-4688-9E5C-44EE70A1364C}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].Columns[purchase_line_stamp]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="25"
+                          cachedName="purchase_line_stamp"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[purchase_line_stamp]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[purchase_line_stamp]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].Columns[purchase_stamp]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="25"
+                          cachedName="purchase_stamp"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[purchase_stamp]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[purchase_stamp]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].Columns[document_name]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="20"
+                          cachedName="document_name"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[document_name]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[document_name]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].Columns[document_number]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="20"
+                          cachedName="document_number"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[document_number]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[document_number]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].Columns[document_date]"
+                          cachedDataType="dbDate"
+                          cachedName="document_date"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[document_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[document_date]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].Columns[product]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="18"
+                          cachedName="product"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[product]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[product]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].Columns[quantity]"
+                          cachedDataType="numeric"
+                      cachedPrecision="14"
+                      cachedScale="4"
+                          cachedName="quantity"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[quantity]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[quantity]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].Columns[unit_price]"
+                          cachedDataType="numeric"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                          cachedName="unit_price"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[unit_price]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[unit_price]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].Columns[line_total]"
+                          cachedDataType="numeric"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                          cachedName="line_total"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[line_total]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[line_total]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].Columns[create_date]"
+                          cachedDataType="dbDate"
+                          cachedName="create_date"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[create_date]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].Columns[create_time]"
+                          cachedDataType="dbTime2"
+                      cachedScale="7"
+                          cachedName="create_time"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[create_time]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                          cachedDataType="dbDate"
+                          cachedName="last_update_date"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                          cachedDataType="dbTime2"
+                      cachedScale="7"
+                          cachedName="last_update_time"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[purchase_line_stamp]"
+                          dataType="str"
+                          codePage="1252"
+                          length="25"
+                          name="purchase_line_stamp" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[purchase_stamp]"
+                          dataType="str"
+                          codePage="1252"
+                          length="25"
+                          name="purchase_stamp" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[document_name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="document_name" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[document_number]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="document_number" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[document_date]"
+                          dataType="dbDate"
+                          name="document_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[product]"
+                          dataType="str"
+                          codePage="1252"
+                          length="18"
+                          name="product" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[quantity]"
+                          dataType="numeric"
+                          precision="14"
+                          scale="4"
+                          name="quantity" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[unit_price]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="unit_price" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[line_total]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="line_total" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          dataType="dbDate"
+                          name="create_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="create_time" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          dataType="dbDate"
+                          name="last_update_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="last_update_time" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Compras e stocks\Extrair purchases_lines.Paths[OLE DB Source Output]"
+                  endId="Package\Compras e stocks\Extrair purchases_lines\Contar linhas.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\Compras e stocks\Extrair purchases_lines\Origem purchases_lines.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\Compras e stocks\Extrair purchases_lines.Paths[Row Count Output 1]"
+                  endId="Package\Compras e stocks\Extrair purchases_lines\Staging stg_purchases_lines.Inputs[OLE DB Destination Input]"
+                  name="Row Count Output 1"
+                  startId="Package\Compras e stocks\Extrair purchases_lines\Contar linhas.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Compras e stocks\Extrair stocks_movements"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{E3DD9F79-4D28-4355-9E01-846D12CBA7C3}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Extrair stocks_movements"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="Origem stocks_movements"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset"></property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [stock_movement_stamp], [document_name], [document_number], [movement_date], [product], [quantity], [unit_price], [total_value], [vat_value], [create_date], [create_time], [last_update_date], [last_update_time] FROM [dbo].[stocks_movements]</property>
+                    <property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
+                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Connections[OleDbConnection]"
+                      connectionManagerID="{0BDB563D-1648-4CF6-91D2-B1ADB13C84A3}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[Origem]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[stock_movement_stamp]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[stock_movement_stamp]"
+                          codePage="1252"
+                          length="25"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[stock_movement_stamp]"
+                          name="stock_movement_stamp"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[document_name]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[document_name]"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[document_name]"
+                          name="document_name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[document_number]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[document_number]"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[document_number]"
+                          name="document_number"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[movement_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[movement_date]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[movement_date]"
+                          name="movement_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[product]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[product]"
+                          codePage="1252"
+                          length="18"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[product]"
+                          name="product"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[quantity]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[quantity]"
+                          precision="12"
+                          scale="3"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[quantity]"
+                          name="quantity"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[unit_price]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[unit_price]"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[unit_price]"
+                          name="unit_price"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[total_value]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[total_value]"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[total_value]"
+                          name="total_value"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[vat_value]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[vat_value]"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[vat_value]"
+                          name="vat_value"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[create_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[create_date]"
+                          name="create_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[create_time]"
+                          dataType="dbTime2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                          scale="7"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[create_time]"
+                          name="create_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                          name="last_update_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                          dataType="dbTime2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                          scale="7"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                          name="last_update_time"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[stock_movement_stamp]"
+                          dataType="str"
+                          codePage="1252"
+                          length="25"
+                          name="stock_movement_stamp" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[document_name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="document_name" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[document_number]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="document_number" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[movement_date]"
+                          dataType="dbDate"
+                          name="movement_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[product]"
+                          dataType="str"
+                          codePage="1252"
+                          length="18"
+                          name="product" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[quantity]"
+                          dataType="numeric"
+                          precision="12"
+                          scale="3"
+                          name="quantity" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[unit_price]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="unit_price" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[total_value]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="total_value" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[vat_value]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="vat_value" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                          dataType="dbDate"
+                          name="create_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="create_time" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                          dataType="dbDate"
+                          name="last_update_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="last_update_time" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[stock_movement_stamp]"
+                          dataType="str"
+                          codePage="1252"
+                          length="25"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[stock_movement_stamp]"
+                          name="stock_movement_stamp" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[document_name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[document_name]"
+                          name="document_name" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[document_number]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[document_number]"
+                          name="document_number" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[movement_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[movement_date]"
+                          name="movement_date" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[product]"
+                          dataType="str"
+                          codePage="1252"
+                          length="18"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[product]"
+                          name="product" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[quantity]"
+                          dataType="numeric"
+                          precision="12"
+                          scale="3"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[quantity]"
+                          name="quantity" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[unit_price]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[unit_price]"
+                          name="unit_price" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[total_value]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[total_value]"
+                          name="total_value" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[vat_value]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[vat_value]"
+                          name="vat_value" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                          name="create_date" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                          name="create_time" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                          name="last_update_date" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                          name="last_update_time" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Compras e stocks\Extrair stocks_movements\Contar linhas"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow."
+                  name="Contar linhas">
+                  <properties>
+                    <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::RowsStocksMovements</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\Compras e stocks\Extrair stocks_movements\Contar linhas.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Compras e stocks\Extrair stocks_movements\Contar linhas.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\Compras e stocks\Extrair stocks_movements\Contar linhas.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Staging stg_stocks_movements"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[stg_stocks_movements]</property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+                    <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination." name="FastLoadKeepIdentity">false</property>
+                    <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination." name="FastLoadKeepNulls">true</property>
+                    <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 10000</property>
+                    <property dataType="System.Int32" description="Specifies when commits are issued during data insertion." name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Connections[OleDbConnection]"
+                      connectionManagerID="{C555594D-66DC-4688-9E5C-44EE70A1364C}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].Columns[stock_movement_stamp]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="25"
+                          cachedName="stock_movement_stamp"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[stock_movement_stamp]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[stock_movement_stamp]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].Columns[document_name]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="20"
+                          cachedName="document_name"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[document_name]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[document_name]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].Columns[document_number]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="20"
+                          cachedName="document_number"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[document_number]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[document_number]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].Columns[movement_date]"
+                          cachedDataType="dbDate"
+                          cachedName="movement_date"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[movement_date]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[movement_date]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].Columns[product]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="18"
+                          cachedName="product"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[product]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[product]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].Columns[quantity]"
+                          cachedDataType="numeric"
+                      cachedPrecision="12"
+                      cachedScale="3"
+                          cachedName="quantity"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[quantity]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[quantity]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].Columns[unit_price]"
+                          cachedDataType="numeric"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                          cachedName="unit_price"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[unit_price]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[unit_price]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].Columns[total_value]"
+                          cachedDataType="numeric"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                          cachedName="total_value"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[total_value]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[total_value]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].Columns[vat_value]"
+                          cachedDataType="numeric"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                          cachedName="vat_value"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[vat_value]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[vat_value]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].Columns[create_date]"
+                          cachedDataType="dbDate"
+                          cachedName="create_date"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[create_date]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].Columns[create_time]"
+                          cachedDataType="dbTime2"
+                      cachedScale="7"
+                          cachedName="create_time"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[create_time]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                          cachedDataType="dbDate"
+                          cachedName="last_update_date"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                        <inputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                          cachedDataType="dbTime2"
+                      cachedScale="7"
+                          cachedName="last_update_time"
+                          externalMetadataColumnId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[stock_movement_stamp]"
+                          dataType="str"
+                          codePage="1252"
+                          length="25"
+                          name="stock_movement_stamp" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[document_name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="document_name" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[document_number]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="document_number" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[movement_date]"
+                          dataType="dbDate"
+                          name="movement_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[product]"
+                          dataType="str"
+                          codePage="1252"
+                          length="18"
+                          name="product" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[quantity]"
+                          dataType="numeric"
+                          precision="12"
+                          scale="3"
+                          name="quantity" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[unit_price]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="unit_price" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[total_value]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="total_value" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[vat_value]"
+                          dataType="numeric"
+                          precision="19"
+                          scale="6"
+                          name="vat_value" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          dataType="dbDate"
+                          name="create_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="create_time" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          dataType="dbDate"
+                          name="last_update_date" />
+                        <externalMetadataColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="last_update_time" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Compras e stocks\Extrair stocks_movements.Paths[OLE DB Source Output]"
+                  endId="Package\Compras e stocks\Extrair stocks_movements\Contar linhas.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\Compras e stocks\Extrair stocks_movements\Origem stocks_movements.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\Compras e stocks\Extrair stocks_movements.Paths[Row Count Output 1]"
+                  endId="Package\Compras e stocks\Extrair stocks_movements\Staging stg_stocks_movements.Inputs[OLE DB Destination Input]"
+                  name="Row Count Output 1"
+                  startId="Package\Compras e stocks\Extrair stocks_movements\Contar linhas.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Fechar lote"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2FB844D0-1B32-4826-AAE9-E939CBBC8017}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Fechar lote"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C555594D-66DC-4688-9E5C-44EE70A1364C}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="UPDATE dbo.stg_load_control SET status = 'SUCCEEDED', extraction_finished_at = SYSDATETIME(), rows_extracted = ? WHERE load_id = ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::RowsTotal"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::LoadId"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="20"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint]"
       DTS:CreationName=""
-      DTS:DTSID="{B09224C3-0B73-4A85-B156-33DACACD0615}"
+      DTS:DTSID="{A0BFE39E-199B-4107-8DA8-7A8C84D3BE42}"
       DTS:From="Package\Preparar"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint"
@@ -5472,10 +7533,42 @@
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
       DTS:CreationName=""
-      DTS:DTSID="{445496D0-D752-46A9-806C-DF2278DF4DA4}"
+      DTS:DTSID="{24F71A4D-F912-4CB2-9875-29C7D356E738}"
       DTS:From="Package\Preparar"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 1"
       DTS:To="Package\Dados de negocio" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{5DE6C378-B6DF-4899-8444-0C1EB41ED98C}"
+      DTS:From="Package\Preparar"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Compras e stocks" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Fecho 0]"
+      DTS:CreationName=""
+      DTS:DTSID="{B74A29D0-306D-4AB8-8078-37CD0D3E06AD}"
+      DTS:From="Package\Tabelas de referencia"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Fecho 0"
+      DTS:To="Package\Fechar lote" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Fecho 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{6BC9B38A-D24D-479A-B25F-F88C45202AD8}"
+      DTS:From="Package\Dados de negocio"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Fecho 1"
+      DTS:To="Package\Fechar lote" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Fecho 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{752EE17F-530E-42A4-8EB9-9BEA11AE2477}"
+      DTS:From="Package\Compras e stocks"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Fecho 2"
+      DTS:To="Package\Fechar lote" />
   </DTS:PrecedenceConstraints>
 </DTS:Executable>
