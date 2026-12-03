@@ -1,7 +1,7 @@
 /*==============================================================================
   Data Mart de Vendas - More Rhythm, SA
   Testes do esquema fisico: chaves, restricoes, tipos, calendario e SCD2
-  Pre-requisitos: 04_ddl_data_mart.sql e 05_carga_dim_data_moeda.sql (2020-2035)
+  Pre-requisitos: 04_ddl_data_mart.sql (inclui as chaves estrangeiras) e 05_carga_dim_data_moeda.sql (2020-2035)
   Parametro (SQLCMD): :setvar DM_DB MoreRhythm_DM
   Os dados de teste sao inseridos numa transacao que e revertida no fim;
   o resultado final lista cada teste (OK / FALHOU) e termina com erro se algum falhar.
@@ -78,196 +78,317 @@ SELECT '1.11 Sem lacunas: dias consecutivos entre 2020-01-01 e 2035-12-31',
 FROM dbo.Dim_Data WHERE SK_Data <> -1;
 
 INSERT @T (Teste, Ok, Detalhe)
-SELECT '1.12 Membro -1 existe em Dim_Data e em todas as dimensoes',
+SELECT '1.12 Membro -1 existe em Dim_Data, Dim_Zona e nas outras dimensoes',
        CASE WHEN (SELECT COUNT(*) FROM dbo.Dim_Data WHERE SK_Data = -1)
+               + (SELECT COUNT(*) FROM dbo.Dim_Zona WHERE SK_Zona = -1)
                + (SELECT COUNT(*) FROM dbo.Dim_Cliente WHERE SK_Cliente = -1)
                + (SELECT COUNT(*) FROM dbo.Dim_Produto WHERE SK_Produto = -1)
                + (SELECT COUNT(*) FROM dbo.Dim_Fornecedor WHERE SK_Fornecedor = -1)
-               + (SELECT COUNT(*) FROM dbo.Dim_Funcionario WHERE SK_Funcionario = -1) = 5 THEN 1 ELSE 0 END, NULL;
+               + (SELECT COUNT(*) FROM dbo.Dim_Funcionario WHERE SK_Funcionario = -1) = 6 THEN 1 ELSE 0 END, NULL;
 
 /*----------------------------- 2. Moeda / taxas ----------------------------*/
 INSERT @T (Teste, Ok, Detalhe)
 SELECT '2.01 Dim_Moeda: EUR e GBP', CASE WHEN COUNT(*) = 2 THEN 1 ELSE 0 END, NULL FROM dbo.Dim_Moeda WHERE Codigo_ISO IN ('EUR', 'GBP');
 
 INSERT @T (Teste, Ok, Detalhe)
-SELECT '2.02 Taxa EUR = 1 em todos os dias do calendario',
-       CASE WHEN COUNT(*) = 5844 AND MIN(t.Taxa_Para_EUR) = 1 AND MAX(t.Taxa_Para_EUR) = 1 THEN 1 ELSE 0 END, CONCAT('taxas=', COUNT(*))
-FROM dbo.Dim_Taxa_Cambio t JOIN dbo.Dim_Moeda m ON m.SK_Moeda = t.SK_Moeda WHERE m.Codigo_ISO = 'EUR';
+SELECT '2.02 Fact_Taxa_Cambio: EUR para EUR = 1 em todos os dias do calendario',
+       CASE WHEN COUNT(*) = 5844 AND MIN(t.Taxa_Cambio) = 1 AND MAX(t.Taxa_Cambio) = 1 THEN 1 ELSE 0 END, CONCAT('taxas=', COUNT(*))
+FROM dbo.Fact_Taxa_Cambio t
+JOIN dbo.Dim_Moeda mo ON mo.SK_Moeda = t.SK_Moeda_Origem AND mo.Codigo_ISO = 'EUR'
+JOIN dbo.Dim_Moeda md ON md.SK_Moeda = t.SK_Moeda_Destino AND md.Codigo_ISO = 'EUR';
 
 INSERT @T (Teste, Ok, Detalhe)
-SELECT '2.03 Nao ha taxas GBP ate o ETL as carregar', CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END, NULL
-FROM dbo.Dim_Taxa_Cambio t JOIN dbo.Dim_Moeda m ON m.SK_Moeda = t.SK_Moeda WHERE m.Codigo_ISO = 'GBP';
+SELECT '2.03 Nao ha taxas com GBP ate Carregar_Fact_Taxa_Cambio as carregar', CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END, NULL
+FROM dbo.Fact_Taxa_Cambio t
+JOIN dbo.Dim_Moeda m ON m.SK_Moeda IN (t.SK_Moeda_Origem, t.SK_Moeda_Destino) WHERE m.Codigo_ISO = 'GBP';
 
 /*----------------------- 3. Dados de teste (revertidos) --------------------*/
 DECLARE @eur smallint = (SELECT SK_Moeda FROM dbo.Dim_Moeda WHERE Codigo_ISO = 'EUR');
 DECLARE @gbp smallint = (SELECT SK_Moeda FROM dbo.Dim_Moeda WHERE Codigo_ISO = 'GBP');
-DECLARE @h binary(32) = 0x01;
 
--- Cliente 9001: versao 1 (Centro) ate 2025-03-31, versao 2 (Norte) a partir de 2025-04-01 (SCD2)
-INSERT dbo.Dim_Cliente (BK_Cliente, Nome, NIF, Cidade, Zona, Pais, Tipo_Cliente, Segmento, Data_Inicio, Data_Fim, Versao_Atual,
-                        Data_Criacao_Origem, Data_Atualizacao_Origem, Hash_SCD1, Hash_SCD2)
-VALUES (9001, N'Cliente Teste', '999999990', N'Coimbra', N'Centro', N'Portugal', N'Revendedor', N'Alto',
-        '1900-01-01', '2025-03-31', 0, '2025-01-01', '2025-01-01', 0x01, 0x01);
-INSERT dbo.Dim_Cliente (BK_Cliente, Nome, NIF, Cidade, Zona, Pais, Tipo_Cliente, Segmento, Data_Inicio, Data_Fim, Versao_Atual,
-                        Data_Criacao_Origem, Data_Atualizacao_Origem, Hash_SCD1, Hash_SCD2)
-VALUES (9001, N'Cliente Teste', '999999990', N'Porto', N'Norte', N'Portugal', N'Revendedor', N'Alto',
-        '2025-04-01', '9999-12-31', 1, '2025-01-01', '2025-04-01', 0x01, 0x02);
+-- Zonas de teste (Dim_Zona e partilhada por clientes e fornecedores)
+INSERT dbo.Dim_Zona (BK_Zona, Zona, Pais) VALUES (9101, N'Centro', N'Portugal'), (9102, N'Norte', N'Portugal'), (9103, N'Sul', N'Portugal');
+DECLARE @zc int = (SELECT SK_Zona FROM dbo.Dim_Zona WHERE BK_Zona = 9101);
+DECLARE @zn int = (SELECT SK_Zona FROM dbo.Dim_Zona WHERE BK_Zona = 9102);
+DECLARE @zs int = (SELECT SK_Zona FROM dbo.Dim_Zona WHERE BK_Zona = 9103);
+
+-- Cliente 9001: versao 1 (Centro) ate 2025-03-31, versao 2 (Norte) a partir de 2025-04-01 (SCD2; Data_Fim NULL na corrente)
+INSERT dbo.Dim_Cliente (BK_Cliente, Nome, NIF, Cidade, SK_Zona, Tipo_Cliente, Segmento, Data_Inicio, Data_Fim, Versao_Atual,
+                        Data_Criacao_Origem, Data_Atualizacao_Origem)
+VALUES (9001, N'Cliente Teste', '999999990', N'Coimbra', @zc, N'Revendedor', N'Alto',
+        '2025-01-01', '2025-03-31', 0, '2025-01-01', '2025-01-01');
+INSERT dbo.Dim_Cliente (BK_Cliente, Nome, NIF, Cidade, SK_Zona, Tipo_Cliente, Segmento, Data_Inicio, Data_Fim, Versao_Atual,
+                        Data_Criacao_Origem, Data_Atualizacao_Origem)
+VALUES (9001, N'Cliente Teste', '999999990', N'Porto', @zn, N'Revendedor', N'Alto',
+        '2025-04-01', NULL, 1, '2025-01-01', '2025-04-01');
 
 INSERT dbo.Dim_Produto (BK_Produto, Designacao, BK_Familia, Familia, BK_Categoria, Categoria, Taxa_IVA, Data_Inicio, Data_Fim, Versao_Atual,
-                        Data_Criacao_Origem, Data_Atualizacao_Origem, Hash_SCD1, Hash_SCD2)
-VALUES ('PRODTESTE', N'Produto Teste', 'FAMTESTE', N'Teclados', 1, N'Cordas', 23.00, '1900-01-01', '9999-12-31', 1, '2025-01-01', '2025-01-01', 0x01, 0x01);
+                        Data_Criacao_Origem, Data_Atualizacao_Origem)
+VALUES ('PRODTESTE', N'Produto Teste', 'FAMTESTE', N'Teclados', 1, N'Cordas', 23.00, '2025-01-01', NULL, 1, '2025-01-01', '2025-01-01');
 
-INSERT dbo.Dim_Fornecedor (BK_Fornecedor, Nome, NIF, Tipo_Fornecedor, Cidade, Zona, Data_Inicio, Data_Fim, Versao_Atual,
-                           Data_Criacao_Origem, Data_Atualizacao_Origem, Hash_SCD1, Hash_SCD2)
-VALUES (9002, N'Fornecedor Teste', '999999991', N'Material', N'Lisboa', N'Sul', '1900-01-01', '9999-12-31', 1, '2025-01-01', '2025-01-01', 0x01, 0x01);
+INSERT dbo.Dim_Fornecedor (BK_Fornecedor, Nome, NIF, Tipo_Fornecedor, Cidade, SK_Zona, Data_Inicio, Data_Fim, Versao_Atual,
+                           Data_Criacao_Origem, Data_Atualizacao_Origem)
+VALUES (9002, N'Fornecedor Teste', '999999991', N'Material', N'Lisboa', @zs, '2025-01-01', NULL, 1, '2025-01-01', '2025-01-01');
 
 INSERT dbo.Dim_Funcionario (BK_Funcionario, Codigo, Nome, Email, Grupo, Departamento, Data_Inicio, Data_Fim, Versao_Atual,
-                            Data_Criacao_Origem, Data_Atualizacao_Origem, Hash_SCD1, Hash_SCD2)
-VALUES (90, 'teste', N'Func Teste', 'teste@teste.pt', N'Vendedor', N'Armazenagem', '1900-01-01', '9999-12-31', 1, '2025-01-01', '2025-01-01', 0x01, 0x01);
+                            Data_Criacao_Origem, Data_Atualizacao_Origem)
+VALUES (90, 'teste', N'Func Teste', 'teste@teste.pt', N'Vendedor', N'Armazenagem', '2025-01-01', NULL, 1, '2025-01-01', '2025-01-01');
 
 DECLARE @sk_prod int = (SELECT SK_Produto FROM dbo.Dim_Produto WHERE BK_Produto = 'PRODTESTE');
 DECLARE @sk_forn int = (SELECT SK_Fornecedor FROM dbo.Dim_Fornecedor WHERE BK_Fornecedor = 9002);
 DECLARE @sk_func int = (SELECT SK_Funcionario FROM dbo.Dim_Funcionario WHERE BK_Funcionario = 90);
 
-/* SCD2: a pesquisa da SK pela data da fatura devolve a versao vigente nessa data */
+/* SCD2: a pesquisa da SK pela data da fatura devolve a versao vigente nessa data (Data_Fim NULL = ainda vigente) */
 INSERT @T (Teste, Ok, Detalhe)
 SELECT '3.01 SCD2: fatura de 2025-03-15 resolve a versao 1 (Centro)',
-       CASE WHEN COUNT(*) = 1 AND MAX(Zona) = N'Centro' THEN 1 ELSE 0 END, NULL
-FROM dbo.Dim_Cliente WHERE BK_Cliente = 9001 AND '2025-03-15' BETWEEN Data_Inicio AND Data_Fim;
+       CASE WHEN COUNT(*) = 1 AND MAX(z.Zona) = N'Centro' THEN 1 ELSE 0 END, NULL
+FROM dbo.Dim_Cliente c JOIN dbo.Dim_Zona z ON z.SK_Zona = c.SK_Zona
+WHERE c.BK_Cliente = 9001 AND '2025-03-15' >= c.Data_Inicio AND ('2025-03-15' <= c.Data_Fim OR c.Data_Fim IS NULL);
 
 INSERT @T (Teste, Ok, Detalhe)
 SELECT '3.02 SCD2: fatura de 2025-04-01 resolve a versao 2 (Norte), sem sobreposicao',
-       CASE WHEN COUNT(*) = 1 AND MAX(Zona) = N'Norte' THEN 1 ELSE 0 END, NULL
-FROM dbo.Dim_Cliente WHERE BK_Cliente = 9001 AND '2025-04-01' BETWEEN Data_Inicio AND Data_Fim;
+       CASE WHEN COUNT(*) = 1 AND MAX(z.Zona) = N'Norte' THEN 1 ELSE 0 END, NULL
+FROM dbo.Dim_Cliente c JOIN dbo.Dim_Zona z ON z.SK_Zona = c.SK_Zona
+WHERE c.BK_Cliente = 9001 AND '2025-04-01' >= c.Data_Inicio AND ('2025-04-01' <= c.Data_Fim OR c.Data_Fim IS NULL);
 
 INSERT @T (Teste, Ok, Detalhe)
-SELECT '3.03 SCD2: so uma versao corrente por BK',
-       CASE WHEN COUNT(*) = 1 THEN 1 ELSE 0 END, NULL FROM dbo.Dim_Cliente WHERE BK_Cliente = 9001 AND Versao_Atual = 1;
+SELECT '3.03 SCD2: so uma versao corrente por BK, e a corrente tem Data_Fim NULL',
+       CASE WHEN COUNT(*) = 1 AND MAX(CASE WHEN Data_Fim IS NULL THEN 1 ELSE 0 END) = 1 THEN 1 ELSE 0 END, NULL
+FROM dbo.Dim_Cliente WHERE BK_Cliente = 9001 AND Versao_Atual = 1;
 
 DECLARE @sk_cli1 int = (SELECT SK_Cliente FROM dbo.Dim_Cliente WHERE BK_Cliente = 9001 AND Versao_Atual = 0);
 DECLARE @sk_cli2 int = (SELECT SK_Cliente FROM dbo.Dim_Cliente WHERE BK_Cliente = 9001 AND Versao_Atual = 1);
 
 /* Facto: inserir duas linhas (cada uma aponta para a sua versao do cliente) */
-INSERT dbo.Fact_Vendas (SK_Data_Fatura, SK_Data_Pagamento, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda,
-                        Numero_Fatura, BK_Linha_Fatura, BK_Cliente_Origem, Quantidade, Preco_Unitario, Valor_Liquido, Valor_IVA, Frete_Alocado,
-                        Taxa_Cambio, Valor_Liquido_EUR, Valor_IVA_EUR, Frete_Alocado_EUR,
-                        Data_Criacao_Origem, Data_Atualizacao_Origem, ID_Lote_ETL, Hash_Linha)
-VALUES (20250315, -1, @sk_cli1, @sk_prod, @sk_forn, @sk_func, @eur, 'FATTESTE1', 'LINHATESTE1', 9001, 2, 50, 100, 23, 3, 1, 100, 23, 3,
-        '2025-03-15', '2025-03-15', 1, 0x0A),
-       (20250415, 20250501, @sk_cli2, @sk_prod, @sk_forn, @sk_func, @eur, 'FATTESTE2', 'LINHATESTE2', 9001, 1, 80, 80, 18.4, 2.5, 1, 80, 18.4, 2.5,
-        '2025-04-15', '2025-04-15', 1, 0x0B);
+INSERT dbo.Fact_Vendas (SK_Data_Fatura, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda, Numero_Fatura,
+                        SK_Data_Pagamento, BK_Linha_Fatura, Quantidade, Preco_Unitario,
+                        Valor_Liquido, Valor_IVA, Frete_Alocado, Valor_Total,
+                        Valor_Liquido_EUR, Valor_IVA_EUR, Frete_Alocado_EUR, Valor_Total_EUR,
+                        Data_Criacao_Origem, Data_Atualizacao_Origem)
+VALUES (20250315, @sk_cli1, @sk_prod, @sk_forn, @sk_func, @eur, 'FATTESTE1', -1, 'LINHATESTE1', 2, 50,
+        100, 23, 3, 126, 100, 23, 3, 126, '2025-03-15', '2025-03-15'),
+       (20250415, @sk_cli2, @sk_prod, @sk_forn, @sk_func, @eur, 'FATTESTE2', 20250501, 'LINHATESTE2', 1, 80,
+        80, 18.4, 2.5, 100.9, 80, 18.4, 2.5, 100.9, '2025-04-15', '2025-04-15');
 
 INSERT @T (Teste, Ok, Detalhe)
 SELECT '3.04 Facto: 2 linhas inseridas, vendas por zona historica corretas (Centro=100, Norte=80)',
-       CASE WHEN SUM(CASE WHEN c.Zona = N'Centro' AND f.Valor_Liquido = 100 THEN 1 ELSE 0 END) = 1
-             AND SUM(CASE WHEN c.Zona = N'Norte' AND f.Valor_Liquido = 80 THEN 1 ELSE 0 END) = 1 THEN 1 ELSE 0 END, NULL
-FROM dbo.Fact_Vendas f JOIN dbo.Dim_Cliente c ON c.SK_Cliente = f.SK_Cliente WHERE f.BK_Linha_Fatura IN ('LINHATESTE1', 'LINHATESTE2');
+       CASE WHEN SUM(CASE WHEN z.Zona = N'Centro' AND f.Valor_Liquido = 100 THEN 1 ELSE 0 END) = 1
+             AND SUM(CASE WHEN z.Zona = N'Norte' AND f.Valor_Liquido = 80 THEN 1 ELSE 0 END) = 1 THEN 1 ELSE 0 END, NULL
+FROM dbo.Fact_Vendas f JOIN dbo.Dim_Cliente c ON c.SK_Cliente = f.SK_Cliente JOIN dbo.Dim_Zona z ON z.SK_Zona = c.SK_Zona WHERE f.BK_Linha_Fatura IN ('LINHATESTE1', 'LINHATESTE2');
 
 INSERT @T (Teste, Ok, Detalhe)
 SELECT '3.05 Facto: SK_Data_Pagamento = -1 resolve para "Sem data"',
        CASE WHEN d.Nome_Dia_Semana = 'Sem data' THEN 1 ELSE 0 END, NULL
 FROM dbo.Fact_Vendas f JOIN dbo.Dim_Data d ON d.SK_Data = f.SK_Data_Pagamento WHERE f.BK_Linha_Fatura = 'LINHATESTE1';
 
+INSERT @T (Teste, Ok, Detalhe)
+SELECT '3.06 Facto: Valor_Total = Valor_Liquido + Valor_IVA + Frete_Alocado (e em EUR) nas linhas de teste',
+       CASE WHEN COUNT(*) = 2 AND SUM(CASE WHEN Valor_Total = Valor_Liquido + Valor_IVA + Frete_Alocado
+                                            AND Valor_Total_EUR = Valor_Liquido_EUR + Valor_IVA_EUR + Frete_Alocado_EUR THEN 1 ELSE 0 END) = 2
+            THEN 1 ELSE 0 END, NULL
+FROM dbo.Fact_Vendas WHERE BK_Linha_Fatura IN ('LINHATESTE1', 'LINHATESTE2');
+
+/* Fact_Taxa_Cambio: um par GBP para EUR e o inverso num dia */
+INSERT dbo.Fact_Taxa_Cambio (SK_Data, SK_Moeda_Origem, SK_Moeda_Destino, Taxa_Cambio)
+VALUES (20250315, @gbp, @eur, 1.17), (20250315, @eur, @gbp, 0.85470085);
+
+INSERT @T (Teste, Ok, Detalhe)
+SELECT '3.07 Fact_Taxa_Cambio aceita GBP para EUR e EUR para GBP no mesmo dia',
+       CASE WHEN COUNT(*) = 2 THEN 1 ELSE 0 END, NULL
+FROM dbo.Fact_Taxa_Cambio WHERE SK_Data = 20250315 AND SK_Moeda_Origem <> SK_Moeda_Destino;
+
 /*------------------- 4. Violacoes que tem de ser rejeitadas ----------------*/
 -- cada bloco deve gerar erro; se nao gerar, o teste falha
 
-BEGIN TRY  -- BK de linha duplicada
-    INSERT dbo.Fact_Vendas (SK_Data_Fatura, SK_Data_Pagamento, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda,
-        Numero_Fatura, BK_Linha_Fatura, BK_Cliente_Origem, Quantidade, Preco_Unitario, Valor_Liquido, Valor_IVA, Frete_Alocado, Taxa_Cambio,
-        Valor_Liquido_EUR, Valor_IVA_EUR, Frete_Alocado_EUR, Data_Criacao_Origem, Data_Atualizacao_Origem, ID_Lote_ETL, Hash_Linha)
-    VALUES (20250315, -1, @sk_cli1, @sk_prod, @sk_forn, @sk_func, @eur, 'FATTESTE1', 'LINHATESTE1', 9001, 1, 1, 1, 0, 0, 1, 1, 0, 0, '2025-03-15', '2025-03-15', 1, 0x0C);
-    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.01 UQ: BK_Linha_Fatura duplicada e rejeitada', 0, NULL);
-END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.01 UQ: BK_Linha_Fatura duplicada e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
+BEGIN TRY  -- PK composta repetida (mesmas chaves e mesma fatura)
+    INSERT dbo.Fact_Vendas (SK_Data_Fatura, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda, Numero_Fatura,
+        SK_Data_Pagamento, BK_Linha_Fatura, Quantidade, Preco_Unitario, Valor_Liquido, Valor_IVA, Frete_Alocado, Valor_Total,
+        Valor_Liquido_EUR, Valor_IVA_EUR, Frete_Alocado_EUR, Valor_Total_EUR, Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES (20250315, @sk_cli1, @sk_prod, @sk_forn, @sk_func, @eur, 'FATTESTE1', -1, 'LINHAOUTRA', 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, '2025-03-15', '2025-03-15');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.01 PK composta: mesma combinacao de chaves e fatura e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.01 PK composta: mesma combinacao de chaves e fatura e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
+
+BEGIN TRY  -- BK de linha duplicada (outra fatura, mesma linha de origem)
+    INSERT dbo.Fact_Vendas (SK_Data_Fatura, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda, Numero_Fatura,
+        SK_Data_Pagamento, BK_Linha_Fatura, Quantidade, Preco_Unitario, Valor_Liquido, Valor_IVA, Frete_Alocado, Valor_Total,
+        Valor_Liquido_EUR, Valor_IVA_EUR, Frete_Alocado_EUR, Valor_Total_EUR, Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES (20250316, @sk_cli1, @sk_prod, @sk_forn, @sk_func, @eur, 'FATTESTE9', -1, 'LINHATESTE1', 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, '2025-03-16', '2025-03-16');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.02 UQ: BK_Linha_Fatura duplicada e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.02 UQ: BK_Linha_Fatura duplicada e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
 
 BEGIN TRY  -- FK: cliente inexistente
-    INSERT dbo.Fact_Vendas (SK_Data_Fatura, SK_Data_Pagamento, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda,
-        Numero_Fatura, BK_Linha_Fatura, BK_Cliente_Origem, Quantidade, Preco_Unitario, Valor_Liquido, Valor_IVA, Frete_Alocado, Taxa_Cambio,
-        Valor_Liquido_EUR, Valor_IVA_EUR, Frete_Alocado_EUR, Data_Criacao_Origem, Data_Atualizacao_Origem, ID_Lote_ETL, Hash_Linha)
-    VALUES (20250315, -1, 99999999, @sk_prod, @sk_forn, @sk_func, @eur, 'FATX', 'LINHAX', 9001, 1, 1, 1, 0, 0, 1, 1, 0, 0, '2025-03-15', '2025-03-15', 1, 0x0C);
-    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.02 FK: cliente inexistente e rejeitado', 0, NULL);
-END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.02 FK: cliente inexistente e rejeitado', 1, ERROR_MESSAGE()); END CATCH;
+    INSERT dbo.Fact_Vendas (SK_Data_Fatura, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda, Numero_Fatura,
+        SK_Data_Pagamento, BK_Linha_Fatura, Quantidade, Preco_Unitario, Valor_Liquido, Valor_IVA, Frete_Alocado, Valor_Total,
+        Valor_Liquido_EUR, Valor_IVA_EUR, Frete_Alocado_EUR, Valor_Total_EUR, Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES (20250315, 99999999, @sk_prod, @sk_forn, @sk_func, @eur, 'FATX', -1, 'LINHAX', 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, '2025-03-15', '2025-03-15');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.03 FK: cliente inexistente e rejeitado', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.03 FK: cliente inexistente e rejeitado', 1, ERROR_MESSAGE()); END CATCH;
 
-BEGIN TRY  -- sem taxa de cambio no dia (GBP) -> FK composta
-    INSERT dbo.Fact_Vendas (SK_Data_Fatura, SK_Data_Pagamento, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda,
-        Numero_Fatura, BK_Linha_Fatura, BK_Cliente_Origem, Quantidade, Preco_Unitario, Valor_Liquido, Valor_IVA, Frete_Alocado, Taxa_Cambio,
-        Valor_Liquido_EUR, Valor_IVA_EUR, Frete_Alocado_EUR, Data_Criacao_Origem, Data_Atualizacao_Origem, ID_Lote_ETL, Hash_Linha)
-    VALUES (20250315, -1, @sk_cli1, @sk_prod, @sk_forn, @sk_func, @gbp, 'FATX', 'LINHAX2', 9001, 1, 1, 1, 0, 0, 1.17, 1.17, 0, 0, '2025-03-15', '2025-03-15', 1, 0x0C);
-    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.03 FK composta: facto GBP sem taxa nesse dia e rejeitado', 0, NULL);
-END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.03 FK composta: facto GBP sem taxa nesse dia e rejeitado', 1, ERROR_MESSAGE()); END CATCH;
-
-BEGIN TRY  -- taxa nao positiva
-    INSERT dbo.Dim_Taxa_Cambio (SK_Data, SK_Moeda, Taxa_Para_EUR) VALUES (20250315, @gbp, 0);
-    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.04 CK: taxa de cambio <= 0 e rejeitada', 0, NULL);
-END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.04 CK: taxa de cambio <= 0 e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
+BEGIN TRY  -- FK: data de fatura inexistente
+    INSERT dbo.Fact_Vendas (SK_Data_Fatura, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda, Numero_Fatura,
+        SK_Data_Pagamento, BK_Linha_Fatura, Quantidade, Preco_Unitario, Valor_Liquido, Valor_IVA, Frete_Alocado, Valor_Total,
+        Valor_Liquido_EUR, Valor_IVA_EUR, Frete_Alocado_EUR, Valor_Total_EUR, Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES (19990101, @sk_cli1, @sk_prod, @sk_forn, @sk_func, @eur, 'FATX', -1, 'LINHAX2', 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, '2025-03-15', '2025-03-15');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.04 FK: data de fatura fora do calendario e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.04 FK: data de fatura fora do calendario e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
 
 BEGIN TRY  -- facto sem data de fatura
-    INSERT dbo.Fact_Vendas (SK_Data_Fatura, SK_Data_Pagamento, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda,
-        Numero_Fatura, BK_Linha_Fatura, BK_Cliente_Origem, Quantidade, Preco_Unitario, Valor_Liquido, Valor_IVA, Frete_Alocado, Taxa_Cambio,
-        Valor_Liquido_EUR, Valor_IVA_EUR, Frete_Alocado_EUR, Data_Criacao_Origem, Data_Atualizacao_Origem, ID_Lote_ETL, Hash_Linha)
-    VALUES (-1, -1, @sk_cli1, @sk_prod, @sk_forn, @sk_func, @eur, 'FATX', 'LINHAX3', 9001, 1, 1, 1, 0, 0, 1, 1, 0, 0, '2025-03-15', '2025-03-15', 1, 0x0C);
+    INSERT dbo.Fact_Vendas (SK_Data_Fatura, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda, Numero_Fatura,
+        SK_Data_Pagamento, BK_Linha_Fatura, Quantidade, Preco_Unitario, Valor_Liquido, Valor_IVA, Frete_Alocado, Valor_Total,
+        Valor_Liquido_EUR, Valor_IVA_EUR, Frete_Alocado_EUR, Valor_Total_EUR, Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES (-1, @sk_cli1, @sk_prod, @sk_forn, @sk_func, @eur, 'FATX', -1, 'LINHAX3', 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, '2025-03-15', '2025-03-15');
     INSERT @T (Teste, Ok, Detalhe) VALUES ('4.05 CK: SK_Data_Fatura = -1 e rejeitado', 0, NULL);
 END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.05 CK: SK_Data_Fatura = -1 e rejeitado', 1, ERROR_MESSAGE()); END CATCH;
 
-BEGIN TRY  -- segunda versao corrente do mesmo cliente
-    INSERT dbo.Dim_Cliente (BK_Cliente, Nome, NIF, Cidade, Zona, Pais, Tipo_Cliente, Segmento, Data_Inicio, Data_Fim, Versao_Atual,
-                            Data_Criacao_Origem, Data_Atualizacao_Origem, Hash_SCD1, Hash_SCD2)
-    VALUES (9001, N'Cliente Teste', '999999990', N'Faro', N'Sul', N'Portugal', N'Revendedor', N'Alto', '2025-06-01', '9999-12-31', 1, '2025-06-01', '2025-06-01', 0x01, 0x03);
-    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.06 Indice unico: duas versoes correntes do mesmo BK e rejeitado', 0, NULL);
-END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.06 Indice unico: duas versoes correntes do mesmo BK e rejeitado', 1, ERROR_MESSAGE()); END CATCH;
+BEGIN TRY  -- taxa nao positiva
+    INSERT dbo.Fact_Taxa_Cambio (SK_Data, SK_Moeda_Origem, SK_Moeda_Destino, Taxa_Cambio) VALUES (20250316, @gbp, @eur, 0);
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.06 CK: taxa de cambio <= 0 e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.06 CK: taxa de cambio <= 0 e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
 
-BEGIN TRY  -- vigencia incoerente: versao fechada com Data_Fim = 9999
-    INSERT dbo.Dim_Cliente (BK_Cliente, Nome, NIF, Cidade, Zona, Pais, Tipo_Cliente, Segmento, Data_Inicio, Data_Fim, Versao_Atual,
-                            Data_Criacao_Origem, Data_Atualizacao_Origem, Hash_SCD1, Hash_SCD2)
-    VALUES (9003, N'Cliente Teste 3', '999999992', N'Faro', N'Sul', N'Portugal', N'Revendedor', N'Alto', '2025-06-01', '9999-12-31', 0, '2025-06-01', '2025-06-01', 0x01, 0x03);
-    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.07 CK: versao nao corrente com Data_Fim = 9999-12-31 e rejeitada', 0, NULL);
-END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.07 CK: versao nao corrente com Data_Fim = 9999-12-31 e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
+BEGIN TRY  -- taxa repetida (mesmo dia e mesmo par)
+    INSERT dbo.Fact_Taxa_Cambio (SK_Data, SK_Moeda_Origem, SK_Moeda_Destino, Taxa_Cambio) VALUES (20250315, @gbp, @eur, 1.18);
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.07 PK: taxa repetida para o mesmo dia e par de moedas e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.07 PK: taxa repetida para o mesmo dia e par de moedas e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
+
+BEGIN TRY  -- FK: moeda de destino inexistente
+    INSERT dbo.Fact_Taxa_Cambio (SK_Data, SK_Moeda_Origem, SK_Moeda_Destino, Taxa_Cambio) VALUES (20250316, @gbp, 999, 1);
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.08 FK: moeda de destino inexistente e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.08 FK: moeda de destino inexistente e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
+
+BEGIN TRY  -- vigencia incoerente: versao corrente com Data_Fim preenchida
+    INSERT dbo.Dim_Cliente (BK_Cliente, Nome, NIF, Cidade, SK_Zona, Tipo_Cliente, Segmento, Data_Inicio, Data_Fim, Versao_Atual,
+                            Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES (9003, N'Cliente Teste 3', '999999992', N'Faro', @zs, N'Revendedor', N'Alto', '2025-06-01', '2025-12-31', 1, '2025-06-01', '2025-06-01');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.09 CK: versao corrente com Data_Fim preenchida e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.09 CK: versao corrente com Data_Fim preenchida e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
+
+BEGIN TRY  -- vigencia incoerente: versao fechada sem Data_Fim
+    INSERT dbo.Dim_Cliente (BK_Cliente, Nome, NIF, Cidade, SK_Zona, Tipo_Cliente, Segmento, Data_Inicio, Data_Fim, Versao_Atual,
+                            Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES (9005, N'Cliente Teste 5', '999999994', N'Faro', @zs, N'Revendedor', N'Alto', '2025-06-01', NULL, 0, '2025-06-01', '2025-06-01');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.10 CK: versao nao corrente sem Data_Fim e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.10 CK: versao nao corrente sem Data_Fim e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
 
 BEGIN TRY  -- Data_Fim anterior a Data_Inicio
-    INSERT dbo.Dim_Cliente (BK_Cliente, Nome, NIF, Cidade, Zona, Pais, Tipo_Cliente, Segmento, Data_Inicio, Data_Fim, Versao_Atual,
-                            Data_Criacao_Origem, Data_Atualizacao_Origem, Hash_SCD1, Hash_SCD2)
-    VALUES (9004, N'Cliente Teste 4', '999999993', N'Faro', N'Sul', N'Portugal', N'Revendedor', N'Alto', '2025-06-01', '2025-05-01', 0, '2025-06-01', '2025-06-01', 0x01, 0x03);
-    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.08 CK: Data_Fim < Data_Inicio e rejeitada', 0, NULL);
-END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.08 CK: Data_Fim < Data_Inicio e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
+    INSERT dbo.Dim_Cliente (BK_Cliente, Nome, NIF, Cidade, SK_Zona, Tipo_Cliente, Segmento, Data_Inicio, Data_Fim, Versao_Atual,
+                            Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES (9004, N'Cliente Teste 4', '999999993', N'Faro', @zs, N'Revendedor', N'Alto', '2025-06-01', '2025-05-01', 0, '2025-06-01', '2025-06-01');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.11 CK: Data_Fim < Data_Inicio e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.11 CK: Data_Fim < Data_Inicio e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
 
-BEGIN TRY  -- mesma versao (BK, Data_Inicio) duas vezes
+BEGIN TRY  -- a mesma regra de vigencia existe nas outras tres dimensoes SCD
     INSERT dbo.Dim_Produto (BK_Produto, Designacao, BK_Familia, Familia, BK_Categoria, Categoria, Data_Inicio, Data_Fim, Versao_Atual,
-                            Data_Criacao_Origem, Data_Atualizacao_Origem, Hash_SCD1, Hash_SCD2)
-    VALUES ('PRODTESTE', N'Outro', 'FAMTESTE', N'Teclados', 1, N'Cordas', '1900-01-01', '2025-01-01', 0, '2025-01-01', '2025-01-01', 0x01, 0x01);
-    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.09 UQ: (BK, Data_Inicio) duplicado e rejeitado', 0, NULL);
-END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.09 UQ: (BK, Data_Inicio) duplicado e rejeitado', 1, ERROR_MESSAGE()); END CATCH;
+                            Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES ('PRODTESTE2', N'Outro', 'FAMTESTE', N'Teclados', 1, N'Cordas', '2025-01-01', NULL, 0, '2025-01-01', '2025-01-01');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.12 CK: vigencia incoerente em Dim_Produto e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.12 CK: vigencia incoerente em Dim_Produto e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
+
+BEGIN TRY
+    INSERT dbo.Dim_Fornecedor (BK_Fornecedor, Nome, NIF, Tipo_Fornecedor, Cidade, SK_Zona, Data_Inicio, Data_Fim, Versao_Atual,
+                               Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES (9006, N'Forn Teste 2', '999999995', N'Material', N'Lisboa', @zs, '2025-01-01', NULL, 0, '2025-01-01', '2025-01-01');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.13 CK: vigencia incoerente em Dim_Fornecedor e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.13 CK: vigencia incoerente em Dim_Fornecedor e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
+
+BEGIN TRY
+    INSERT dbo.Dim_Funcionario (BK_Funcionario, Codigo, Nome, Grupo, Departamento, Data_Inicio, Data_Fim, Versao_Atual,
+                                Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES (92, 'teste3', N'Func Teste 3', N'Vendedor', N'Armazenagem', '2025-01-01', NULL, 0, '2025-01-01', '2025-01-01');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.14 CK: vigencia incoerente em Dim_Funcionario e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.14 CK: vigencia incoerente em Dim_Funcionario e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
 
 BEGIN TRY  -- Dim_Data: data duplicada com outra SK
     INSERT dbo.Dim_Data (SK_Data, Data, Dia_Mes, Dia_Ano, Dia_Semana, Nome_Dia_Semana, Fim_Semana, Ultimo_Dia_Mes, Semana_Ano, Ano_Semana_ISO,
                          Mes, Nome_Mes, Ano_Mes, Trimestre, Quadrimestre, Semestre, Estacao_Ano, Ano, Feriado_Nacional)
     VALUES (1, '2025-03-15', 15, 74, 6, 'Sabado', 1, 0, 11, 2025, 3, 'Marco', 202503, 1, 1, 1, 'Primavera', 2025, 0);
-    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.10 UQ: Dim_Data com Data repetida e rejeitada', 0, NULL);
-END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.10 UQ: Dim_Data com Data repetida e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.15 UQ: Dim_Data com Data repetida e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.15 UQ: Dim_Data com Data repetida e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
 
-/*------------------------- 5. Tipos e precisao -----------------------------*/
+BEGIN TRY  -- FK: cliente com zona inexistente
+    INSERT dbo.Dim_Cliente (BK_Cliente, Nome, NIF, Cidade, SK_Zona, Tipo_Cliente, Segmento, Data_Inicio, Data_Fim, Versao_Atual,
+                            Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES (9007, N'Cliente Teste 7', '999999996', N'Faro', 99999, N'Revendedor', N'Alto', '2025-06-01', NULL, 1, '2025-06-01', '2025-06-01');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.16 FK: cliente com zona inexistente e rejeitado', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.16 FK: cliente com zona inexistente e rejeitado', 1, ERROR_MESSAGE()); END CATCH;
+
+BEGIN TRY  -- FK: fornecedor com zona inexistente
+    INSERT dbo.Dim_Fornecedor (BK_Fornecedor, Nome, NIF, Tipo_Fornecedor, Cidade, SK_Zona, Data_Inicio, Data_Fim, Versao_Atual,
+                               Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES (9008, N'Forn Teste 3', '999999997', N'Material', N'Lisboa', 99999, '2025-01-01', NULL, 1, '2025-01-01', '2025-01-01');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.17 FK: fornecedor com zona inexistente e rejeitado', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.17 FK: fornecedor com zona inexistente e rejeitado', 1, ERROR_MESSAGE()); END CATCH;
+
+BEGIN TRY  -- BK de zona repetida
+    INSERT dbo.Dim_Zona (BK_Zona, Zona, Pais) VALUES (9101, N'Centro 2', N'Portugal');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('4.18 UQ: BK_Zona repetida e rejeitada', 0, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.18 UQ: BK_Zona repetida e rejeitada', 1, ERROR_MESSAGE()); END CATCH;
+
+/*------------------------- 5. Estrutura e precisao -------------------------*/
 INSERT @T (Teste, Ok, Detalhe)
-SELECT '5.01 Tipos da Fact_Vendas: Quantidade decimal(14,4), valores decimal(19,6), taxa decimal(18,8), lote bigint',
+SELECT '5.01 Tipos da Fact_Vendas: Quantidade decimal(14,4), valores decimal(19,6)',
        CASE WHEN SUM(CASE WHEN (COLUMN_NAME = 'Quantidade' AND DATA_TYPE = 'decimal' AND NUMERIC_PRECISION = 14 AND NUMERIC_SCALE = 4)
-                           OR (COLUMN_NAME IN ('Valor_Liquido', 'Valor_IVA', 'Frete_Alocado', 'Valor_Liquido_EUR', 'Valor_IVA_EUR', 'Frete_Alocado_EUR', 'Preco_Unitario')
-                               AND DATA_TYPE = 'decimal' AND NUMERIC_PRECISION = 19 AND NUMERIC_SCALE = 6)
-                           OR (COLUMN_NAME = 'Taxa_Cambio' AND DATA_TYPE = 'decimal' AND NUMERIC_PRECISION = 18 AND NUMERIC_SCALE = 8)
-                           OR (COLUMN_NAME = 'ID_Lote_ETL' AND DATA_TYPE = 'bigint') THEN 1 ELSE 0 END) = 10 THEN 1 ELSE 0 END, NULL
+                           OR (COLUMN_NAME IN ('Valor_Liquido', 'Valor_IVA', 'Frete_Alocado', 'Valor_Total', 'Valor_Liquido_EUR', 'Valor_IVA_EUR',
+                                               'Frete_Alocado_EUR', 'Valor_Total_EUR', 'Preco_Unitario')
+                               AND DATA_TYPE = 'decimal' AND NUMERIC_PRECISION = 19 AND NUMERIC_SCALE = 6) THEN 1 ELSE 0 END) = 10 THEN 1 ELSE 0 END, NULL
 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Fact_Vendas';
 
 INSERT @T (Teste, Ok, Detalhe)
-SELECT '5.02 Todas as FK do facto apontam para dimensoes (8 FK)', CASE WHEN COUNT(*) = 8 THEN 1 ELSE 0 END, CONCAT('fk=', COUNT(*))
+SELECT '5.02 Fact_Vendas tem 7 chaves estrangeiras (6 dimensoes, Dim_Data em 2 papeis)', CASE WHEN COUNT(*) = 7 THEN 1 ELSE 0 END, CONCAT('fk=', COUNT(*))
 FROM sys.foreign_keys WHERE parent_object_id = OBJECT_ID('dbo.Fact_Vendas');
 
 INSERT @T (Teste, Ok, Detalhe)
-SELECT '5.03 Nenhuma coluna SK_/BK_ do facto aceita NULL',
-       CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END, NULL
+SELECT '5.03 Nenhuma coluna da Fact_Vendas aceita NULL', CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END, NULL
 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Fact_Vendas' AND IS_NULLABLE = 'YES';
+
+INSERT @T (Teste, Ok, Detalhe)
+SELECT '5.04 PK da Fact_Vendas = 7 colunas, com SK_Data_Fatura em primeiro lugar e Numero_Fatura (dimensao degenerada)',
+       CASE WHEN COUNT(*) = 7
+             AND MAX(CASE WHEN ic.key_ordinal = 1 AND c.name = 'SK_Data_Fatura' THEN 1 ELSE 0 END) = 1
+             AND MAX(CASE WHEN c.name = 'Numero_Fatura' THEN 1 ELSE 0 END) = 1
+             AND MAX(CASE WHEN c.name = 'SK_Venda' THEN 1 ELSE 0 END) = 0 THEN 1 ELSE 0 END, CONCAT('colunas=', COUNT(*))
+FROM sys.indexes i
+JOIN sys.index_columns ic ON ic.object_id = i.object_id AND ic.index_id = i.index_id
+JOIN sys.columns c ON c.object_id = ic.object_id AND c.column_id = ic.column_id
+WHERE i.is_primary_key = 1 AND i.object_id = OBJECT_ID('dbo.Fact_Vendas');
+
+INSERT @T (Teste, Ok, Detalhe)
+SELECT '5.05 Sem hashes, SK_Venda, ID_Lote_ETL, BK_Cliente_Origem nem Taxa_Cambio no facto de vendas; sem hashes nas dimensoes',
+       CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END, NULL
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE (TABLE_NAME = 'Fact_Vendas' AND COLUMN_NAME IN ('SK_Venda', 'ID_Lote_ETL', 'BK_Cliente_Origem', 'Taxa_Cambio') OR COLUMN_NAME LIKE 'Hash%')
+  AND TABLE_SCHEMA = 'dbo' AND TABLE_NAME IN ('Fact_Vendas', 'Dim_Cliente', 'Dim_Produto', 'Dim_Fornecedor', 'Dim_Funcionario');
+
+INSERT @T (Teste, Ok, Detalhe)
+SELECT '5.06 Indice nao agrupado na BK de cada uma das 4 dimensoes SCD',
+       CASE WHEN COUNT(*) = 4 THEN 1 ELSE 0 END, CONCAT('indices=', COUNT(*))
+FROM sys.indexes WHERE type_desc = 'NONCLUSTERED' AND name IN ('IX_Dim_Cliente_BK', 'IX_Dim_Produto_BK', 'IX_Dim_Fornecedor_BK', 'IX_Dim_Funcionario_BK');
+
+INSERT @T (Teste, Ok, Detalhe)
+SELECT '5.07 Cada chave estrangeira do facto tem um indice que a tem como primeira coluna',
+       CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END, CONCAT('sem indice=', COUNT(*))
+FROM sys.foreign_key_columns fkc
+WHERE fkc.parent_object_id = OBJECT_ID('dbo.Fact_Vendas')
+  AND NOT EXISTS (SELECT 1 FROM sys.index_columns ic
+                  WHERE ic.object_id = fkc.parent_object_id AND ic.column_id = fkc.parent_column_id AND ic.key_ordinal = 1);
+
+INSERT @T (Teste, Ok, Detalhe)
+SELECT '5.08 Fact_Taxa_Cambio: PK = (SK_Data, SK_Moeda_Origem, SK_Moeda_Destino) e 3 chaves estrangeiras',
+       CASE WHEN (SELECT COUNT(*) FROM sys.index_columns ic JOIN sys.indexes i ON i.object_id = ic.object_id AND i.index_id = ic.index_id
+                  WHERE i.is_primary_key = 1 AND i.object_id = OBJECT_ID('dbo.Fact_Taxa_Cambio')) = 3
+             AND (SELECT COUNT(*) FROM sys.foreign_keys WHERE parent_object_id = OBJECT_ID('dbo.Fact_Taxa_Cambio')) = 3 THEN 1 ELSE 0 END, NULL;
 
 BEGIN TRY  -- email invalido de funcionario (por exemplo dois @) e carregado como NULL (R02)
     INSERT dbo.Dim_Funcionario (BK_Funcionario, Codigo, Nome, Email, Grupo, Departamento, Data_Inicio, Data_Fim, Versao_Atual,
-                                Data_Criacao_Origem, Data_Atualizacao_Origem, Hash_SCD1, Hash_SCD2)
-    VALUES (91, 'teste2', N'Func Sem Email', NULL, N'Vendedor', N'Armazenagem', '1900-01-01', '9999-12-31', 1, '2025-01-01', '2025-01-01', 0x01, 0x01);
-    INSERT @T (Teste, Ok, Detalhe) VALUES ('5.04 Dim_Funcionario aceita Email NULL (email invalido tratado como ausente)', 1, NULL);
-END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('5.04 Dim_Funcionario aceita Email NULL (email invalido tratado como ausente)', 0, ERROR_MESSAGE()); END CATCH;
+                                Data_Criacao_Origem, Data_Atualizacao_Origem)
+    VALUES (91, 'teste2', N'Func Sem Email', NULL, N'Vendedor', N'Armazenagem', '2025-01-01', NULL, 1, '2025-01-01', '2025-01-01');
+    INSERT @T (Teste, Ok, Detalhe) VALUES ('5.09 Dim_Funcionario aceita Email NULL (email invalido tratado como ausente)', 1, NULL);
+END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('5.09 Dim_Funcionario aceita Email NULL (email invalido tratado como ausente)', 0, ERROR_MESSAGE()); END CATCH;
+
+INSERT @T (Teste, Ok, Detalhe)
+SELECT '5.10 Dim_Cliente e Dim_Fornecedor ligam a Dim_Zona por FK (SK_Zona) e ja nao tem Zona nem Pais',
+       CASE WHEN (SELECT COUNT(*) FROM sys.foreign_keys WHERE name IN ('FK_Cliente_Zona', 'FK_Fornecedor_Zona')) = 2
+             AND (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME IN ('Dim_Cliente', 'Dim_Fornecedor') AND COLUMN_NAME IN ('Zona', 'Pais')) = 0
+            THEN 1 ELSE 0 END, NULL;
 
 ROLLBACK TRANSACTION;
 

@@ -1,0 +1,16 @@
+-- Cria as chaves estrangeiras de Fact_Vendas DEPOIS da carga do facto (Execute SQL Task de Carregar_Fact_Vendas).
+-- Idempotente: so cria as que faltam. Falha se o facto tiver uma SK sem correspondencia na dimensao (integridade).
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Fact_Data_Fatura' AND parent_object_id = OBJECT_ID('dbo.Fact_Vendas'))
+	ALTER TABLE [dbo].[Fact_Vendas] ADD CONSTRAINT [FK_Fact_Data_Fatura] FOREIGN KEY ([SK_Data_Fatura]) REFERENCES [dbo].[Dim_Data] ([SK_Data])
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Fact_Data_Pagamento' AND parent_object_id = OBJECT_ID('dbo.Fact_Vendas'))
+	ALTER TABLE [dbo].[Fact_Vendas] ADD CONSTRAINT [FK_Fact_Data_Pagamento] FOREIGN KEY ([SK_Data_Pagamento]) REFERENCES [dbo].[Dim_Data] ([SK_Data])
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Fact_Cliente' AND parent_object_id = OBJECT_ID('dbo.Fact_Vendas'))
+	ALTER TABLE [dbo].[Fact_Vendas] ADD CONSTRAINT [FK_Fact_Cliente] FOREIGN KEY ([SK_Cliente]) REFERENCES [dbo].[Dim_Cliente] ([SK_Cliente])
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Fact_Produto' AND parent_object_id = OBJECT_ID('dbo.Fact_Vendas'))
+	ALTER TABLE [dbo].[Fact_Vendas] ADD CONSTRAINT [FK_Fact_Produto] FOREIGN KEY ([SK_Produto]) REFERENCES [dbo].[Dim_Produto] ([SK_Produto])
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Fact_Fornecedor' AND parent_object_id = OBJECT_ID('dbo.Fact_Vendas'))
+	ALTER TABLE [dbo].[Fact_Vendas] ADD CONSTRAINT [FK_Fact_Fornecedor] FOREIGN KEY ([SK_Fornecedor]) REFERENCES [dbo].[Dim_Fornecedor] ([SK_Fornecedor])
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Fact_Funcionario' AND parent_object_id = OBJECT_ID('dbo.Fact_Vendas'))
+	ALTER TABLE [dbo].[Fact_Vendas] ADD CONSTRAINT [FK_Fact_Funcionario] FOREIGN KEY ([SK_Funcionario]) REFERENCES [dbo].[Dim_Funcionario] ([SK_Funcionario])
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Fact_Moeda' AND parent_object_id = OBJECT_ID('dbo.Fact_Vendas'))
+	ALTER TABLE [dbo].[Fact_Vendas] ADD CONSTRAINT [FK_Fact_Moeda] FOREIGN KEY ([SK_Moeda]) REFERENCES [dbo].[Dim_Moeda] ([SK_Moeda])
