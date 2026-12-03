@@ -1,18 +1,2521 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationName="Microsoft.Package"
   DTS:DelayValidation="True"
-  DTS:DTSID="{3AED70AA-FE73-4EDE-B8B6-1C5F4A6C271A}"
+  DTS:DTSID="{BECC9A77-9148-4D15-8844-097270910B15}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="2070"
   DTS:ObjectName="Extrair_Origem"
   DTS:PackageType="5"
   DTS:VersionBuild="1"
-  DTS:VersionGUID="{D1B12273-3605-4448-AABC-CC1ED41175E5}">
+  DTS:VersionGUID="{05ADC363-5AB6-4C8C-A117-9B4C324B03E8}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AADCAC13-95A2-4E5C-B1F2-EAB7EF48263A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LoadId">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D1552363-B809-42E9-85EC-FF59F7DC0768}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LastExtraction">
+      <DTS:VariableValue
+        DTS:DataType="7">1900-01-01 00:00:00</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B6A35E9A-C716-41DA-B87D-1438A174074A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsZones">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3589D6E1-C972-4240-9D74-B06E551B27FA}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsCategories">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9308864A-13B7-475E-8C1B-234718BA8317}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsFamilies">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EDCD1C17-705E-4236-B143-8C1ECA5DB43F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsSuplliers">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7A1BEF06-2D87-4537-B7DB-2387010F7209}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsEmployees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Preparar"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{7282536D-61FA-4AAA-A49B-7EEC339E262D}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Preparar">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Preparar\Abrir lote"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{DD2D16F6-099B-4650-A9D7-1F80DB43FF78}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Abrir lote"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{C555594D-66DC-4688-9E5C-44EE70A1364C}"
+              SQLTask:BypassPrepare="False"
+              SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;DECLARE @ultima datetime2(3) = (SELECT MAX(extraction_started_at) FROM dbo.stg_load_control WHERE status = 'SUCCEEDED');&#xA;INSERT dbo.stg_load_control (extraction_started_at, status) VALUES (SYSDATETIME(), 'RUNNING');&#xA;SELECT CAST(SCOPE_IDENTITY() AS bigint) AS load_id, CAST(ISNULL(@ultima, '1900-01-01') AS datetime) AS last_extraction;"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="load_id"
+                SQLTask:DtsVariableName="User::LoadId" />
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="last_extraction"
+                SQLTask:DtsVariableName="User::LastExtraction" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tabelas de referencia"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{C269BA67-AE29-457D-A7A8-C917555B2D07}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tabelas de referencia">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Tabelas de referencia\Extrair zones"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{24F2587E-FABF-4B0A-8AC4-D3381E725392}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Extrair zones"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair zones\Origem zones"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="Origem zones"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset"></property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [code], [zone] FROM [dbo].[zones]</property>
+                    <property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
+                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Tabelas de referencia\Extrair zones\Origem zones.Connections[OleDbConnection]"
+                      connectionManagerID="{0BDB563D-1648-4CF6-91D2-B1ADB13C84A3}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[Origem]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Output].Columns[code]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Output].ExternalColumns[code]"
+                          precision="5"
+                          scale="0"
+                          lineageId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Output].Columns[code]"
+                          name="code"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Output].Columns[zone]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Output].ExternalColumns[zone]"
+                          codePage="1252"
+                          length="50"
+                          lineageId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Output].Columns[zone]"
+                          name="zone"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Output].ExternalColumns[code]"
+                          dataType="numeric"
+                          precision="5"
+                          scale="0"
+                          name="code" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Output].ExternalColumns[zone]"
+                          dataType="str"
+                          codePage="1252"
+                          length="50"
+                          name="zone" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Error Output].Columns[code]"
+                          dataType="numeric"
+                          precision="5"
+                          scale="0"
+                          lineageId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Error Output].Columns[code]"
+                          name="code" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Error Output].Columns[zone]"
+                          dataType="str"
+                          codePage="1252"
+                          length="50"
+                          lineageId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Error Output].Columns[zone]"
+                          name="zone" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair zones\Contar linhas"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow."
+                  name="Contar linhas">
+                  <properties>
+                    <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::RowsZones</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\Tabelas de referencia\Extrair zones\Contar linhas.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair zones\Contar linhas.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\Tabelas de referencia\Extrair zones\Contar linhas.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Staging stg_zones"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[stg_zones]</property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+                    <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination." name="FastLoadKeepIdentity">false</property>
+                    <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination." name="FastLoadKeepNulls">true</property>
+                    <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 10000</property>
+                    <property dataType="System.Int32" description="Specifies when commits are issued during data insertion." name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Connections[OleDbConnection]"
+                      connectionManagerID="{C555594D-66DC-4688-9E5C-44EE70A1364C}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Inputs[OLE DB Destination Input].Columns[code]"
+                          cachedDataType="numeric"
+                      cachedPrecision="5"
+                      cachedScale="0"
+                          cachedName="code"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Inputs[OLE DB Destination Input].ExternalColumns[code]"
+                          lineageId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Output].Columns[code]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Inputs[OLE DB Destination Input].Columns[zone]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="50"
+                          cachedName="zone"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                          lineageId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Output].Columns[zone]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Inputs[OLE DB Destination Input].ExternalColumns[code]"
+                          dataType="numeric"
+                          precision="5"
+                          scale="0"
+                          name="code" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                          dataType="str"
+                          codePage="1252"
+                          length="50"
+                          name="zone" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Tabelas de referencia\Extrair zones.Paths[OLE DB Source Output]"
+                  endId="Package\Tabelas de referencia\Extrair zones\Contar linhas.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\Tabelas de referencia\Extrair zones\Origem zones.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\Tabelas de referencia\Extrair zones.Paths[Row Count Output 1]"
+                  endId="Package\Tabelas de referencia\Extrair zones\Staging stg_zones.Inputs[OLE DB Destination Input]"
+                  name="Row Count Output 1"
+                  startId="Package\Tabelas de referencia\Extrair zones\Contar linhas.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Tabelas de referencia\Extrair categories"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{703A3D43-963B-4801-A978-807C9C704216}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Extrair categories"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair categories\Origem categories"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="Origem categories"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset"></property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [Code], [Category] FROM [dbo].[categories]</property>
+                    <property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
+                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Tabelas de referencia\Extrair categories\Origem categories.Connections[OleDbConnection]"
+                      connectionManagerID="{0BDB563D-1648-4CF6-91D2-B1ADB13C84A3}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[Origem]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Output].Columns[Code]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Output].ExternalColumns[Code]"
+                          lineageId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Output].Columns[Code]"
+                          name="Code"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Output].Columns[Category]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Output].ExternalColumns[Category]"
+                          codePage="1252"
+                          length="35"
+                          lineageId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Output].Columns[Category]"
+                          name="Category"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Output].ExternalColumns[Code]"
+                          dataType="i4"
+                          name="Code" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Output].ExternalColumns[Category]"
+                          dataType="str"
+                          codePage="1252"
+                          length="35"
+                          name="Category" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Error Output].Columns[Code]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Error Output].Columns[Code]"
+                          name="Code" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Error Output].Columns[Category]"
+                          dataType="str"
+                          codePage="1252"
+                          length="35"
+                          lineageId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Error Output].Columns[Category]"
+                          name="Category" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair categories\Contar linhas"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow."
+                  name="Contar linhas">
+                  <properties>
+                    <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::RowsCategories</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\Tabelas de referencia\Extrair categories\Contar linhas.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair categories\Contar linhas.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\Tabelas de referencia\Extrair categories\Contar linhas.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Staging stg_categories"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[stg_categories]</property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+                    <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination." name="FastLoadKeepIdentity">false</property>
+                    <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination." name="FastLoadKeepNulls">true</property>
+                    <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 10000</property>
+                    <property dataType="System.Int32" description="Specifies when commits are issued during data insertion." name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Connections[OleDbConnection]"
+                      connectionManagerID="{C555594D-66DC-4688-9E5C-44EE70A1364C}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Inputs[OLE DB Destination Input].Columns[Code]"
+                          cachedDataType="i4"
+                          cachedName="Code"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Inputs[OLE DB Destination Input].ExternalColumns[Code]"
+                          lineageId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Output].Columns[Code]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Inputs[OLE DB Destination Input].Columns[Category]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="35"
+                          cachedName="Category"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
+                          lineageId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Output].Columns[Category]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Inputs[OLE DB Destination Input].ExternalColumns[Code]"
+                          dataType="i4"
+                          name="Code" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
+                          dataType="str"
+                          codePage="1252"
+                          length="35"
+                          name="Category" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Tabelas de referencia\Extrair categories.Paths[OLE DB Source Output]"
+                  endId="Package\Tabelas de referencia\Extrair categories\Contar linhas.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\Tabelas de referencia\Extrair categories\Origem categories.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\Tabelas de referencia\Extrair categories.Paths[Row Count Output 1]"
+                  endId="Package\Tabelas de referencia\Extrair categories\Staging stg_categories.Inputs[OLE DB Destination Input]"
+                  name="Row Count Output 1"
+                  startId="Package\Tabelas de referencia\Extrair categories\Contar linhas.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Tabelas de referencia\Extrair families"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{488A6EE0-2C1E-416F-9EF4-E8FD9BF8DF7B}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Extrair families"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair families\Origem families"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="Origem families"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset"></property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [reference], [name], [classification], [create_date], [create_time], [last_update_date], [last_update_time] FROM [dbo].[families]</property>
+                    <property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
+                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Tabelas de referencia\Extrair families\Origem families.Connections[OleDbConnection]"
+                      connectionManagerID="{0BDB563D-1648-4CF6-91D2-B1ADB13C84A3}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[Origem]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[reference]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[reference]"
+                          codePage="1252"
+                          length="18"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[reference]"
+                          name="reference"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[name]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          codePage="1252"
+                          length="60"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[name]"
+                          name="name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[classification]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[classification]"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[classification]"
+                          name="classification"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[create_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[create_date]"
+                          name="create_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[create_time]"
+                          dataType="dbTime2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                          scale="7"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[create_time]"
+                          name="create_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                          name="last_update_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                          dataType="dbTime2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                          scale="7"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                          name="last_update_time"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[reference]"
+                          dataType="str"
+                          codePage="1252"
+                          length="18"
+                          name="reference" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="60"
+                          name="name" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[classification]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="classification" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                          dataType="dbDate"
+                          name="create_date" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="create_time" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                          dataType="dbDate"
+                          name="last_update_date" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="last_update_time" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[reference]"
+                          dataType="str"
+                          codePage="1252"
+                          length="18"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[reference]"
+                          name="reference" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="60"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[name]"
+                          name="name" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[classification]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[classification]"
+                          name="classification" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                          name="create_date" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                          name="create_time" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                          name="last_update_date" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                          name="last_update_time" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair families\Contar linhas"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow."
+                  name="Contar linhas">
+                  <properties>
+                    <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::RowsFamilies</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\Tabelas de referencia\Extrair families\Contar linhas.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair families\Contar linhas.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\Tabelas de referencia\Extrair families\Contar linhas.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair families\Staging stg_families"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Staging stg_families"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[stg_families]</property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+                    <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination." name="FastLoadKeepIdentity">false</property>
+                    <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination." name="FastLoadKeepNulls">true</property>
+                    <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 10000</property>
+                    <property dataType="System.Int32" description="Specifies when commits are issued during data insertion." name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Connections[OleDbConnection]"
+                      connectionManagerID="{C555594D-66DC-4688-9E5C-44EE70A1364C}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].Columns[reference]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="18"
+                          cachedName="reference"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[reference]"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[reference]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].Columns[name]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="60"
+                          cachedName="name"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[name]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].Columns[classification]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="20"
+                          cachedName="classification"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[classification]"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[classification]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].Columns[create_date]"
+                          cachedDataType="dbDate"
+                          cachedName="create_date"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[create_date]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].Columns[create_time]"
+                          cachedDataType="dbTime2"
+                      cachedScale="7"
+                          cachedName="create_time"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[create_time]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                          cachedDataType="dbDate"
+                          cachedName="last_update_date"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                          cachedDataType="dbTime2"
+                      cachedScale="7"
+                          cachedName="last_update_time"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[reference]"
+                          dataType="str"
+                          codePage="1252"
+                          length="18"
+                          name="reference" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="60"
+                          name="name" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[classification]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="classification" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          dataType="dbDate"
+                          name="create_date" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="create_time" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          dataType="dbDate"
+                          name="last_update_date" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="last_update_time" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Tabelas de referencia\Extrair families.Paths[OLE DB Source Output]"
+                  endId="Package\Tabelas de referencia\Extrair families\Contar linhas.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\Tabelas de referencia\Extrair families\Origem families.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\Tabelas de referencia\Extrair families.Paths[Row Count Output 1]"
+                  endId="Package\Tabelas de referencia\Extrair families\Staging stg_families.Inputs[OLE DB Destination Input]"
+                  name="Row Count Output 1"
+                  startId="Package\Tabelas de referencia\Extrair families\Contar linhas.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Tabelas de referencia\Extrair suplliers"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{DABA16C6-1099-4E5B-9EFF-6AF81FDD8FB3}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Extrair suplliers"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="Origem suplliers"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset"></property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [number], [name], [phone], [contact], [address], [city], [zip_code], [taxpayer_number], [zone], [type], [days_pay_invoices], [contact_position], [email], [nationality], [mobile], [create_date], [create_time], [last_update_date], [last_update_time] FROM [dbo].[suplliers]</property>
+                    <property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
+                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Connections[OleDbConnection]"
+                      connectionManagerID="{0BDB563D-1648-4CF6-91D2-B1ADB13C84A3}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[Origem]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[number]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[number]"
+                          precision="10"
+                          scale="0"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[number]"
+                          name="number"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[name]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          codePage="1252"
+                          length="55"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[name]"
+                          name="name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[phone]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[phone]"
+                          codePage="1252"
+                          length="60"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[phone]"
+                          name="phone"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[contact]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[contact]"
+                          codePage="1252"
+                          length="30"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[contact]"
+                          name="contact"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[address]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[address]"
+                          codePage="1252"
+                          length="55"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[address]"
+                          name="address"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[city]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[city]"
+                          codePage="1252"
+                          length="43"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[city]"
+                          name="city"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[zip_code]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[zip_code]"
+                          codePage="1252"
+                          length="45"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[zip_code]"
+                          name="zip_code"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[taxpayer_number]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[taxpayer_number]"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[taxpayer_number]"
+                          name="taxpayer_number"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[zone]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[zone]"
+                          precision="5"
+                          scale="0"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[zone]"
+                          name="zone"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[type]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[type]"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[type]"
+                          name="type"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[days_pay_invoices]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[days_pay_invoices]"
+                          precision="3"
+                          scale="0"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[days_pay_invoices]"
+                          name="days_pay_invoices"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[contact_position]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[contact_position]"
+                          codePage="1252"
+                          length="15"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[contact_position]"
+                          name="contact_position"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[email]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[email]"
+                          codePage="1252"
+                          length="45"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[email]"
+                          name="email"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[nationality]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[nationality]"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[nationality]"
+                          name="nationality"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[mobile]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[mobile]"
+                          codePage="1252"
+                          length="45"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[mobile]"
+                          name="mobile"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[create_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[create_date]"
+                          name="create_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[create_time]"
+                          dataType="dbTime2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                          scale="7"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[create_time]"
+                          name="create_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                          name="last_update_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                          dataType="dbTime2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                          scale="7"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                          name="last_update_time"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[number]"
+                          dataType="numeric"
+                          precision="10"
+                          scale="0"
+                          name="number" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="55"
+                          name="name" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[phone]"
+                          dataType="str"
+                          codePage="1252"
+                          length="60"
+                          name="phone" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[contact]"
+                          dataType="str"
+                          codePage="1252"
+                          length="30"
+                          name="contact" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[address]"
+                          dataType="str"
+                          codePage="1252"
+                          length="55"
+                          name="address" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[city]"
+                          dataType="str"
+                          codePage="1252"
+                          length="43"
+                          name="city" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[zip_code]"
+                          dataType="str"
+                          codePage="1252"
+                          length="45"
+                          name="zip_code" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[taxpayer_number]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="taxpayer_number" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[zone]"
+                          dataType="numeric"
+                          precision="5"
+                          scale="0"
+                          name="zone" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[type]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="type" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[days_pay_invoices]"
+                          dataType="numeric"
+                          precision="3"
+                          scale="0"
+                          name="days_pay_invoices" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[contact_position]"
+                          dataType="str"
+                          codePage="1252"
+                          length="15"
+                          name="contact_position" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[email]"
+                          dataType="str"
+                          codePage="1252"
+                          length="45"
+                          name="email" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[nationality]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="nationality" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[mobile]"
+                          dataType="str"
+                          codePage="1252"
+                          length="45"
+                          name="mobile" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                          dataType="dbDate"
+                          name="create_date" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="create_time" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                          dataType="dbDate"
+                          name="last_update_date" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="last_update_time" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[number]"
+                          dataType="numeric"
+                          precision="10"
+                          scale="0"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[number]"
+                          name="number" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="55"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[name]"
+                          name="name" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[phone]"
+                          dataType="str"
+                          codePage="1252"
+                          length="60"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[phone]"
+                          name="phone" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[contact]"
+                          dataType="str"
+                          codePage="1252"
+                          length="30"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[contact]"
+                          name="contact" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[address]"
+                          dataType="str"
+                          codePage="1252"
+                          length="55"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[address]"
+                          name="address" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[city]"
+                          dataType="str"
+                          codePage="1252"
+                          length="43"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[city]"
+                          name="city" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[zip_code]"
+                          dataType="str"
+                          codePage="1252"
+                          length="45"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[zip_code]"
+                          name="zip_code" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[taxpayer_number]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[taxpayer_number]"
+                          name="taxpayer_number" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[zone]"
+                          dataType="numeric"
+                          precision="5"
+                          scale="0"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[zone]"
+                          name="zone" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[type]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[type]"
+                          name="type" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[days_pay_invoices]"
+                          dataType="numeric"
+                          precision="3"
+                          scale="0"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[days_pay_invoices]"
+                          name="days_pay_invoices" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[contact_position]"
+                          dataType="str"
+                          codePage="1252"
+                          length="15"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[contact_position]"
+                          name="contact_position" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[email]"
+                          dataType="str"
+                          codePage="1252"
+                          length="45"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[email]"
+                          name="email" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[nationality]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[nationality]"
+                          name="nationality" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[mobile]"
+                          dataType="str"
+                          codePage="1252"
+                          length="45"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[mobile]"
+                          name="mobile" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                          name="create_date" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                          name="create_time" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                          name="last_update_date" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                          name="last_update_time" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair suplliers\Contar linhas"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow."
+                  name="Contar linhas">
+                  <properties>
+                    <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::RowsSuplliers</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\Tabelas de referencia\Extrair suplliers\Contar linhas.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair suplliers\Contar linhas.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\Tabelas de referencia\Extrair suplliers\Contar linhas.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Staging stg_suplliers"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[stg_suplliers]</property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+                    <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination." name="FastLoadKeepIdentity">false</property>
+                    <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination." name="FastLoadKeepNulls">true</property>
+                    <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 10000</property>
+                    <property dataType="System.Int32" description="Specifies when commits are issued during data insertion." name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Connections[OleDbConnection]"
+                      connectionManagerID="{C555594D-66DC-4688-9E5C-44EE70A1364C}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[number]"
+                          cachedDataType="numeric"
+                      cachedPrecision="10"
+                      cachedScale="0"
+                          cachedName="number"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[number]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[name]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="55"
+                          cachedName="name"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[name]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[phone]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="60"
+                          cachedName="phone"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[phone]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[phone]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[contact]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="30"
+                          cachedName="contact"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[contact]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[contact]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[address]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="55"
+                          cachedName="address"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[address]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[address]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[city]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="43"
+                          cachedName="city"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[city]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[zip_code]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="45"
+                          cachedName="zip_code"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[zip_code]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[zip_code]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[taxpayer_number]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="20"
+                          cachedName="taxpayer_number"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[taxpayer_number]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[zone]"
+                          cachedDataType="numeric"
+                      cachedPrecision="5"
+                      cachedScale="0"
+                          cachedName="zone"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[zone]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[type]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="20"
+                          cachedName="type"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[type]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[days_pay_invoices]"
+                          cachedDataType="numeric"
+                      cachedPrecision="3"
+                      cachedScale="0"
+                          cachedName="days_pay_invoices"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[days_pay_invoices]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[days_pay_invoices]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[contact_position]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="15"
+                          cachedName="contact_position"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[contact_position]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[contact_position]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[email]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="45"
+                          cachedName="email"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[email]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[email]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[nationality]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="20"
+                          cachedName="nationality"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[nationality]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[nationality]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[mobile]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="45"
+                          cachedName="mobile"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[mobile]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[mobile]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[create_date]"
+                          cachedDataType="dbDate"
+                          cachedName="create_date"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[create_date]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[create_time]"
+                          cachedDataType="dbTime2"
+                      cachedScale="7"
+                          cachedName="create_time"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[create_time]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                          cachedDataType="dbDate"
+                          cachedName="last_update_date"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                          cachedDataType="dbTime2"
+                      cachedScale="7"
+                          cachedName="last_update_time"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                          dataType="numeric"
+                          precision="10"
+                          scale="0"
+                          name="number" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="55"
+                          name="name" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[phone]"
+                          dataType="str"
+                          codePage="1252"
+                          length="60"
+                          name="phone" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[contact]"
+                          dataType="str"
+                          codePage="1252"
+                          length="30"
+                          name="contact" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[address]"
+                          dataType="str"
+                          codePage="1252"
+                          length="55"
+                          name="address" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                          dataType="str"
+                          codePage="1252"
+                          length="43"
+                          name="city" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[zip_code]"
+                          dataType="str"
+                          codePage="1252"
+                          length="45"
+                          name="zip_code" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="taxpayer_number" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                          dataType="numeric"
+                          precision="5"
+                          scale="0"
+                          name="zone" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="type" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[days_pay_invoices]"
+                          dataType="numeric"
+                          precision="3"
+                          scale="0"
+                          name="days_pay_invoices" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[contact_position]"
+                          dataType="str"
+                          codePage="1252"
+                          length="15"
+                          name="contact_position" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[email]"
+                          dataType="str"
+                          codePage="1252"
+                          length="45"
+                          name="email" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[nationality]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="nationality" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[mobile]"
+                          dataType="str"
+                          codePage="1252"
+                          length="45"
+                          name="mobile" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          dataType="dbDate"
+                          name="create_date" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="create_time" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          dataType="dbDate"
+                          name="last_update_date" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="last_update_time" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Tabelas de referencia\Extrair suplliers.Paths[OLE DB Source Output]"
+                  endId="Package\Tabelas de referencia\Extrair suplliers\Contar linhas.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\Tabelas de referencia\Extrair suplliers\Origem suplliers.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\Tabelas de referencia\Extrair suplliers.Paths[Row Count Output 1]"
+                  endId="Package\Tabelas de referencia\Extrair suplliers\Staging stg_suplliers.Inputs[OLE DB Destination Input]"
+                  name="Row Count Output 1"
+                  startId="Package\Tabelas de referencia\Extrair suplliers\Contar linhas.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Tabelas de referencia\Extrair employees"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{84C9CF3C-7879-4DEA-94C5-1A37454ED1EF}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Extrair employees"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair employees\Origem employees"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="Origem employees"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset"></property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [number], [code], [name], [group], [departament], [email], [chief], [create_date], [create_time], [last_update_date], [last_update_time] FROM [dbo].[employees]</property>
+                    <property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
+                    <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Connections[OleDbConnection]"
+                      connectionManagerID="{0BDB563D-1648-4CF6-91D2-B1ADB13C84A3}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[Origem]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[number]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[number]"
+                          precision="6"
+                          scale="0"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[number]"
+                          name="number"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[code]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[code]"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[code]"
+                          name="code"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[name]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          codePage="1252"
+                          length="30"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[name]"
+                          name="name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[group]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[group]"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[group]"
+                          name="group"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[departament]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[departament]"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[departament]"
+                          name="departament"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[email]"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[email]"
+                          codePage="1252"
+                          length="100"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[email]"
+                          name="email"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[chief]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[chief]"
+                          precision="6"
+                          scale="0"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[chief]"
+                          name="chief"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[create_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[create_date]"
+                          name="create_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[create_time]"
+                          dataType="dbTime2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                          scale="7"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[create_time]"
+                          name="create_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[last_update_date]"
+                          name="last_update_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                          dataType="dbTime2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                          scale="7"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[last_update_time]"
+                          name="last_update_time"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[number]"
+                          dataType="numeric"
+                          precision="6"
+                          scale="0"
+                          name="number" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[code]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="code" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="30"
+                          name="name" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[group]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="group" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[departament]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="departament" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[email]"
+                          dataType="str"
+                          codePage="1252"
+                          length="100"
+                          name="email" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[chief]"
+                          dataType="numeric"
+                          precision="6"
+                          scale="0"
+                          name="chief" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[create_date]"
+                          dataType="dbDate"
+                          name="create_date" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="create_time" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[last_update_date]"
+                          dataType="dbDate"
+                          name="last_update_date" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].ExternalColumns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="last_update_time" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[number]"
+                          dataType="numeric"
+                          precision="6"
+                          scale="0"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[number]"
+                          name="number" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[code]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[code]"
+                          name="code" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="30"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[name]"
+                          name="name" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[group]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[group]"
+                          name="group" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[departament]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[departament]"
+                          name="departament" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[email]"
+                          dataType="str"
+                          codePage="1252"
+                          length="100"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[email]"
+                          name="email" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[chief]"
+                          dataType="numeric"
+                          precision="6"
+                          scale="0"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[chief]"
+                          name="chief" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[create_date]"
+                          name="create_date" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[create_time]"
+                          name="create_time" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                          dataType="dbDate"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[last_update_date]"
+                          name="last_update_date" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[last_update_time]"
+                          name="last_update_time" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair employees\Contar linhas"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow."
+                  name="Contar linhas">
+                  <properties>
+                    <property dataType="System.String" description="Specifies the variable to hold the row count." name="VariableName">User::RowsEmployees</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\Tabelas de referencia\Extrair employees\Contar linhas.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair employees\Contar linhas.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\Tabelas de referencia\Extrair employees\Contar linhas.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Staging stg_employees"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                    <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[stg_employees]</property>
+                    <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+                    <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                    <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                    <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+                    <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination." name="FastLoadKeepIdentity">false</property>
+                    <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination." name="FastLoadKeepNulls">true</property>
+                    <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 10000</property>
+                    <property dataType="System.Int32" description="Specifies when commits are issued during data insertion." name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Connections[OleDbConnection]"
+                      connectionManagerID="{C555594D-66DC-4688-9E5C-44EE70A1364C}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].Columns[number]"
+                          cachedDataType="numeric"
+                      cachedPrecision="6"
+                      cachedScale="0"
+                          cachedName="number"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[number]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].Columns[code]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="20"
+                          cachedName="code"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[code]"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[code]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].Columns[name]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="30"
+                          cachedName="name"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[name]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].Columns[group]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="20"
+                          cachedName="group"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[group]"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[group]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].Columns[departament]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="20"
+                          cachedName="departament"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[departament]"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[departament]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].Columns[email]"
+                          cachedDataType="str"
+                      cachedCodepage="1252"
+                      cachedLength="100"
+                          cachedName="email"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[email]"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[email]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].Columns[chief]"
+                          cachedDataType="numeric"
+                      cachedPrecision="6"
+                      cachedScale="0"
+                          cachedName="chief"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[chief]"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[chief]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].Columns[create_date]"
+                          cachedDataType="dbDate"
+                          cachedName="create_date"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[create_date]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].Columns[create_time]"
+                          cachedDataType="dbTime2"
+                      cachedScale="7"
+                          cachedName="create_time"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[create_time]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].Columns[last_update_date]"
+                          cachedDataType="dbDate"
+                          cachedName="last_update_date"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[last_update_date]" />
+                        <inputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].Columns[last_update_time]"
+                          cachedDataType="dbTime2"
+                      cachedScale="7"
+                          cachedName="last_update_time"
+                          externalMetadataColumnId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output].Columns[last_update_time]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                          dataType="numeric"
+                          precision="6"
+                          scale="0"
+                          name="number" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[code]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="code" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                          dataType="str"
+                          codePage="1252"
+                          length="30"
+                          name="name" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[group]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="group" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[departament]"
+                          dataType="str"
+                          codePage="1252"
+                          length="20"
+                          name="departament" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[email]"
+                          dataType="str"
+                          codePage="1252"
+                          length="100"
+                          name="email" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[chief]"
+                          dataType="numeric"
+                          precision="6"
+                          scale="0"
+                          name="chief" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[create_date]"
+                          dataType="dbDate"
+                          name="create_date" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[create_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="create_time" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[last_update_date]"
+                          dataType="dbDate"
+                          name="last_update_date" />
+                        <externalMetadataColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input].ExternalColumns[last_update_time]"
+                          dataType="dbTime2"
+                          scale="7"
+                          name="last_update_time" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Tabelas de referencia\Extrair employees.Paths[OLE DB Source Output]"
+                  endId="Package\Tabelas de referencia\Extrair employees\Contar linhas.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\Tabelas de referencia\Extrair employees\Origem employees.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\Tabelas de referencia\Extrair employees.Paths[Row Count Output 1]"
+                  endId="Package\Tabelas de referencia\Extrair employees\Staging stg_employees.Inputs[OLE DB Destination Input]"
+                  name="Row Count Output 1"
+                  startId="Package\Tabelas de referencia\Extrair employees\Contar linhas.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{5C90EE7A-0DA4-440A-9804-7D7935ADBDC1}"
+      DTS:From="Package\Preparar"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Tabelas de referencia" />
+  </DTS:PrecedenceConstraints>
 </DTS:Executable>
