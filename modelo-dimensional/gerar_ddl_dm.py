@@ -29,7 +29,7 @@ GO
 """
 
 partes = [cabecalho]
-for f in sorted(dm.glob("*.sql"), key=lambda p: p.name):
+for f in sorted(dm.glob("*.sql"), key=lambda p: p.name.lower()):
     partes.append(f"/*---- {f.name} ----*/\n{f.read_text(encoding='utf-8').rstrip()}\nGO\n")
 partes.append(f"/*---- Queries/CreateFKs.sql (corre depois da carga do facto; aqui, no fim do DDL) ----*/\n"
               f"{(qr / 'CreateFKs.sql').read_text(encoding='utf-8').rstrip()}\nGO\n")

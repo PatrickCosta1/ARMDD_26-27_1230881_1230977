@@ -39,7 +39,7 @@
 <text x="34" y="286" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Estacao_Ano</text>
 <text x="34" y="305" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Ano</text>
 <text x="34" y="324" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Feriado_Nacional</text>
-<rect x="26" y="360" width="205" height="283" rx="4" fill="#fff" stroke="#2980b9" stroke-width="2"/>
+<rect x="26" y="360" width="205" height="264" rx="4" fill="#fff" stroke="#2980b9" stroke-width="2"/>
 <rect x="26" y="360" width="205" height="28" rx="4" fill="#2980b9"/>
 <text x="128" y="379" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Dim_Cliente (SCD 1 e 2)</text>
 <text x="34" y="406" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#222">PK  SK_Cliente</text>
@@ -47,14 +47,13 @@
 <text x="34" y="444" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Nome</text>
 <text x="34" y="463" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">NIF</text>
 <text x="34" y="482" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Cidade*</text>
-<text x="34" y="501" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Zona*</text>
-<text x="34" y="520" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Pais*</text>
-<text x="34" y="539" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Tipo_Cliente*</text>
-<text x="34" y="558" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Segmento*</text>
-<text x="34" y="577" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Vendedor_Atribuido*</text>
-<text x="34" y="596" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Data_Inicio</text>
-<text x="34" y="615" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Data_Fim</text>
-<text x="34" y="634" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Versao_Atual</text>
+<text x="34" y="501" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#222">FK  SK_Zona*</text>
+<text x="34" y="520" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Tipo_Cliente*</text>
+<text x="34" y="539" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Segmento*</text>
+<text x="34" y="558" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Vendedor_Atribuido*</text>
+<text x="34" y="577" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Data_Inicio</text>
+<text x="34" y="596" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Data_Fim</text>
+<text x="34" y="615" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Versao_Atual</text>
 <rect x="26" y="670" width="205" height="226" rx="4" fill="#fff" stroke="#16a085" stroke-width="2"/>
 <rect x="26" y="670" width="205" height="28" rx="4" fill="#16a085"/>
 <text x="128" y="689" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Dim_Funcionario (SCD 1 e 2)</text>
@@ -91,7 +90,7 @@
 <text x="612" y="433" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">NIF</text>
 <text x="612" y="452" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Tipo_Fornecedor*</text>
 <text x="612" y="471" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Cidade*</text>
-<text x="612" y="490" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Zona*</text>
+<text x="612" y="490" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#222">FK  SK_Zona*</text>
 <text x="612" y="509" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Nacionalidade</text>
 <text x="612" y="528" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Data_Inicio</text>
 <text x="612" y="547" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Data_Fim</text>
@@ -143,10 +142,23 @@
 <text x="20" y="94" text-anchor="end" font-size="13" font-weight="700" fill="#222">1</text>
 <text x="718.5" y="901" text-anchor="middle" font-size="13" font-weight="700" fill="#222">N</text>
 <text x="417.5" y="897" text-anchor="middle" font-size="11" fill="#222">SK_Data (data da cotação)</text>
+<rect x="295" y="760" width="245" height="112" rx="4" fill="#fff" stroke="#f39c12" stroke-width="2"/>
+<rect x="295" y="760" width="245" height="28" rx="4" fill="#f39c12"/>
+<text x="417" y="779" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Dim_Zona (partilhada)</text>
+<text x="303" y="806" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#222">PK  SK_Zona</text>
+<text x="303" y="825" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">BK_Zona</text>
+<text x="303" y="844" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Zona</text>
+<text x="303" y="863" font-family="Consolas, Courier New, monospace" font-size="13" fill="#222">Pais</text>
+<line x1="295" y1="800" x2="231" y2="500" stroke="#444" stroke-width="1.6"/>
+<text x="283" y="795" text-anchor="end" font-size="13" font-weight="700" fill="#222">1</text>
+<text x="243" y="495" text-anchor="middle" font-size="13" font-weight="700" fill="#222">N</text>
+<line x1="540" y1="800" x2="604" y2="490" stroke="#444" stroke-width="1.6"/>
+<text x="552" y="795" text-anchor="start" font-size="13" font-weight="700" fill="#222">1</text>
+<text x="592" y="485" text-anchor="middle" font-size="13" font-weight="700" fill="#222">N</text>
 <text x="26" y="943" text-anchor="start" font-size="13" font-weight="700" fill="#222">Legenda</text>
 <text x="26" y="962" text-anchor="start" font-size="11" fill="#222">PK: chave primária     FK: chave estrangeira     UK: chave única     DD: dimensão degenerada</text>
 <text x="26" y="979" text-anchor="start" font-size="11" fill="#222">*: atributo com SCD de tipo 2 (os restantes são de tipo 1). Data_Fim é NULL na versão corrente</text>
 <text x="26" y="996" text-anchor="start" font-size="11" fill="#222">1 e N: cardinalidade da relação (uma linha da dimensão para N linhas do facto)</text>
-<text x="26" y="1013" text-anchor="start" font-size="11" fill="#222">Dim_Data tem dois papéis no facto: data da fatura e data de pagamento. A chave de Fact_Vendas é o conjunto das PK</text>
+<text x="26" y="1013" text-anchor="start" font-size="11" fill="#222">Dim_Data tem dois papéis no facto. Dim_Zona é partilhada por Dim_Cliente e Dim_Fornecedor (FK SK_Zona). A chave de Fact_Vendas é o conjunto das PK</text>
 <text x="26" y="1030" text-anchor="start" font-size="11" fill="#222">Fact_Taxa_Cambio é a tabela de factos de conversão de moeda: uma linha por dia e par de moedas (origem e destino)</text>
 </svg>

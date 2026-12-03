@@ -11,7 +11,7 @@
 | 3. Dimensões | Data (2 papéis), Cliente, Produto, Fornecedor, Funcionário, Moeda |
 | 4. Factos | Quantidade, valor líquido, IVA, frete alocado e valor total (originais e em EUR) |
 
-Esquema: estrela, com a tabela de factos de vendas (`Fact_Vendas`) e uma tabela de factos de conversão de moeda (`Fact_Taxa_Cambio`, que a aula de modelação chama *currency conversion fact table*). Não há *snowflaking*: as hierarquias (zona > cidade, categoria, família) ficam desnormalizadas na dimensão.
+Esquema: estrela, com a tabela de factos de vendas (`Fact_Vendas`) e uma tabela de factos de conversão de moeda (`Fact_Taxa_Cambio`, que a aula de modelação chama *currency conversion fact table*). A decisão D1 do grupo (apontamento do docente sobre hierarquias por chave estrangeira) separa apenas a **zona** numa dimensão própria, `Dim_Zona`, partilhada por clientes e fornecedores e ligada a cada uma por chave estrangeira (um *snowflake* de um só nível, que também resolve «zona do cliente» contra «zona do fornecedor»). As restantes hierarquias (cidade, categoria, família) ficam desnormalizadas na dimensão, como a aula recomenda.
 
 ### Porquê esta granularidade
 
@@ -47,6 +47,8 @@ erDiagram
     Dim_Cliente ||--o{ Fact_Vendas : "SK_Cliente"
     Dim_Produto ||--o{ Fact_Vendas : "SK_Produto"
     Dim_Fornecedor ||--o{ Fact_Vendas : "SK_Fornecedor"
+    Dim_Zona ||--o{ Dim_Cliente : "SK_Zona"
+    Dim_Zona ||--o{ Dim_Fornecedor : "SK_Zona"
     Dim_Funcionario ||--o{ Fact_Vendas : "SK_Funcionario"
     Dim_Moeda ||--o{ Fact_Vendas : "SK_Moeda"
     Dim_Moeda ||--o{ Fact_Taxa_Cambio : "SK_Moeda_Origem"
@@ -138,8 +140,7 @@ Origem: `customers` + `zones` + `stg_customer_duplicate_groups`. Uma linha por c
 | Morada | nvarchar(55) | | **S** | Morada | 1 |
 | Codigo_Postal | varchar(45) | | **S** | Código postal | 1 |
 | Cidade | nvarchar(43) | | N | Cidade (`customers.clity`) | **2** |
-| Zona | nvarchar(50) | | N | Norte, Centro, Sul, Ilhas, Espanha (`zones.zone`). `customers.zone` é nulável na origem (2 clientes na amostra): sem zona → o cliente é rejeitado (R03) e não carrega; a zona nunca se infere | **2** |
-| Pais | nvarchar(30) | | N | Portugal / Espanha (derivado da zona) | 2 (com a zona) |
+| SK_Zona | int | FK → Dim_Zona | N | Zona do cliente (Norte, Centro, Sul, Ilhas, Espanha) e, através dela, o país. `customers.zone` é nulável na origem (2 clientes na amostra): sem zona → o cliente é rejeitado (R03) e não carrega; a zona nunca se infere | **2** |
 | Tipo_Cliente | nvarchar(20) | | N | Cliente Final, Revendedor, Funcionário, Interno | **2** |
 | Segmento | nvarchar(25) | | N | Alto, Médio, Baixo | **2** |
 | Vendedor_Atribuido | nvarchar(30) | | **S** | Nome do funcionário em `customers.seller`; `seller = 0` (4 clientes) significa "sem vendedor" e fica NULL | **2** |
@@ -181,6 +182,17 @@ Hierarquias: (duas independentes, porque família e categoria são atributos par
 - Por família: Classificação > Família > Produto (análises 2, 6, 8, 10)
 - Por categoria: Categoria > Produto (análises 1, 5, 9)
 
+### 3.4b `Dim_Zona`
+
+Origem: `zones`. Partilhada por `Dim_Cliente` e `Dim_Fornecedor` (decisão D1). Sem SCD de tipo 2: o nome só se corrige (tipo 1). A mudança de zona de um cliente ou fornecedor é que gera versão (`SK_Zona` é atributo de tipo 2 nas duas dimensões).
+
+| Coluna | Tipo | PK/FK | Nulável | Descrição |
+|---|---|---|---|---|
+| SK_Zona | int IDENTITY | PK | N | Chave substituta (−1 = zona desconhecida) |
+| BK_Zona | numeric(5,0) | UK | N | `zones.code` |
+| Zona | nvarchar(50) | | N | Norte, Centro, Sul, Ilhas, Espanha (`zones.zone`) |
+| Pais | nvarchar(30) | | N | Portugal / Espanha (derivado da zona) |
+
 ### 3.5 `Dim_Fornecedor`
 
 Origem: `suplliers` + `zones`. O fornecedor associa-se à linha via produto (`products.supplyer`).
@@ -194,7 +206,7 @@ Origem: `suplliers` + `zones`. O fornecedor associa-se à linha via produto (`pr
 | Tipo_Fornecedor | nvarchar(20) | | N | Material / Serviços | **2** |
 | Nacionalidade | nvarchar(20) | | **S** | Vazia nalguns registos | 1 |
 | Cidade | nvarchar(43) | | N | Cidade | **2** |
-| Zona | nvarchar(50) | | N | Zona do fornecedor (análise 10). Sem zona → o fornecedor é rejeitado (R03), como o cliente | **2** |
+| SK_Zona | int | FK → Dim_Zona | N | Zona do fornecedor (análise 10), a mesma dimensão que a do cliente. Sem zona → o fornecedor é rejeitado (R03), como o cliente | **2** |
 | Morada / Codigo_Postal | nvarchar(55) / varchar(45) | | **S** | Endereço | 1 |
 | Contacto / Cargo_Contacto | nvarchar(30) / nvarchar(15) | | **S** | Pessoa de contacto e cargo | 1 |
 | Email / Telefone / Telemovel | varchar | | **S** | Contactos | 1 |
@@ -249,10 +261,10 @@ Hierarquias: Departamento > Grupo > Funcionário, e Chefe > Funcionário (hierar
 | Data | Estação | Ano > Estação > Dia |
 | Produto | Família | Classificação > Família > Produto |
 | Produto | Categoria | Categoria > Produto |
-| Cliente | Geografia | País > Zona > Cidade > Cliente |
+| Cliente | Geografia | País > Zona (em `Dim_Zona`) > Cidade > Cliente |
 | Cliente | Tipo | Tipo de cliente > Cliente |
 | Cliente | Segmento | Segmento > Cliente |
-| Fornecedor | Geografia | Zona > Cidade > Fornecedor |
+| Fornecedor | Geografia | Zona (em `Dim_Zona`) > Cidade > Fornecedor |
 | Funcionário | Organização | Departamento > Grupo > Funcionário |
 | Funcionário | Chefia | Chefe > Funcionário |
 

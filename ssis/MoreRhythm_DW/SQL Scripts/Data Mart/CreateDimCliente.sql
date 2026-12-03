@@ -16,8 +16,7 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Dim_Cliente')
 		[Codigo_Postal] varchar(45) NULL,             -- SCD1
 		[Dias_Pagamento] smallint NULL,               -- SCD1
 		[Cidade] nvarchar(43) NOT NULL,               -- SCD2
-		[Zona] nvarchar(50) NOT NULL,                 -- SCD2
-		[Pais] nvarchar(30) NOT NULL,                 -- SCD2 (com a zona)
+		[SK_Zona] int NOT NULL,                       -- SCD2 (FK para Dim_Zona, partilhada com Dim_Fornecedor)
 		[Tipo_Cliente] nvarchar(20) NOT NULL,         -- SCD2
 		[Segmento] nvarchar(25) NOT NULL,             -- SCD2
 		[Vendedor_Atribuido] nvarchar(30) NULL,       -- SCD2 (seller = 0 -> NULL)
@@ -30,6 +29,9 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Dim_Cliente')
 		CONSTRAINT [CK_Dim_Cliente_Vigencia] CHECK
 			((Versao_Atual = 1 AND Data_Fim IS NULL) OR (Versao_Atual = 0 AND Data_Fim IS NOT NULL AND Data_Fim >= Data_Inicio))
 	)
+
+IF NOT EXISTS (SELECT name FROM sys.indexes WHERE name = 'IX_Dim_Cliente_Zona' AND object_id = OBJECT_ID('dbo.Dim_Cliente'))
+	CREATE NONCLUSTERED INDEX [IX_Dim_Cliente_Zona] ON [dbo].[Dim_Cliente] ([SK_Zona])
 
 -- Indice nao agrupado na chave de negocio: a procura da versao corrente (SCD) e o Lookup do facto usam-no.
 IF NOT EXISTS (SELECT name FROM sys.indexes WHERE name = 'IX_Dim_Cliente_BK' AND object_id = OBJECT_ID('dbo.Dim_Cliente'))

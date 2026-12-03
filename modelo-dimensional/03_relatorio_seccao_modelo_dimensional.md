@@ -21,13 +21,14 @@ A tabela de factos tem a granularidade de uma linha de fatura, isto é, um produ
 
 ## Dimensões e factos
 
-O esquema é uma estrela sem *snowflaking*: os níveis das hierarquias ficam desnormalizados dentro de cada dimensão, o que simplifica as consultas e evita junções desnecessárias. O diagrama seguinte apresenta o modelo.
+O esquema é uma estrela com um único ponto de *snowflake*, decidido pelo grupo em resposta ao apontamento do docente sobre hierarquias por chave estrangeira: a zona é uma dimensão própria (`Dim_Zona`), partilhada por clientes e fornecedores. Os restantes níveis das hierarquias ficam desnormalizados dentro de cada dimensão, o que simplifica as consultas e evita junções desnecessárias. O diagrama seguinte apresenta o modelo.
 
 | Tabela | Conteúdo principal | Porquê |
 |---|---|---|
 | `Fact_Vendas` | Quantidade, valor líquido, IVA, frete alocado e valor total (em moeda original e em euros), número da fatura (dimensão degenerada) | Uma linha por linha de fatura, o nível mais fino; só guarda as medidas, e as chaves das dimensões dão-lhes contexto |
 | `Dim_Data` | Data da fatura e data de pagamento (dois papéis), com semestre, trimestre, quadrimestre, mês, semana ISO, estação do ano, fim de semana, último dia do mês e feriados | Responde a «quando». Os dois papéis permitem o prazo de pagamento. Constrói-se antecipadamente (2020 a 2035) e a chave `yyyymmdd` é ordenada, como se vê nas aulas |
-| `Dim_Cliente` | Dados do cliente, cidade, zona, país, tipo, segmento e vendedor atribuído | Responde a «quem comprou». A geografia, o tipo e o segmento são os critérios das análises 1, 2, 4 e 6 a 10 |
+| `Dim_Zona` | Zona (Norte, Centro, Sul, Ilhas, Espanha) e país | Responde a «onde». É partilhada por clientes e fornecedores, o que distingue a zona do cliente da zona do fornecedor (análise 10) |
+| `Dim_Cliente` | Dados do cliente, cidade, zona (por chave estrangeira), tipo, segmento e vendedor atribuído | Responde a «quem comprou». A geografia, o tipo e o segmento são os critérios das análises 1, 2, 4 e 6 a 10 |
 | `Dim_Produto` | Produto, família, categoria, classificação e taxa de IVA | Responde a «o que se vendeu». A família e a categoria são as duas hierarquias pedidas nas análises 1, 2 e 5 a 10 |
 | `Dim_Fornecedor` | Fornecedor, tipo, cidade, zona e nacionalidade | Responde a «de quem vem». É pedida nas análises 3 e 10, e associa-se à linha pelo produto |
 | `Dim_Funcionario` | Funcionário, grupo, departamento e chefe | Responde a «quem vendeu». É pedida nas análises 3 e 4 |

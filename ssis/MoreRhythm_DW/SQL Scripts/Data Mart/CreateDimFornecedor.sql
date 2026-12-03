@@ -18,7 +18,7 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Dim_Fornecedor')
 		[Dias_Pagamento] smallint NULL,               -- SCD1
 		[Tipo_Fornecedor] nvarchar(20) NOT NULL,      -- SCD2
 		[Cidade] nvarchar(43) NOT NULL,               -- SCD2
-		[Zona] nvarchar(50) NOT NULL,                 -- SCD2 (sem zona: rejeitado, R03)
+		[SK_Zona] int NOT NULL,                       -- SCD2 (FK para Dim_Zona; fornecedor sem zona: rejeitado, R03)
 		[Data_Inicio] date NOT NULL,
 		[Data_Fim] date NULL,                         -- NULL = versao corrente
 		[Versao_Atual] bit NOT NULL CONSTRAINT [DF_Dim_Fornecedor_Atual] DEFAULT (1),
@@ -31,3 +31,6 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Dim_Fornecedor')
 
 IF NOT EXISTS (SELECT name FROM sys.indexes WHERE name = 'IX_Dim_Fornecedor_BK' AND object_id = OBJECT_ID('dbo.Dim_Fornecedor'))
 	CREATE NONCLUSTERED INDEX [IX_Dim_Fornecedor_BK] ON [dbo].[Dim_Fornecedor] ([BK_Fornecedor]) INCLUDE ([Versao_Atual], [Data_Inicio], [Data_Fim])
+
+IF NOT EXISTS (SELECT name FROM sys.indexes WHERE name = 'IX_Dim_Fornecedor_Zona' AND object_id = OBJECT_ID('dbo.Dim_Fornecedor'))
+	CREATE NONCLUSTERED INDEX [IX_Dim_Fornecedor_Zona] ON [dbo].[Dim_Fornecedor] ([SK_Zona])

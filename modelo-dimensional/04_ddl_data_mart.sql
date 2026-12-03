@@ -36,8 +36,7 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Dim_Cliente')
 		[Codigo_Postal] varchar(45) NULL,             -- SCD1
 		[Dias_Pagamento] smallint NULL,               -- SCD1
 		[Cidade] nvarchar(43) NOT NULL,               -- SCD2
-		[Zona] nvarchar(50) NOT NULL,                 -- SCD2
-		[Pais] nvarchar(30) NOT NULL,                 -- SCD2 (com a zona)
+		[SK_Zona] int NOT NULL,                       -- SCD2 (FK para Dim_Zona, partilhada com Dim_Fornecedor)
 		[Tipo_Cliente] nvarchar(20) NOT NULL,         -- SCD2
 		[Segmento] nvarchar(25) NOT NULL,             -- SCD2
 		[Vendedor_Atribuido] nvarchar(30) NULL,       -- SCD2 (seller = 0 -> NULL)
@@ -50,6 +49,9 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Dim_Cliente')
 		CONSTRAINT [CK_Dim_Cliente_Vigencia] CHECK
 			((Versao_Atual = 1 AND Data_Fim IS NULL) OR (Versao_Atual = 0 AND Data_Fim IS NOT NULL AND Data_Fim >= Data_Inicio))
 	)
+
+IF NOT EXISTS (SELECT name FROM sys.indexes WHERE name = 'IX_Dim_Cliente_Zona' AND object_id = OBJECT_ID('dbo.Dim_Cliente'))
+	CREATE NONCLUSTERED INDEX [IX_Dim_Cliente_Zona] ON [dbo].[Dim_Cliente] ([SK_Zona])
 
 -- Indice nao agrupado na chave de negocio: a procura da versao corrente (SCD) e o Lookup do facto usam-no.
 IF NOT EXISTS (SELECT name FROM sys.indexes WHERE name = 'IX_Dim_Cliente_BK' AND object_id = OBJECT_ID('dbo.Dim_Cliente'))
@@ -108,7 +110,7 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Dim_Fornecedor')
 		[Dias_Pagamento] smallint NULL,               -- SCD1
 		[Tipo_Fornecedor] nvarchar(20) NOT NULL,      -- SCD2
 		[Cidade] nvarchar(43) NOT NULL,               -- SCD2
-		[Zona] nvarchar(50) NOT NULL,                 -- SCD2 (sem zona: rejeitado, R03)
+		[SK_Zona] int NOT NULL,                       -- SCD2 (FK para Dim_Zona; fornecedor sem zona: rejeitado, R03)
 		[Data_Inicio] date NOT NULL,
 		[Data_Fim] date NULL,                         -- NULL = versao corrente
 		[Versao_Atual] bit NOT NULL CONSTRAINT [DF_Dim_Fornecedor_Atual] DEFAULT (1),
@@ -121,6 +123,9 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Dim_Fornecedor')
 
 IF NOT EXISTS (SELECT name FROM sys.indexes WHERE name = 'IX_Dim_Fornecedor_BK' AND object_id = OBJECT_ID('dbo.Dim_Fornecedor'))
 	CREATE NONCLUSTERED INDEX [IX_Dim_Fornecedor_BK] ON [dbo].[Dim_Fornecedor] ([BK_Fornecedor]) INCLUDE ([Versao_Atual], [Data_Inicio], [Data_Fim])
+
+IF NOT EXISTS (SELECT name FROM sys.indexes WHERE name = 'IX_Dim_Fornecedor_Zona' AND object_id = OBJECT_ID('dbo.Dim_Fornecedor'))
+	CREATE NONCLUSTERED INDEX [IX_Dim_Fornecedor_Zona] ON [dbo].[Dim_Fornecedor] ([SK_Zona])
 GO
 
 /*---- CreateDimFuncionario.sql ----*/
@@ -194,6 +199,24 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Dim_Produto')
 
 IF NOT EXISTS (SELECT name FROM sys.indexes WHERE name = 'IX_Dim_Produto_BK' AND object_id = OBJECT_ID('dbo.Dim_Produto'))
 	CREATE NONCLUSTERED INDEX [IX_Dim_Produto_BK] ON [dbo].[Dim_Produto] ([BK_Produto]) INCLUDE ([Versao_Atual], [Data_Inicio], [Data_Fim])
+GO
+
+/*---- CreateDimZona.sql ----*/
+-- Data Mart: dimensao Zona (Norte, Centro, Sul, Ilhas, Espanha), partilhada por clientes e fornecedores.
+-- Decisao D1: a zona e uma dimensao propria ligada por FK (CreateFKDimZona.sql). Sem SCD: o nome so se corrige (tipo 1).
+-- Pais derivado da zona. So cria se nao existir; nunca apaga nem esvazia.
+IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Dim_Zona')
+	CREATE TABLE [dbo].[Dim_Zona]
+	(
+		[SK_Zona] int IDENTITY(1,1) NOT NULL,
+		[BK_Zona] numeric(5,0) NOT NULL,              -- zones.code
+		[Zona] nvarchar(50) NOT NULL,                 -- zones.zone
+		[Pais] nvarchar(30) NOT NULL,                 -- Portugal / Espanha (derivado da zona)
+		CONSTRAINT [PK_Dim_Zona] PRIMARY KEY CLUSTERED ([SK_Zona])
+	)
+
+IF NOT EXISTS (SELECT name FROM sys.indexes WHERE name = 'IX_Dim_Zona_BK' AND object_id = OBJECT_ID('dbo.Dim_Zona'))
+	CREATE UNIQUE NONCLUSTERED INDEX [IX_Dim_Zona_BK] ON [dbo].[Dim_Zona] ([BK_Zona])
 GO
 
 /*---- CreateFactTaxaCambio.sql ----*/
@@ -277,6 +300,16 @@ IF NOT EXISTS (SELECT name FROM sys.indexes WHERE name = 'IX_Fact_Numero_Fatura'
 	CREATE NONCLUSTERED INDEX [IX_Fact_Numero_Fatura] ON [dbo].[Fact_Vendas] ([Numero_Fatura])
 GO
 
+/*---- CreateFKDimZona.sql ----*/
+-- Chaves estrangeiras de Dim_Cliente e Dim_Fornecedor para Dim_Zona.
+-- Fica na pasta Data Mart: corre depois de todos os CreateDim* e CreateFact* (ordem alfabetica) e antes de
+-- InsertUnknownMembers.sql. Nao e apagada na carga (so as FK do facto de vendas o sao). Idempotente.
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Cliente_Zona' AND parent_object_id = OBJECT_ID('dbo.Dim_Cliente'))
+	ALTER TABLE [dbo].[Dim_Cliente] ADD CONSTRAINT [FK_Cliente_Zona] FOREIGN KEY ([SK_Zona]) REFERENCES [dbo].[Dim_Zona] ([SK_Zona])
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Fornecedor_Zona' AND parent_object_id = OBJECT_ID('dbo.Dim_Fornecedor'))
+	ALTER TABLE [dbo].[Dim_Fornecedor] ADD CONSTRAINT [FK_Fornecedor_Zona] FOREIGN KEY ([SK_Zona]) REFERENCES [dbo].[Dim_Zona] ([SK_Zona])
+GO
+
 /*---- InsertUnknownMembers.sql ----*/
 -- Data Mart: membros "Desconhecido" (SK = -1) de cada dimensao. Idempotente: so insere os que faltam.
 -- Corre depois dos CreateDim* e CreateFact* (ordem alfabetica da pasta). Versao corrente: Data_Fim NULL.
@@ -286,12 +319,19 @@ IF NOT EXISTS (SELECT 1 FROM [dbo].[Dim_Data] WHERE [SK_Data] = -1)
 		[Estacao_Ano], [Ano], [Feriado_Nacional], [Nome_Feriado])
 	VALUES (-1, '1900-01-01', 1, 1, 1, 'Sem data', 0, 0, 1, 1900, 1, 'Sem data', 190001, 1, 1, 1, 'Sem data', 1900, 0, NULL)
 
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Dim_Zona] WHERE [SK_Zona] = -1)
+BEGIN
+	SET IDENTITY_INSERT [dbo].[Dim_Zona] ON
+	INSERT INTO [dbo].[Dim_Zona] ([SK_Zona], [BK_Zona], [Zona], [Pais]) VALUES (-1, -1, N'Desconhecida', N'Desconhecido')
+	SET IDENTITY_INSERT [dbo].[Dim_Zona] OFF
+END
+
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Dim_Cliente] WHERE [SK_Cliente] = -1)
 BEGIN
 	SET IDENTITY_INSERT [dbo].[Dim_Cliente] ON
-	INSERT INTO [dbo].[Dim_Cliente] ([SK_Cliente], [BK_Cliente], [Nome], [NIF], [Cidade], [Zona], [Pais], [Tipo_Cliente], [Segmento],
+	INSERT INTO [dbo].[Dim_Cliente] ([SK_Cliente], [BK_Cliente], [Nome], [NIF], [Cidade], [SK_Zona], [Tipo_Cliente], [Segmento],
 		[Data_Inicio], [Data_Fim], [Versao_Atual], [Data_Criacao_Origem], [Data_Atualizacao_Origem])
-	VALUES (-1, -1, N'Desconhecido', 'N/D', N'Desconhecida', N'Desconhecida', N'Desconhecido', N'Desconhecido', N'Desconhecido',
+	VALUES (-1, -1, N'Desconhecido', 'N/D', N'Desconhecida', -1, N'Desconhecido', N'Desconhecido',
 		'1900-01-01', NULL, 1, '1900-01-01', '1900-01-01')
 	SET IDENTITY_INSERT [dbo].[Dim_Cliente] OFF
 END
@@ -310,9 +350,9 @@ END
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Dim_Fornecedor] WHERE [SK_Fornecedor] = -1)
 BEGIN
 	SET IDENTITY_INSERT [dbo].[Dim_Fornecedor] ON
-	INSERT INTO [dbo].[Dim_Fornecedor] ([SK_Fornecedor], [BK_Fornecedor], [Nome], [NIF], [Tipo_Fornecedor], [Cidade], [Zona],
+	INSERT INTO [dbo].[Dim_Fornecedor] ([SK_Fornecedor], [BK_Fornecedor], [Nome], [NIF], [Tipo_Fornecedor], [Cidade], [SK_Zona],
 		[Data_Inicio], [Data_Fim], [Versao_Atual], [Data_Criacao_Origem], [Data_Atualizacao_Origem])
-	VALUES (-1, -1, N'Sem fornecedor', 'N/D', N'Desconhecido', N'Desconhecida', N'Zona desconhecida',
+	VALUES (-1, -1, N'Sem fornecedor', 'N/D', N'Desconhecido', N'Desconhecida', -1,
 		'1900-01-01', NULL, 1, '1900-01-01', '1900-01-01')
 	SET IDENTITY_INSERT [dbo].[Dim_Fornecedor] OFF
 END
