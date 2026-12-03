@@ -151,11 +151,11 @@ BEGIN TRY  -- estado invalido
 END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.02 CK: estado de lote fora de RUNNING/SUCCEEDED/FAILED e rejeitado', 1, ERROR_MESSAGE()); END CATCH;
 
 BEGIN TRY  -- a tabela de dados aceita o registo tal como esta na origem
-    INSERT dbo.stg_zones (code, zone) VALUES (1, 'Norte');
+    INSERT dbo.stg_zones (code, zone) VALUES (9999, 'Norte');
     INSERT @T (Teste, Ok, Detalhe)
     SELECT '4.03 stg_zones guarda o registo tal como na origem (sem colunas extra a preencher)',
            CASE WHEN COUNT(*) = 1 THEN 1 ELSE 0 END, NULL
-    FROM dbo.stg_zones WHERE code = 1 AND zone = 'Norte';
+    FROM dbo.stg_zones WHERE code = 9999 AND zone = 'Norte';
 END TRY BEGIN CATCH INSERT @T (Teste, Ok, Detalhe) VALUES ('4.03 stg_zones guarda o registo tal como na origem (sem colunas extra a preencher)', 0, ERROR_MESSAGE()); END CATCH;
 
 -- linha de compra sem produto: tem de poder ser guardada na staging para ser rejeitada com motivo (R05)
