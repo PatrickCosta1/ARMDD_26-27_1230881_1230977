@@ -25,3 +25,6 @@ obj/
 *.dtproj.user
 *.ispac
 *.suo
+
+# Project.params e local (servidor e caminho diferem por pessoa); o modelo esta em Project.params.exemplo
+ssis/MoreRhythm_DW/Project.params
