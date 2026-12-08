@@ -37,8 +37,8 @@ FROM sys.tables
 WHERE name IN ('dqp_customers', 'dqp_suplliers', 'dqp_products', 'dqp_invoices', 'dqp_invoices_lines', 'dqp_purchases_lines');
 
 INSERT @T (Teste, Ok, Detalhe)
-SELECT '1.04 A base tem exatamente 20 tabelas (sem sysdiagrams nem tabelas fora do desenho)',
-       CASE WHEN COUNT(*) = 20 THEN 1 ELSE 0 END, CONCAT('tabelas=', COUNT(*))
+SELECT '1.04 A base tem exatamente 21 tabelas (20 do desenho + a tabela de trabalho do Fuzzy Grouping)',
+       CASE WHEN COUNT(*) = 21 THEN 1 ELSE 0 END, CONCAT('tabelas=', COUNT(*))
 FROM sys.tables;
 
 /*------------- 2. Colunas iguais as da origem (tipo, nulabilidade) -------------*/
@@ -63,7 +63,7 @@ FROM (
     SELECT d.TABLE_NAME
     FROM INFORMATION_SCHEMA.COLUMNS d
     WHERE d.TABLE_SCHEMA = 'dbo' AND d.TABLE_NAME LIKE 'stg[_]%'
-      AND d.TABLE_NAME NOT IN ('stg_load_control', 'stg_customer_duplicate_groups')
+      AND d.TABLE_NAME NOT IN ('stg_load_control', 'stg_customer_duplicate_groups', 'stg_dup_inside_source')
     GROUP BY d.TABLE_NAME
     HAVING COUNT(*) <> (SELECT COUNT(*) FROM $(SRC_DB).INFORMATION_SCHEMA.COLUMNS s WHERE 'stg_' + s.TABLE_NAME = d.TABLE_NAME)
 ) x;

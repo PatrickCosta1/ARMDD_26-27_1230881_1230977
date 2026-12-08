@@ -1,7 +1,10 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
+  DTS:CreationDate="12/8/2026 12:18:41 PM"
   DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="PDMC994"
+  DTS:CreatorName="PDMC994\patri"
   DTS:DelayValidation="True"
   DTS:DTSID="{267B19EC-B870-4B1E-8019-A64CB8E6DD7F}"
   DTS:ExecutableType="Microsoft.Package"
@@ -9,10 +12,2530 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Detetar_Duplicados_Clientes"
   DTS:PackageType="5"
-  DTS:VersionBuild="1"
-  DTS:VersionGUID="{18647D24-89BD-44AB-82E3-F3321FFC16B2}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{BF3F7B1B-0121-4128-85D0-6C61C3A72522}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Detetar duplicados"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{5F7C02B8-DD04-4BA4-ABCC-23CD3416A45D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Detetar duplicados"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Detetar duplicados\Clientes staging"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Clientes staging"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT number, name, taxpayer_number, address, clity FROM dbo.stg_customers</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Detetar duplicados\Clientes staging.Connections[OleDbConnection]"
+                  connectionManagerID="{C555594D-66DC-4688-9E5C-44EE70A1364C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[number]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].ExternalColumns[number]"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[number]"
+                      name="number"
+                      precision="10"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[name]"
+                      name="name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].ExternalColumns[taxpayer_number]"
+                      length="20"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[taxpayer_number]"
+                      name="taxpayer_number"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].ExternalColumns[address]"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[address]"
+                      name="address"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[clity]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].ExternalColumns[clity]"
+                      length="43"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[clity]"
+                      name="clity"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].ExternalColumns[number]"
+                      dataType="numeric"
+                      name="number"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].ExternalColumns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="taxpayer_number" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].ExternalColumns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      name="address" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].ExternalColumns[clity]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      name="clity" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[number]"
+                      dataType="numeric"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[number]"
+                      name="number"
+                      precision="10" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[name]"
+                      name="name" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[taxpayer_number]"
+                      name="taxpayer_number" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[address]"
+                      name="address" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[clity]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[clity]"
+                      name="clity" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Detetar duplicados\Conditional Split"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Conditional Split"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Detetar duplicados\Conditional Split.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Conditional Split.Inputs[Conditional Split Input].Columns[_Similarity]"
+                      cachedDataType="r4"
+                      cachedName="_Similarity"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Similarity]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Detetar duplicados\Conditional Split.Outputs[Encontrado]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Encontrado"
+                  synchronousInputId="Package\Detetar duplicados\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Similarity]} &gt;= 0.77</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">_Similarity &gt;= 0.77</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Detetar duplicados\Conditional Split.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\Detetar duplicados\Conditional Split.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Detetar duplicados\Conditional Split.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Detetar duplicados\Conditional Split.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Detetar duplicados\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Detetar duplicados\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Detetar duplicados\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Detetar duplicados\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Data Conversion.Inputs[Data Conversion Input].Columns[name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="name"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[name]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Data Conversion.Inputs[Data Conversion Input].Columns[address]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="address"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[address]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Data Conversion.Inputs[Data Conversion Input].Columns[clity]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="43"
+                      cachedName="clity"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[clity]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Detetar duplicados\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of name]"
+                      name="Copy of name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[name]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of address]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of address]"
+                      name="Copy of address"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[address]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of clity]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="43"
+                      lineageId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of clity]"
+                      name="Copy of clity"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[clity]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Detetar duplicados\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Detetar duplicados\Fuzzy Grouping"
+              componentClassID="Microsoft.FuzzyGrouping"
+              contactInfo="Fuzzy Grouping;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Identifies potential duplicate rows and helps standardize the data by selecting canonical replacements. For example, reduce the occurrences of typos in a 'company name' column by referencing an approved list of company names."
+              name="Fuzzy Grouping"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Single"
+                  description="Specifies the minimum similarity threshold, expressed as a value between 0 and 1."
+                  name="MinSimilarity">0.7</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the white-space and punctuation characters used to separate strings into multiple words."
+                  name="Delimiters"> 	
+,.;:-"'&amp;/\@!?()&lt;&gt;[]{}|#*^%</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the maximum amount of memory (MB) that transform should use.  A value of 0 will enable dynamic memory usage based upon requirements and available system memory."
+                  expressionType="Notify"
+                  name="MaxMemoryUsage" />
+                <property
+                  dataType="System.Boolean"
+                  description="If true, each input record will be directly compared against EVERY other input record.  This may produce slightly better results, but will be extremely slow unless the number of input records is very small.  This option is primarily intended for debugging purposes and should be used with care."
+                  name="Exhaustive">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Detetar duplicados\Fuzzy Grouping.Connections[OleDbConnection]"
+                  connectionManagerID="{C555594D-66DC-4688-9E5C-44EE70A1364C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Detetar duplicados\Fuzzy Grouping.Inputs[Fuzzy Grouping Input]"
+                  name="Fuzzy Grouping Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Inputs[Fuzzy Grouping Input].Columns[number]"
+                      cachedDataType="numeric"
+                      cachedName="number"
+                      cachedPrecision="10"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[number]">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether to use the column to determine if two records are similar."
+                          name="ToBeCleaned">false</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether rows must be exact matches or fuzzy matches to be considered duplicates."
+                          name="ExactFuzzy"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the hint that causes similar rows that contain differing leading or trailing numeric values be less likely to be considered duplicates."
+                          name="LeadingTrailingNumeralsSignificant"
+                          typeConverter="tcNumeralsSignificant">0</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum similarity threshold, expressed as a value between 0 and 1."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies how string data in a column is compared."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Inputs[Fuzzy Grouping Input].Columns[taxpayer_number]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="taxpayer_number"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[taxpayer_number]">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether to use the column to determine if two records are similar."
+                          name="ToBeCleaned">true</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether rows must be exact matches or fuzzy matches to be considered duplicates."
+                          name="ExactFuzzy"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the hint that causes similar rows that contain differing leading or trailing numeric values be less likely to be considered duplicates."
+                          name="LeadingTrailingNumeralsSignificant"
+                          typeConverter="tcNumeralsSignificant">0</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum similarity threshold, expressed as a value between 0 and 1."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies how string data in a column is compared."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">196611</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Inputs[Fuzzy Grouping Input].Columns[Copy of name]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="Copy of name"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of name]">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether to use the column to determine if two records are similar."
+                          name="ToBeCleaned">true</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether rows must be exact matches or fuzzy matches to be considered duplicates."
+                          name="ExactFuzzy"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the hint that causes similar rows that contain differing leading or trailing numeric values be less likely to be considered duplicates."
+                          name="LeadingTrailingNumeralsSignificant"
+                          typeConverter="tcNumeralsSignificant">0</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum similarity threshold, expressed as a value between 0 and 1."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies how string data in a column is compared."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">196611</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Inputs[Fuzzy Grouping Input].Columns[Copy of address]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="Copy of address"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of address]">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether to use the column to determine if two records are similar."
+                          name="ToBeCleaned">true</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether rows must be exact matches or fuzzy matches to be considered duplicates."
+                          name="ExactFuzzy"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the hint that causes similar rows that contain differing leading or trailing numeric values be less likely to be considered duplicates."
+                          name="LeadingTrailingNumeralsSignificant"
+                          typeConverter="tcNumeralsSignificant">0</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum similarity threshold, expressed as a value between 0 and 1."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies how string data in a column is compared."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">196611</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Inputs[Fuzzy Grouping Input].Columns[Copy of clity]"
+                      cachedDataType="wstr"
+                      cachedLength="43"
+                      cachedName="Copy of clity"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of clity]">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether to use the column to determine if two records are similar."
+                          name="ToBeCleaned">true</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether rows must be exact matches or fuzzy matches to be considered duplicates."
+                          name="ExactFuzzy"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the hint that causes similar rows that contain differing leading or trailing numeric values be less likely to be considered duplicates."
+                          name="LeadingTrailingNumeralsSignificant"
+                          typeConverter="tcNumeralsSignificant">0</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum similarity threshold, expressed as a value between 0 and 1."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies how string data in a column is compared."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">196611</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output]"
+                  name="Fuzzy Grouping Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_key_in]"
+                      dataType="i4"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_key_in]"
+                      name="_key_in">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">1</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\-1:invalid}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_key_out]"
+                      dataType="i4"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_key_out]"
+                      name="_key_out">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">2</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\-1:invalid}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity]"
+                      dataType="r4"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity]"
+                      name="_Similarity">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">3</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\-1:invalid}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[number]"
+                      dataType="numeric"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[number]"
+                      name="number"
+                      precision="10">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">5</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[number]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[taxpayer_number]"
+                      name="taxpayer_number">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">5</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[taxpayer_number]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of name]"
+                      dataType="wstr"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of name]"
+                      name="Copy of name">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">5</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of name]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of address]"
+                      dataType="wstr"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of address]"
+                      name="Copy of address">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">5</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of address]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of clity]"
+                      dataType="wstr"
+                      length="43"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of clity]"
+                      name="Copy of clity">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">5</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of clity]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[taxpayer_number_clean]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[taxpayer_number_clean]"
+                      name="taxpayer_number_clean">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">6</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[taxpayer_number]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of name_clean]"
+                      dataType="wstr"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of name_clean]"
+                      name="Copy of name_clean">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">6</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of name]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of address_clean]"
+                      dataType="wstr"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of address_clean]"
+                      name="Copy of address_clean">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">6</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of address]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of clity_clean]"
+                      dataType="wstr"
+                      length="43"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of clity_clean]"
+                      name="Copy of clity_clean">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">6</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of clity]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity_taxpayer_number]"
+                      dataType="r4"
+                      description="Column-level similarity score for fuzzy join on column &quot;taxpayer_number&quot;."
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity_taxpayer_number]"
+                      name="_Similarity_taxpayer_number">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">4</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[taxpayer_number]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity_Copy of name]"
+                      dataType="r4"
+                      description="Column-level similarity score for fuzzy join on column &quot;Copy of name&quot;."
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity_Copy of name]"
+                      name="_Similarity_Copy of name">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">4</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of name]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity_Copy of address]"
+                      dataType="r4"
+                      description="Column-level similarity score for fuzzy join on column &quot;Copy of address&quot;."
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity_Copy of address]"
+                      name="_Similarity_Copy of address">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">4</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of address]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity_Copy of clity]"
+                      dataType="r4"
+                      description="Column-level similarity score for fuzzy join on column &quot;Copy of clity&quot;."
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity_Copy of clity]"
+                      name="_Similarity_Copy of clity">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column type. The valid values are Canonical, ColumnSimilarity, KeyIn, KeyOut, PassThru, Similarity and Undefined."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">4</property>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column. The value must be a positive integer."
+                          name="InputId">#{Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of clity]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Detetar duplicados\Fuzzy Lookup"
+              componentClassID="Microsoft.FuzzyLookup"
+              contactInfo="Fuzzy Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;5"
+              description="Performs data cleaning tasks such as standardizing data, correcting data, and providing missing values.  Uses fuzzy matching to return one or more close matches from a reference table. For example, lookup customer data by address, even if your input address data does not exactly match your reference address data."
+              name="Fuzzy Lookup"
+              version="5">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Indicates whether to reuse an existing fuzzy-match index table or build a new one. The new index table can be temporary, persisted, or persisted and maintained."
+                  name="MatchIndexOptions"
+                  typeConverter="tcMatchIndexOptions">3</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the maximum amount of memory (MB) that this instance of the Fuzzy Lookup transformation can use.  If 0 is given, then the transform will dynamically adjust it's memory usage based upon it's requirements and available system memory."
+                  expressionType="Notify"
+                  name="MaxMemoryUsage" />
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the fuzzy-match index table to be reused or the table name in which a newly generated fuzzy-match index table will be written."
+                  name="MatchIndexName"
+                  state="escaped">FuzzyLookupMatchIndex</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the reference table or view against which to match incoming records."
+                  name="ReferenceTableName"
+                  state="escaped">_x005B_dbo_x005D_._x005B_Dim_Cliente_x005D_</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indicates whether to drop an existing fuzzy-match index table if transformation is configured to generate a new table and a table with the same name already exists."
+                  name="DropExistingMatchIndex">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Whether a copy of the reference table should be made for fuzzy match index construction and subsequent matching.  It is strongly recommended that a copy always be made, otherwise unpredictable output may result if the contents of the reference table change during package execution (or between executions if reusing a fuzzy match index).  If this property is set to false, the reference table must additionally have a clustered index built upon an integer identity column."
+                  name="CopyReferenceTable">1</property>
+                <property
+                  dataType="System.UInt32"
+                  description="Specifies the maximum number of fuzzy matches to return for an input record."
+                  name="MaxOutputMatchesPerInput">1</property>
+                <property
+                  dataType="System.Single"
+                  description="Specifies the minimum similarity score required for the match results that the transformation returns."
+                  name="MinSimilarity">0.77</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the set of white-space and punctuation characters used to separate fuzzy match fields into the words used for matching and scoring a fuzzy lookup."
+                  name="Delimiters"
+                  state="escaped">_x0020__x0009__x000D__x000A__x002C_._x003B_:-_x0022__x0027__x0026__x002F__x005C__x0040__x0021__x003F__x0028__x0029__x003C__x003E__x005B__x005D__x007B__x007D__x007C__x0023__x002A__x005E__x0025_</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the metadata of the reference table in XML format."
+                  name="ReferenceMetadataXml"
+                  state="escaped">_x003C_referenceMetadata_x003E__x003C_referenceColumns_x003E__x003C_referenceColumn_x0020_name_x003D__x0022_SK_Cliente_x0022__x0020_dataType_x003D__x0022_DT_I4_x0022__x0020_length_x003D__x0022_0_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_BK_Cliente_x0022__x0020_dataType_x003D__x0022_DT_NUMERIC_x0022__x0020_length_x003D__x0022_0_x0022__x0020_precision_x003D__x0022_10_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Nome_x0022__x0020_dataType_x003D__x0022_DT_WSTR_x0022__x0020_length_x003D__x0022_55_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_NIF_x0022__x0020_dataType_x003D__x0022_DT_STR_x0022__x0020_length_x003D__x0022_20_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_1252_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Contacto_x0022__x0020_dataType_x003D__x0022_DT_WSTR_x0022__x0020_length_x003D__x0022_30_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Email_x0022__x0020_dataType_x003D__x0022_DT_STR_x0022__x0020_length_x003D__x0022_45_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_1252_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Telefone_x0022__x0020_dataType_x003D__x0022_DT_STR_x0022__x0020_length_x003D__x0022_60_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_1252_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Telemovel_x0022__x0020_dataType_x003D__x0022_DT_STR_x0022__x0020_length_x003D__x0022_45_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_1252_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Morada_x0022__x0020_dataType_x003D__x0022_DT_WSTR_x0022__x0020_length_x003D__x0022_55_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Codigo_Postal_x0022__x0020_dataType_x003D__x0022_DT_STR_x0022__x0020_length_x003D__x0022_45_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_1252_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Dias_Pagamento_x0022__x0020_dataType_x003D__x0022_DT_I2_x0022__x0020_length_x003D__x0022_0_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Cidade_x0022__x0020_dataType_x003D__x0022_DT_WSTR_x0022__x0020_length_x003D__x0022_43_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_SK_Zona_x0022__x0020_dataType_x003D__x0022_DT_I4_x0022__x0020_length_x003D__x0022_0_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Tipo_Cliente_x0022__x0020_dataType_x003D__x0022_DT_WSTR_x0022__x0020_length_x003D__x0022_20_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Segmento_x0022__x0020_dataType_x003D__x0022_DT_WSTR_x0022__x0020_length_x003D__x0022_25_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Vendedor_Atribuido_x0022__x0020_dataType_x003D__x0022_DT_WSTR_x0022__x0020_length_x003D__x0022_30_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Data_Inicio_x0022__x0020_dataType_x003D__x0022_DT_DBDATE_x0022__x0020_length_x003D__x0022_0_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Data_Fim_x0022__x0020_dataType_x003D__x0022_DT_DBDATE_x0022__x0020_length_x003D__x0022_0_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Versao_Atual_x0022__x0020_dataType_x003D__x0022_DT_BOOL_x0022__x0020_length_x003D__x0022_0_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Data_Criacao_Origem_x0022__x0020_dataType_x003D__x0022_DT_DBTIMESTAMP2_x0022__x0020_length_x003D__x0022_0_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C_referenceColumn_x0020_name_x003D__x0022_Data_Atualizacao_Origem_x0022__x0020_dataType_x003D__x0022_DT_DBTIMESTAMP2_x0022__x0020_length_x003D__x0022_0_x0022__x0020_precision_x003D__x0022_0_x0022__x0020_scale_x003D__x0022_0_x0022__x0020_codePage_x003D__x0022_0_x0022__x002F__x003E__x003C__x002F_referenceColumns_x003E__x003C__x002F_referenceMetadata_x003E__x000D__x000A_</property>
+                <property
+                  dataType="System.Boolean"
+                  description="If true, each input record will be directly compared against EVERY record in the reference table.  This may produce slightly better results, but will be extremely slow unless the number of records in the reference table is very small.  Note that the entire reference table will be loaded into main memory if this option is enabled.  This option is primarily intended for debugging purposes and should be used with care."
+                  name="Exhaustive">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="If true, Fuzzy Lookup will partially load the error-tolerant index and the reference table into main memory before execution begins.  This can greatly enhance performance if many input rows are to be processed."
+                  name="WarmCaches">true</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Detetar duplicados\Fuzzy Lookup.Connections[OleDbConnection]"
+                  connectionManagerID="{973930B5-5E39-4528-8287-6E91DC30D9F0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DataMart]"
+                  description="Microsoft SQL Server connection and database in which the fuzzy lookup reference table is located and where the fuzzy match index table will be stored and accessed."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Detetar duplicados\Fuzzy Lookup.Inputs[Fuzzy Lookup Input]"
+                  hasSideEffects="true"
+                  name="Fuzzy Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Inputs[Fuzzy Lookup Input].Columns[number]"
+                      cachedDataType="numeric"
+                      cachedName="number"
+                      cachedPrecision="10"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[number]">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Name of the reference table column with which the input column should be matched."
+                          name="JoinToReferenceColumn"
+                          state="escaped" />
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the match is a fuzzy or an exact match."
+                          name="JoinType"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum textual similarity required between input and fuzzy matched records on values in this particular join column.  Must be a floating point value between 0.0 and 1.0."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.UInt32"
+                          description="Specifies the comparison options for character data. The options are those supported by the FoldString function."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">1</property>
+                        <property
+                          dataType="System.UInt32"
+                          description="Flags to FoldString that should be used when comparing whether two strings are equivalent."
+                          name="FuzzyComparisonFlagsEx"
+                          typeConverter="tcComparisonFlagsEx">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Inputs[Fuzzy Lookup Input].Columns[name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="name"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[name]">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Name of the reference table column with which the input column should be matched."
+                          name="JoinToReferenceColumn"
+                          state="escaped" />
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the match is a fuzzy or an exact match."
+                          name="JoinType"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum textual similarity required between input and fuzzy matched records on values in this particular join column.  Must be a floating point value between 0.0 and 1.0."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.UInt32"
+                          description="Specifies the comparison options for character data. The options are those supported by the FoldString function."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">1</property>
+                        <property
+                          dataType="System.UInt32"
+                          description="Flags to FoldString that should be used when comparing whether two strings are equivalent."
+                          name="FuzzyComparisonFlagsEx"
+                          typeConverter="tcComparisonFlagsEx">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Inputs[Fuzzy Lookup Input].Columns[taxpayer_number]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="taxpayer_number"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[taxpayer_number]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Name of the reference table column with which the input column should be matched."
+                          name="JoinToReferenceColumn"
+                          state="escaped">NIF</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the match is a fuzzy or an exact match."
+                          name="JoinType"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum textual similarity required between input and fuzzy matched records on values in this particular join column.  Must be a floating point value between 0.0 and 1.0."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data. The options are those supported by the FoldString function."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">1</property>
+                        <property
+                          dataType="System.UInt32"
+                          description="Flags to FoldString that should be used when comparing whether two strings are equivalent."
+                          name="FuzzyComparisonFlagsEx"
+                          typeConverter="tcComparisonFlagsEx">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Inputs[Fuzzy Lookup Input].Columns[address]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="address"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[address]">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Name of the reference table column with which the input column should be matched."
+                          name="JoinToReferenceColumn"
+                          state="escaped" />
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the match is a fuzzy or an exact match."
+                          name="JoinType"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum textual similarity required between input and fuzzy matched records on values in this particular join column.  Must be a floating point value between 0.0 and 1.0."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.UInt32"
+                          description="Specifies the comparison options for character data. The options are those supported by the FoldString function."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">1</property>
+                        <property
+                          dataType="System.UInt32"
+                          description="Flags to FoldString that should be used when comparing whether two strings are equivalent."
+                          name="FuzzyComparisonFlagsEx"
+                          typeConverter="tcComparisonFlagsEx">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Inputs[Fuzzy Lookup Input].Columns[clity]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="43"
+                      cachedName="clity"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[clity]">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Name of the reference table column with which the input column should be matched."
+                          name="JoinToReferenceColumn"
+                          state="escaped" />
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the match is a fuzzy or an exact match."
+                          name="JoinType"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum textual similarity required between input and fuzzy matched records on values in this particular join column.  Must be a floating point value between 0.0 and 1.0."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.UInt32"
+                          description="Specifies the comparison options for character data. The options are those supported by the FoldString function."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">1</property>
+                        <property
+                          dataType="System.UInt32"
+                          description="Flags to FoldString that should be used when comparing whether two strings are equivalent."
+                          name="FuzzyComparisonFlagsEx"
+                          typeConverter="tcComparisonFlagsEx">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Inputs[Fuzzy Lookup Input].Columns[Copy of name]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="Copy of name"
+                      lineageId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of name]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Name of the reference table column with which the input column should be matched."
+                          name="JoinToReferenceColumn"
+                          state="escaped">Nome</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the match is a fuzzy or an exact match."
+                          name="JoinType"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum textual similarity required between input and fuzzy matched records on values in this particular join column.  Must be a floating point value between 0.0 and 1.0."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data. The options are those supported by the FoldString function."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">1</property>
+                        <property
+                          dataType="System.UInt32"
+                          description="Flags to FoldString that should be used when comparing whether two strings are equivalent."
+                          name="FuzzyComparisonFlagsEx"
+                          typeConverter="tcComparisonFlagsEx">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Inputs[Fuzzy Lookup Input].Columns[Copy of address]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="Copy of address"
+                      lineageId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of address]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Name of the reference table column with which the input column should be matched."
+                          name="JoinToReferenceColumn"
+                          state="escaped">Morada</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the match is a fuzzy or an exact match."
+                          name="JoinType"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum textual similarity required between input and fuzzy matched records on values in this particular join column.  Must be a floating point value between 0.0 and 1.0."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data. The options are those supported by the FoldString function."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">1</property>
+                        <property
+                          dataType="System.UInt32"
+                          description="Flags to FoldString that should be used when comparing whether two strings are equivalent."
+                          name="FuzzyComparisonFlagsEx"
+                          typeConverter="tcComparisonFlagsEx">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Inputs[Fuzzy Lookup Input].Columns[Copy of clity]"
+                      cachedDataType="wstr"
+                      cachedLength="43"
+                      cachedName="Copy of clity"
+                      lineageId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of clity]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Name of the reference table column with which the input column should be matched."
+                          name="JoinToReferenceColumn"
+                          state="escaped">Cidade</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the match is a fuzzy or an exact match."
+                          name="JoinType"
+                          typeConverter="tcJoinType">2</property>
+                        <property
+                          dataType="System.Single"
+                          description="Specifies the minimum textual similarity required between input and fuzzy matched records on values in this particular join column.  Must be a floating point value between 0.0 and 1.0."
+                          name="MinSimilarity">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data. The options are those supported by the FoldString function."
+                          name="FuzzyComparisonFlags"
+                          typeConverter="tcComparisonFlags">1</property>
+                        <property
+                          dataType="System.UInt32"
+                          description="Flags to FoldString that should be used when comparing whether two strings are equivalent."
+                          name="FuzzyComparisonFlagsEx"
+                          typeConverter="tcComparisonFlagsEx">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output]"
+                  hasSideEffects="true"
+                  name="Fuzzy Lookup Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[number]"
+                      dataType="numeric"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[number]"
+                      name="number"
+                      precision="10">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the reference table column that is copied to the output for each match result."
+                          name="CopyFromReferenceColumn"
+                          state="escaped" />
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column from which to copy to this output column for each match."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[number]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[name]"
+                      name="name">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the reference table column that is copied to the output for each match result."
+                          name="CopyFromReferenceColumn"
+                          state="escaped" />
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column from which to copy to this output column for each match."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[name]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[taxpayer_number]"
+                      name="taxpayer_number">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the reference table column that is copied to the output for each match result."
+                          name="CopyFromReferenceColumn"
+                          state="escaped" />
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column from which to copy to this output column for each match."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[taxpayer_number]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[address]"
+                      name="address">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the reference table column that is copied to the output for each match result."
+                          name="CopyFromReferenceColumn"
+                          state="escaped" />
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column from which to copy to this output column for each match."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[address]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[clity]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[clity]"
+                      name="clity">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the reference table column that is copied to the output for each match result."
+                          name="CopyFromReferenceColumn"
+                          state="escaped" />
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column from which to copy to this output column for each match."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[clity]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of name]"
+                      dataType="wstr"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of name]"
+                      name="Copy of name">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the reference table column that is copied to the output for each match result."
+                          name="CopyFromReferenceColumn"
+                          state="escaped" />
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column from which to copy to this output column for each match."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of name]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of address]"
+                      dataType="wstr"
+                      length="55"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of address]"
+                      name="Copy of address">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the reference table column that is copied to the output for each match result."
+                          name="CopyFromReferenceColumn"
+                          state="escaped" />
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column from which to copy to this output column for each match."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of address]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of clity]"
+                      dataType="wstr"
+                      length="43"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[Copy of clity]"
+                      name="Copy of clity">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the reference table column that is copied to the output for each match result."
+                          name="CopyFromReferenceColumn"
+                          state="escaped" />
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column from which to copy to this output column for each match."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of clity]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[BK_Cliente]"
+                      dataType="numeric"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[BK_Cliente]"
+                      name="BK_Cliente"
+                      precision="10">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the reference table column that is copied to the output for each match result."
+                          name="CopyFromReferenceColumn"
+                          state="escaped">BK_Cliente</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the lineage identifier of the input column from which to copy to this output column for each match."
+                          name="SourceInputColumnLineageID" />
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Similarity]"
+                      dataType="r4"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Similarity]"
+                      name="_Similarity">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">1</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Confidence]"
+                      dataType="r4"
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Confidence]"
+                      name="_Confidence">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">2</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Similarity_Copy of name]"
+                      dataType="r4"
+                      description="Column-level similarity score for fuzzy join on column &quot;Copy of name&quot;."
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Similarity_Copy of name]"
+                      name="_Similarity_Copy of name">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the reference table column that is copied to the output for each match result."
+                          name="CopyFromReferenceColumn"
+                          state="escaped" />
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column from which to copy to this output column for each match."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of name]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">3</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Similarity_taxpayer_number]"
+                      dataType="r4"
+                      description="Column-level similarity score for fuzzy join on column &quot;taxpayer_number&quot;."
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Similarity_taxpayer_number]"
+                      name="_Similarity_taxpayer_number">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the reference table column that is copied to the output for each match result."
+                          name="CopyFromReferenceColumn"
+                          state="escaped" />
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column from which to copy to this output column for each match."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[taxpayer_number]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">3</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Similarity_Copy of address]"
+                      dataType="r4"
+                      description="Column-level similarity score for fuzzy join on column &quot;Copy of address&quot;."
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Similarity_Copy of address]"
+                      name="_Similarity_Copy of address">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the reference table column that is copied to the output for each match result."
+                          name="CopyFromReferenceColumn"
+                          state="escaped" />
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column from which to copy to this output column for each match."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of address]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">3</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Similarity_Copy of clity]"
+                      dataType="r4"
+                      description="Column-level similarity score for fuzzy join on column &quot;Copy of clity&quot;."
+                      lineageId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output].Columns[_Similarity_Copy of clity]"
+                      name="_Similarity_Copy of clity">
+                      <properties>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the reference table column that is copied to the output for each match result."
+                          name="CopyFromReferenceColumn"
+                          state="escaped" />
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column from which to copy to this output column for each match."
+                          name="SourceInputColumnLineageID">#{Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of clity]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies whether the column is used to indicate confidence or similarity."
+                          name="ColumnType"
+                          typeConverter="tcColumnType">3</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Detetar duplicados\Grupos dentro do lote"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Grupos dentro do lote"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg_dup_inside_source]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Detetar duplicados\Grupos dentro do lote.Connections[OleDbConnection]"
+                  connectionManagerID="{C555594D-66DC-4688-9E5C-44EE70A1364C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[_key_in]"
+                      cachedDataType="i4"
+                      cachedName="_key_in"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_key_in]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_key_in]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[_key_out]"
+                      cachedDataType="i4"
+                      cachedName="_key_out"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_key_out]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_key_out]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[_Similarity]"
+                      cachedDataType="r4"
+                      cachedName="_Similarity"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_Similarity]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[number]"
+                      cachedDataType="numeric"
+                      cachedName="number"
+                      cachedPrecision="10"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[number]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[taxpayer_number]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="taxpayer_number"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[taxpayer_number]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[Copy of name]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="Copy of name"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[Copy of name]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of name]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[Copy of address]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="Copy of address"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[Copy of address]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of address]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[Copy of clity]"
+                      cachedDataType="wstr"
+                      cachedLength="43"
+                      cachedName="Copy of clity"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[Copy of clity]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of clity]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[taxpayer_number_clean]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="taxpayer_number_clean"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number_clean]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[taxpayer_number_clean]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[Copy of name_clean]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="Copy of name_clean"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[Copy of name_clean]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of name_clean]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[Copy of address_clean]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="Copy of address_clean"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[Copy of address_clean]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of address_clean]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[Copy of clity_clean]"
+                      cachedDataType="wstr"
+                      cachedLength="43"
+                      cachedName="Copy of clity_clean"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[Copy of clity_clean]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[Copy of clity_clean]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[_Similarity_taxpayer_number]"
+                      cachedDataType="r4"
+                      cachedName="_Similarity_taxpayer_number"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_Similarity_taxpayer_number]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity_taxpayer_number]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[_Similarity_Copy of name]"
+                      cachedDataType="r4"
+                      cachedName="_Similarity_Copy of name"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_Similarity_Copy of name]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity_Copy of name]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[_Similarity_Copy of address]"
+                      cachedDataType="r4"
+                      cachedName="_Similarity_Copy of address"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_Similarity_Copy of address]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity_Copy of address]" />
+                    <inputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].Columns[_Similarity_Copy of clity]"
+                      cachedDataType="r4"
+                      cachedName="_Similarity_Copy of clity"
+                      externalMetadataColumnId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_Similarity_Copy of clity]"
+                      lineageId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output].Columns[_Similarity_Copy of clity]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_key_in]"
+                      dataType="i4"
+                      name="_key_in" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_key_out]"
+                      dataType="i4"
+                      name="_key_out" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_Similarity]"
+                      dataType="r4"
+                      name="_Similarity" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                      dataType="numeric"
+                      name="number"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="taxpayer_number" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[Copy of name]"
+                      dataType="wstr"
+                      length="55"
+                      name="Copy of name" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[Copy of address]"
+                      dataType="wstr"
+                      length="55"
+                      name="Copy of address" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[Copy of clity]"
+                      dataType="wstr"
+                      length="43"
+                      name="Copy of clity" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number_clean]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="taxpayer_number_clean" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[Copy of name_clean]"
+                      dataType="wstr"
+                      length="55"
+                      name="Copy of name_clean" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[Copy of address_clean]"
+                      dataType="wstr"
+                      length="55"
+                      name="Copy of address_clean" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[Copy of clity_clean]"
+                      dataType="wstr"
+                      length="43"
+                      name="Copy of clity_clean" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_Similarity_taxpayer_number]"
+                      dataType="r4"
+                      name="_Similarity_taxpayer_number" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_Similarity_Copy of name]"
+                      dataType="r4"
+                      name="_Similarity_Copy of name" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_Similarity_Copy of address]"
+                      dataType="r4"
+                      name="_Similarity_Copy of address" />
+                    <externalMetadataColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input].ExternalColumns[_Similarity_Copy of clity]"
+                      dataType="r4"
+                      name="_Similarity_Copy of clity" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Detetar duplicados\Grupos dentro do lote.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Detetar duplicados\Grupos dentro do lote.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\Grupos dentro do lote.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Detetar duplicados\Grupos dentro do lote.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Detetar duplicados\iguais"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="iguais"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Cliente]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Cliente]) [refTable]
+where [refTable].[NIF] = ? and [refTable].[Nome] = ? and [refTable].[Morada] = ? and [refTable].[Cidade] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="SK_Cliente" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="BK_Cliente" dataType="DT_NUMERIC" length="0" precision="10" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Nome" dataType="DT_WSTR" length="55" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="NIF" dataType="DT_STR" length="20" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Contacto" dataType="DT_WSTR" length="30" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Email" dataType="DT_STR" length="45" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Telefone" dataType="DT_STR" length="60" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Telemovel" dataType="DT_STR" length="45" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Morada" dataType="DT_WSTR" length="55" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Codigo_Postal" dataType="DT_STR" length="45" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Dias_Pagamento" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Cidade" dataType="DT_WSTR" length="43" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SK_Zona" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Tipo_Cliente" dataType="DT_WSTR" length="20" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Segmento" dataType="DT_WSTR" length="25" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Vendedor_Atribuido" dataType="DT_WSTR" length="30" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Data_Inicio" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Data_Fim" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Versao_Atual" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Data_Criacao_Origem" dataType="DT_DBTIMESTAMP2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Data_Atualizacao_Origem" dataType="DT_DBTIMESTAMP2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[taxpayer_number]};#{Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of name]};#{Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of address]};#{Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of clity]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Detetar duplicados\iguais.Connections[OleDbConnection]"
+                  connectionManagerID="{973930B5-5E39-4528-8287-6E91DC30D9F0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DataMart]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Detetar duplicados\iguais.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\iguais.Inputs[Lookup Input].Columns[Copy of name]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="Copy of name"
+                      lineageId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of name]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Nome</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\iguais.Inputs[Lookup Input].Columns[Copy of address]"
+                      cachedDataType="wstr"
+                      cachedLength="55"
+                      cachedName="Copy of address"
+                      lineageId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of address]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Morada</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\iguais.Inputs[Lookup Input].Columns[Copy of clity]"
+                      cachedDataType="wstr"
+                      cachedLength="43"
+                      cachedName="Copy of clity"
+                      lineageId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of clity]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Cidade</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Detetar duplicados\iguais.Inputs[Lookup Input].Columns[taxpayer_number]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="taxpayer_number"
+                      lineageId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output].Columns[taxpayer_number]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">NIF</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Detetar duplicados\iguais.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Detetar duplicados\iguais.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\iguais.Outputs[Lookup Match Output].Columns[BK_Cliente]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Detetar duplicados\iguais.Outputs[Lookup Match Output].Columns[BK_Cliente]"
+                      name="BK_Cliente"
+                      precision="10"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">BK_Cliente</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Detetar duplicados\iguais.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Detetar duplicados\iguais.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Detetar duplicados\iguais.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Detetar duplicados\iguais.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Detetar duplicados\iguais.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Detetar duplicados\iguais.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Detetar duplicados\iguais.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Detetar duplicados\iguais.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Detetar duplicados.Paths[Conditional Split Default Output]"
+              endId="Package\Detetar duplicados\Fuzzy Grouping.Inputs[Fuzzy Grouping Input]"
+              name="Conditional Split Default Output"
+              startId="Package\Detetar duplicados\Conditional Split.Outputs[Conditional Split Default Output]" />
+            <path
+              refId="Package\Detetar duplicados.Paths[Data Conversion Output]"
+              endId="Package\Detetar duplicados\iguais.Inputs[Lookup Input]"
+              name="Data Conversion Output"
+              startId="Package\Detetar duplicados\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Detetar duplicados.Paths[Fuzzy Grouping Output]"
+              endId="Package\Detetar duplicados\Grupos dentro do lote.Inputs[OLE DB Destination Input]"
+              name="Fuzzy Grouping Output"
+              startId="Package\Detetar duplicados\Fuzzy Grouping.Outputs[Fuzzy Grouping Output]" />
+            <path
+              refId="Package\Detetar duplicados.Paths[Fuzzy Lookup Output]"
+              endId="Package\Detetar duplicados\Conditional Split.Inputs[Conditional Split Input]"
+              name="Fuzzy Lookup Output"
+              startId="Package\Detetar duplicados\Fuzzy Lookup.Outputs[Fuzzy Lookup Output]" />
+            <path
+              refId="Package\Detetar duplicados.Paths[Lookup No Match Output]"
+              endId="Package\Detetar duplicados\Fuzzy Lookup.Inputs[Fuzzy Lookup Input]"
+              name="Lookup No Match Output"
+              startId="Package\Detetar duplicados\iguais.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\Detetar duplicados.Paths[OLE DB Source Output]"
+              endId="Package\Detetar duplicados\Data Conversion.Inputs[Data Conversion Input]"
+              name="OLE DB Source Output"
+              startId="Package\Detetar duplicados\Clientes staging.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpar tabela de trabalho"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{1A7F786C-00C2-4519-B22E-AE63AE39A01E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpar tabela de trabalho"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C555594D-66DC-4688-9E5C-44EE70A1364C}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.stg_dup_inside_source;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Gravar mapa de duplicados"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{24425F10-E64E-46FF-BF5A-AA3818DBA1E3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Gravar mapa de duplicados"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C555594D-66DC-4688-9E5C-44EE70A1364C}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;INSERT dbo.stg_customer_duplicate_groups (source_customer_number, duplicate_group_id, survivor_customer_number, similarity, decided_load_id)&#xA;SELECT g.number, CAST(s.number AS int), s.number, CAST(g._Similarity AS decimal(5,4)), (SELECT MAX(load_id) FROM dbo.stg_load_control)&#xA;FROM dbo.stg_dup_inside_source g&#xA;JOIN dbo.stg_dup_inside_source s ON s._key_in = g._key_out AND s._key_out = g._key_out&#xA;WHERE g._key_out IN (SELECT _key_out FROM dbo.stg_dup_inside_source GROUP BY _key_out HAVING COUNT(*) &gt; 1)&#xA;  AND NOT EXISTS (SELECT 1 FROM dbo.stg_customer_duplicate_groups x WHERE x.source_customer_number = g.number);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{22803F73-4887-482C-9BCA-158C06B772AA}"
+      DTS:From="Package\Limpar tabela de trabalho"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Detetar duplicados" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{4054B008-6EB2-4B7E-80EF-9823EF3515B8}"
+      DTS:From="Package\Detetar duplicados"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Gravar mapa de duplicados" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="166.4,41.6"
+          Id="Package\Detetar duplicados"
+          TopLeft="136.428571718992,56.5882352445159" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Detetar duplicados">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\Detetar duplicados\Conditional Split"
+          TopLeft="164.880952731941,353.352940974265" />
+        <NodeLayout
+          Size="181.6,41.6"
+          Id="Package\Detetar duplicados\Grupos dentro do lote"
+          TopLeft="164.880952731941,523.892156645458" />
+        <NodeLayout
+          Size="142.4,41.6"
+          Id="Package\Detetar duplicados\Fuzzy Lookup"
+          TopLeft="164.285714635436,253.117646836956" />
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package\Detetar duplicados\Fuzzy Grouping"
+          TopLeft="173.809524179519,446.343137058841" />
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\Detetar duplicados\Data Conversion"
+          TopLeft="167.642857488017,94.2058822751871" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Detetar duplicados\Clientes staging"
+          TopLeft="145.000000308667,29.8235293856232" />
+        <NodeLayout
+          Size="105.6,41.6"
+          Id="Package\Detetar duplicados\iguais"
+          TopLeft="175.714286088335,164.411764561769" />
+        <EdgeLayout
+          Id="Package\Detetar duplicados.Paths[OLE DB Source Output]"
+          TopLeft="221.400000308667,71.4235293856232">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="23.8428571793497,22.7823528895638"
+              Start="0,0"
+              End="23.8428571793497,15.2823528895638">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,7.39117644478191" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,7.39117644478191"
+                    Point2="0,11.3911764447819"
+                    Point3="4,11.3911764447819" />
+                  <mssgle:LineSegment
+                    End="19.8428571793497,11.3911764447819" />
+                  <mssgle:CubicBezierSegment
+                    Point1="19.8428571793497,11.3911764447819"
+                    Point2="23.8428571793497,11.3911764447819"
+                    Point3="23.8428571793497,15.3911764447819" />
+                  <mssgle:LineSegment
+                    End="23.8428571793497,15.2823528895638" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detetar duplicados.Paths[Lookup No Match Output]"
+          TopLeft="232.000000361885,206.011764561769">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.105882275187"
+              Start="0,0"
+              End="0,39.605882275187">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.605882275187" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,13.9982536375935,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detetar duplicados.Paths[Fuzzy Lookup Output]"
+          TopLeft="238.783333683688,294.717646836956">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58.6352941373091"
+              Start="0,0"
+              End="0,51.1352941373091">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.1352941373091" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detetar duplicados.Paths[Fuzzy Grouping Output]"
+          TopLeft="252.54523845573,487.943137058841">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.9490195866169"
+              Start="0,0"
+              End="0,28.4490195866169">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.4490195866169" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detetar duplicados.Paths[Data Conversion Output]"
+          TopLeft="245.242857488017,135.805882275187">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-16.7285713996814,28.605882286582"
+              Start="0,0"
+              End="-16.7285713996814,21.105882286582">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.302941143291" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.302941143291"
+                    Point2="0,14.302941143291"
+                    Point3="-4,14.302941143291" />
+                  <mssgle:LineSegment
+                    End="-12.7285713996814,14.302941143291" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-12.7285713996814,14.302941143291"
+                    Point2="-16.7285713996814,14.302941143291"
+                    Point3="-16.7285713996814,18.302941143291" />
+                  <mssgle:LineSegment
+                    End="-16.7285713996814,21.105882286582" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Detetar duplicados.Paths[Conditional Split Default Output]"
+          TopLeft="245.74523845573,394.952940974265">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,51.3901960845757"
+              Start="0,0"
+              End="0,43.8901960845757">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.8901960845757" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-70.61390625,16.1159964797879,141.2278125,11.658203125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Detetar duplicados\Grupos dentro do lote">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Detetar duplicados\Fuzzy Lookup">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Detetar duplicados\Clientes staging">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Detetar duplicados\iguais">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Cliente]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
