@@ -84,6 +84,7 @@ Pasta `ssis/MoreRhythm_DW/` (dono único dos ficheiros partilhados: **Patrick**)
 | `Criar_DM.dtsx` | Cria a BD, Foreach sobre `SQL Scripts\Data Mart` | Leonor |
 | `Extrair_Origem.dtsx` | 12 fluxos origem para `stg_*`, extração incremental por `last_update`, registo do lote | Patrick |
 | `Detetar_Duplicados_Clientes.dtsx` | Lookup, Fuzzy Lookup, Fuzzy Grouping, mapa de duplicados | Patrick |
+| `Carregar_Dim_Zona.dtsx` | **Acrescentado a 08/12 (lacuna da D1).** `stg_zones` → `Dim_Zona` (tipo 1: o nome corrige-se, não há versões), `Pais` derivado (`Espanha` se a zona é Espanha, senão `Portugal`), Lookup "já existe?" na BK. Corre antes de todas as dimensões que usam `SK_Zona` | Patrick |
 | `Carregar_Dim_Data.dtsx` | Guarda "está vazia?", geração do calendário, `Dim_Moeda` | Leonor |
 | `Carregar_Fact_Taxa_Cambio.dtsx` | Taxas EUR/GBP em todas as combinações, por dia | Leonor |
 | `Carregar_Dim_Funcionario.dtsx`, `Carregar_Dim_Fornecedor.dtsx`, `Carregar_Dim_Produto.dtsx` | SCD, DQP | Leonor |
@@ -93,7 +94,7 @@ Pasta `ssis/MoreRhythm_DW/` (dono único dos ficheiros partilhados: **Patrick**)
 | `SQL Scripts\Data Mart\*.sql` | um por tabela, só `IF NOT EXISTS`, índice não agrupado na BK | Leonor |
 | `SQL Scripts\Queries\*.sql` | queries dos OLE DB Source (versionadas para o relatório) | quem escreve o pacote |
 
-**Ordem em `Main`:** `Criar_SA` → `Criar_DM` → `Carregar_Dim_Data` → `Carregar_Fact_Taxa_Cambio` → `Extrair_Origem` → `Detetar_Duplicados_Clientes` → `Carregar_Dim_Funcionario` ∥ `Carregar_Dim_Fornecedor` ∥ `Carregar_Dim_Produto` → `Carregar_Dim_Cliente` → (Drop FK) `Carregar_Fact_Vendas` (Create FK).
+**Ordem em `Main`:** `Criar_SA` → `Criar_DM` → `Carregar_Dim_Data` → `Carregar_Fact_Taxa_Cambio` → `Extrair_Origem` → `Carregar_Dim_Zona` ∥ `Detetar_Duplicados_Clientes` → `Carregar_Dim_Funcionario` ∥ `Carregar_Dim_Fornecedor` ∥ `Carregar_Dim_Produto` → `Carregar_Dim_Cliente` → (Drop FK) `Carregar_Fact_Vendas` (Create FK).
 
 **Regra para evitar conflitos:** cada `.dtsx` tem um só autor. `.dtproj`, `Project.params` e `.conmgr` só o Patrick edita. No commit P02 o Patrick adiciona **todos os pacotes vazios** ao `.dtproj`, para a Leonor só substituir o conteúdo dos dela.
 
@@ -142,6 +143,20 @@ Carga estimada: Patrick ~78 h, Leonor ~82 h (por tarefa abaixo, com folga). Equi
 | D12 | sáb 12/12 | P30 ZIP; P31 verificação da entrega | L31 verificação, ensaio da discussão | **Submeter no Moodle** |
 | D13 | dom 13/12 | só emergência | só emergência | Prazo 23h59 |
 
+### Calendário revisto a 08/12 (D8)
+
+Estado: P01 a P09 feitos (03/12). Nada novo no `main` desde então; a Leonor tem L07 e L08 em ramos (04/12) e L09 a L31 por fazer. Mantêm-se o congelamento (sex 11/12) e a submissão (sáb 12/12).
+
+| Dia | Patrick | Depende da Leonor? |
+|---|---|---|
+| ter 08/12 | P11 e P12 duplicados; P13a `Dim_Zona`; P19 `Main` (já feito localmente); P09a | não |
+| qua 09/12 | P13 e P14 `Dim_Cliente`; P15 frete e teste; P10 | não |
+| qui 10/12 | P16 a P18 facto; P20 evidências | **sim**: dimensões Funcionário, Fornecedor, Produto, Data e Moeda carregadas |
+| sex 11/12 | Power BI (análises 1 a 5 e 11 a 15); relatório; **congelamento** | sim: DM carregado |
+| sáb 12/12 | ZIP e verificação; submeter | |
+
+Se na quarta 09/12 ao fim do dia a Leonor não tiver as dimensões Funcionário, Fornecedor e Produto, o Patrick assume-as (≈ 20 h) e o plano reduz-se: sem L17 (volume) e com análises livres mais simples.
+
 **Gates (se falhar, avisar o outro de imediato e reajustar):**
 
 - G1 (qua 02/12 noite): esqueleto SSIS no `main`.
@@ -163,9 +178,9 @@ Carga estimada: Patrick ~78 h, Leonor ~82 h (por tarefa abaixo, com folga). Equi
 | PT1 | Esqueleto SSIS | Criar projeto *Integration Services Project* `MoreRhythm_DW` em `ssis/`. `Project.params` com 6 parâmetros (ver §4). 4 connection managers com Expressions (`ServerName`, `InitialCatalog`). Pastas `SQL Scripts\Staging Area`, `Data Mart`, `Queries`. Todos os pacotes da §4 criados vazios e adicionados ao projeto | 3 |
 | PT2 | Scripts do staging | Partir `mappings/03` e `05` em 1 script por tabela (12 `stg_*`, 6 `dqp_*`, `stg_load_control`, `stg_customer_duplicate_groups`). Padrão do Ex.1: `IF NOT EXISTS(...) CREATE TABLE ... ELSE TRUNCATE TABLE`. Decidir D4 (retirar colunas de estado que o ETL não usa) e ajustar `06_testes_staging.sql` | 5 |
 | PT3 | `Criar_SA` | Execute SQL Task (ADO.NET, ligação `master`) com `IF NOT EXISTS ... EXEC('CREATE DATABASE ' + @DBName)`, parâmetro mapeado a `StagingAreaDBName`. Foreach File Enumerator com `Directory` = `@[$Project::PackagePath] + "\\SQL Scripts\\Staging Area"` e `*.sql`, variável `SAScriptFilename`. Execute SQL Task com File Connection cuja `ConnectionString` usa a variável. `DelayValidation = True` | 3 |
-| PT4 | `Extrair_Origem` | 1 sequência "Preparar" (Execute SQL: abrir lote em `stg_load_control`, devolver `load_id` e a data da última extração bem-sucedida para variáveis). 12 Data Flows: OLE DB Source (query com `WHERE last_update_date > ? OR create_date > ?` nas tabelas com auditoria; nas de referência sem auditoria, cópia total) → Derived Column (colunas técnicas: `load_id`, `source_pk`, `extracted_at`) → OLE DB Destination (*fast load*, *table lock*, `Rows per batch`). As 7 tabelas de referência em paralelo. Faturas e linhas: extrair as **linhas de todas as faturas cujo cabeçalho ou linha mudou** (uma mudança de frete reparte-se por todas as linhas). Row Count para variável por fluxo. Execute SQL final: fechar lote com contagens | 10 |
-| PT5 | Duplicados de clientes | Seguir o Ex.8: Source `stg_customers` → Lookup contra a `Dim_Cliente` corrente por nome normalizado (iguais) → Fuzzy Lookup (nome, NIF, morada, cidade; limiar inicial 0,77) → Conditional Split por `_Similarity`. Fuzzy Grouping dentro do lote (limiar inicial 0,47) → Conditional Split sobrevivente (`_key_in = _key_out`). Saídas: `stg_customer_duplicate_groups` (BK do duplicado → BK do sobrevivente, com `_Similarity`) e clientes novos. **Calibrar** os limiares para identificar **exatamente** os 3 pares conhecidos (10/18, 8/22, 5/26) e nenhum falso positivo nos 23 restantes. Guardar a evidência | 8 |
-| PT6 | `Carregar_Dim_Cliente` | Source: `stg_customers` + `zones` (+ mapa de duplicados: o cliente carrega com a BK do sobrevivente). Conditional Split de domínio (R02: NIF vazio/zeros → `N/D`; R03: zona em falta → rejeitar). Lookup à zona (falha → DQP). Componente **Slowly Changing Dimension**: BK = `BK_Cliente`; *changing* (tipo 1): nome, NIF, contacto, email, telefone, telemóvel, morada, código postal, dias de pagamento; *historical* (tipo 2): cidade, zona, país, tipo de cliente, segmento, vendedor. `Data_Inicio`/`Data_Fim` por variável de sistema, `Versao_Atual` por Derived Column. Destino de erros: Derived Column `DQP` + Union All + `dqp_customers`. Índice não agrupado na BK (já no DDL da Leonor) | 8 |
+| PT4 | `Extrair_Origem` | 1 sequência "Preparar" (Execute SQL: abrir lote em `stg_load_control`, devolver `load_id` e a data da última extração bem-sucedida para variáveis). 12 Data Flows: OLE DB Source (query com `WHERE last_update_date > ? OR create_date > ?` nas tabelas com auditoria; nas de referência sem auditoria, cópia total) → Derived Column (colunas técnicas: `load_id`, `source_pk`, `extracted_at`) → OLE DB Destination (*fast load*, *table lock*, `Rows per batch`). As 7 tabelas de referência em paralelo. Faturas e linhas: extrair as **linhas de todas as faturas cujo cabeçalho ou linha mudou** (uma mudança de frete reparte-se por todas as linhas). Row Count para variável por fluxo. Execute SQL final: fechar lote com contagens. **Acrescentado a 08/12:** se um fluxo falhar, o lote fica `FAILED` (handler `OnError` ao nível do pacote com `error_message`), nunca `RUNNING` para sempre | 10 |
+| PT5 | Duplicados de clientes | Seguir o Ex.8: Source `stg_customers` → Lookup contra a `Dim_Cliente` corrente por nome normalizado (iguais) → Fuzzy Lookup (nome, NIF, morada, cidade; limiar inicial 0,77) → Conditional Split por `_Similarity`. Fuzzy Grouping dentro do lote (limiar inicial 0,47) → Conditional Split sobrevivente (`_key_in = _key_out`). Saídas: `stg_customer_duplicate_groups` (BK do duplicado → BK do sobrevivente, com `_Similarity`) e clientes novos. Como o staging é incremental e esvaziado em cada execução, o Fuzzy Grouping vê só o lote atual e o Fuzzy Lookup compara o lote com a `Dim_Cliente` corrente; a decisão fica em `stg_customer_duplicate_groups` (persistente). **Os dois componentes Fuzzy constroem-se no Visual Studio** (o XML escreve-se mal à mão); o resto é gerado. **Calibrar** os limiares para identificar **exatamente** os 3 pares conhecidos (10/18, 8/22, 5/26) e nenhum falso positivo nos 23 restantes. Guardar a evidência | 8 |
+| PT6 | `Carregar_Dim_Cliente` | Source: `stg_customers` + `zones` (+ mapa de duplicados: o cliente carrega com a BK do sobrevivente). Conditional Split de domínio (R02: NIF vazio/zeros → `N/D`; R03: zona em falta → rejeitar). Lookup à zona (falha → DQP). Componente **Slowly Changing Dimension**: BK = `BK_Cliente`; *changing* (tipo 1): nome, NIF, contacto, email, telefone, telemóvel, morada, código postal, dias de pagamento; *historical* (tipo 2): cidade, zona, país, tipo de cliente, segmento, vendedor. `Data_Inicio`/`Data_Fim` por variável de sistema, `Versao_Atual` por Derived Column. Destino de erros: Derived Column `DQP` + Union All + `dqp_customers`. Índice não agrupado na BK (já no DDL da Leonor). **Acrescentado a 08/12:** antes, `Carregar_Dim_Zona` (+2 h) carrega a `Dim_Zona` | 10 |
 | PT7 | `Carregar_Fact_Vendas` | **(a)** Query do OLE DB Source: faturas + linhas, frete alocado com `ROUND(shipping_cost * line_total / NULLIF(SUM(line_total) OVER(PARTITION BY fatura),0), 6)` e resíduo na última linha (`ROW_NUMBER() OVER(... ORDER BY invoice_line_stamp_id DESC)`), divisão igual se a soma for 0. **(b)** Conditional Splits: R06 (quantidade × preço ≠ total da linha, tolerância 0,01), R07 (total de produtos do cabeçalho ≠ soma das linhas), R11 (total final). **(c)** Lookups às dimensões, **só versão corrente** (`WHERE Versao_Atual = 1`): Data (fatura e pagamento), Cliente (BK consolidada), Produto, Fornecedor (do produto; `-1` se sem fornecedor), Funcionário, Moeda, e **taxa de câmbio** em `Fact_Taxa_Cambio`. Falhas → Derived Column `DQP` → Union All → `dqp_invoices_lines`. R08: fatura só carrega se todas as linhas resolverem. **(d)** Derived Column: `Valor_*_EUR = ROUND(valor * taxa, 6)`, `Valor_Total` e `Valor_Total_EUR`. **(e)** "Já existe?" Lookup por chave natural do facto (`Numero_Fatura` + `BK_Linha_Fatura`): sem correspondência → inserir (OLE DB Destination fast load). Com correspondência → "Igual?" Lookup por medidas: sem correspondência → `OLE DB Command` UPDATE parametrizado. **(f)** Execute SQL antes (apagar FK, `IF EXISTS`) e depois (criar FK). Nota: um facto já carregado **não é re-apontado** quando a dimensão muda de versão (a SK fica a da versão válida na venda) | 14 |
 | PT8 | `Main` e parâmetros | Execute Package Tasks pela ordem da §4, `DelayValidation = True`, precedências, `FailPackageOnFailure`. Testar mudar os 6 parâmetros (outro servidor, outros nomes de BD) e correr do zero | 3 |
 | PT9 | Execução ponta a ponta | Do zero, 2 vezes seguidas; alterar a origem (numa cópia) e voltar a correr. Registar contagens, tempos, capturas | 3 |
@@ -192,9 +207,11 @@ Legenda do tamanho: **F** = ficheiros, **L** = linhas alteradas (aproximado; `.d
 | P08 | D3 | `SSIS: Extrair_Origem, clientes, produtos, faturas e linhas com extração incremental` | `Extrair_Origem.dtsx` | 1 F, (+~2 500 L) | 37 faturas, 93 linhas, 26 clientes, 67 produtos |
 | P09 | D4 | `SSIS: Extrair_Origem, compras, stocks e fecho do lote com contagens` | `Extrair_Origem.dtsx` | 1 F, (+~1 500 L) | `stg_load_control` com contagens certas; 2.ª execução (sem mudanças) extrai 0 faturas |
 | P10 | D4 | `Docs: mapeamento origem para staging atualizado (colunas técnicas reais, extração incremental)` | `mappings/source-to-staging.md` | 1 F, ~90 L | Colunas iguais ao DDL |
-| P11 | D4 | `SSIS: Detetar_Duplicados_Clientes com Lookup, Fuzzy Lookup e Fuzzy Grouping` | `Detetar_Duplicados_Clientes.dtsx` | 1 F, (~3 000 L) | Corre sem erro; produz `stg_customer_duplicate_groups` |
-| P12 | D5 | `Duplicados: calibração dos limiares contra os 3 pares conhecidos, com evidência` | `docs/duplicados_calibracao.md`, `ssis/tests/duplicados_esperados.sql` | 2 F, ~150 L | Os 3 pares (10/18, 8/22, 5/26) e só esses |
+| P11 | D4 (**feito 08/12**, ver §13) | `SSIS: Detetar_Duplicados_Clientes com Lookup, Fuzzy Lookup e Fuzzy Grouping` | `Detetar_Duplicados_Clientes.dtsx` | 1 F, (~3 000 L) | Corre sem erro; produz `stg_customer_duplicate_groups` |
+| P12 | D5 (**feito 08/12**) | `Duplicados: calibração dos limiares contra os 3 pares conhecidos, com evidência` | `docs/duplicados_calibracao.md`, `ssis/tests/duplicados_esperados.sql` | 2 F, ~150 L | Os 3 pares (10/18, 8/22, 5/26) e só esses |
 | P13 | D5 | `SSIS: Carregar_Dim_Cliente com SCD (tipo 1 e 2) e cliente consolidado` | `Carregar_Dim_Cliente.dtsx` | 1 F, (~3 500 L) | 23 clientes distintos na dimensão; alterar a cidade no staging e voltar a correr: 2 versões |
+| P13a | D8 | `SSIS: Carregar_Dim_Zona (stg_zones para Dim_Zona, tipo 1, país derivado)` | `Carregar_Dim_Zona.dtsx` (+ `Main` e `.dtproj`) | 1 F, (~900 L) | 5 zonas + membro desconhecido; 2.ª execução 0 inseridas; mudar o nome de uma zona atualiza sem duplicar |
+| P09a | D8 | `SSIS: Extrair_Origem marca o lote como FAILED quando um fluxo falha` | `Extrair_Origem.dtsx` | 1 F | Forçar um erro numa cópia: lote `FAILED` com mensagem |
 | P14 | D6 | `SSIS: Carregar_Dim_Cliente, rejeições R02 e R03 para dqp_customers (Conditional Split, DQP, Union All)` | `Carregar_Dim_Cliente.dtsx` | 1 F, (+~1 800 L) | Cliente sem zona (2 e 20) em `dqp_customers` com a mensagem |
 | P15 | D6 | `SSIS: query de extração do facto com frete alocado (soma das partes igual ao frete)` | `ssis/MoreRhythm_DW/SQL Scripts/Queries/ExtrairFactVendas.sql`, `ssis/tests/frete_soma.sql` | 2 F, ~110 L | Para as 37 faturas, soma alocada = `shipping_cost`, diferença 0,000000 |
 | P16 | D7 | `SSIS: Carregar_Fact_Vendas, origem, regras R06/R07/R11 e lookups das dimensões (versão corrente)` | `Carregar_Fact_Vendas.dtsx` | 1 F, (~4 000 L) | Linhas chegam ao fim do fluxo com todas as SK |
@@ -346,3 +363,32 @@ O relatório final deve conter, segundo o enunciado: arquitetura, modelo, stagin
 | Atraso | 20% por dia | Gates G1 a G7; congelamento em sex 11/12; submeter sáb 12/12 |
 | Amostra pequena (93 linhas) não mostra eficiência | Argumento fraco | Volume sintético (L17) em base descartável |
 | Alterações à Parte 1 invalidam testes e documentos | Inconsistências | `grep` de termos proibidos (checklist) e testes atualizados (L06, L12 a L16) |
+
+---
+
+## 13. Registo de execução (atualizado a 08/12) e limitações a corrigir
+
+### 13.1 Feito
+
+| Id | Estado | Verificação real |
+|---|---|---|
+| P01 a P09 | feitos (01/12 a 03/12) | `Main` corre 2 vezes sem erro; staging = origem nas 12 tabelas; lote fechado em `stg_load_control` (1057 linhas) |
+| P11 | feito, **com a limitação L1** | `Detetar_Duplicados_Clientes.dtsx`: Source, Data Conversion, Lookup, Fuzzy Lookup (0,77), Conditional Split, Fuzzy Grouping (**0,70**), destino, mais Execute SQL "Limpar" e "Gravar mapa". Corre sozinho e dentro da `Main`, 2 vezes |
+| P12 | feito | `ssis/tests/duplicados_esperados.sql` 6 de 6 OK: pares 10/18, 8/22, 5/26, 3 grupos, sem falsos positivos. Evidência em `docs/duplicados_calibracao.md` |
+| Plano | lacunas corrigidas | `Carregar_Dim_Zona` (P13a), P09a, calendário revisto (§6) |
+
+Decisão registada: o limiar do Fuzzy Grouping é **0,70**, não os 0,47 do laboratório. Com 0,47 agrupava os clientes 20 e 25 (empresa interna e filial do Porto, similaridade 0,591). Os pares verdadeiros têm 0,808, 0,865 e 1,000.
+
+### 13.2 Limitações conhecidas (a corrigir ou a justificar no relatório)
+
+| Id | Limitação | Impacto | Correção | Quando |
+|---|---|---|---|---|
+| L1 | No `Detetar_Duplicados_Clientes`, as saídas dos clientes **encontrados** (Lookup "iguais" e Fuzzy Lookup contra a `Dim_Cliente`) não têm destino | Hoje nenhum (a `Dim_Cliente` está vazia). Depois da 1.ª carga, um cliente novo duplicado de um existente seria detetado e descartado sem registo | Destino `stg_dup_between_sources`, `Derived Column` `_Similarity = 1.0f` no *match*, Union All, e acrescentar ao "Gravar mapa" (sobrevivente = `BK_Cliente` do existente). Teste: inserir no staging um cliente quase igual a um já carregado | Depois de P13/P14 (precisa de `Dim_Cliente` com dados) |
+| L2 | Limiar 0,70 calibrado com 26 clientes | Pode não servir noutros dados | Revalidar se o volume mudar; registado no relatório (secção 6) | P27 |
+| L3 | A tabela de trabalho `stg_dup_inside_source` tem colunas `Copy of ...` (nomes do Data Conversion) | Se se mudar o alias do Data Conversion, o script e o destino deixam de bater | Não renomear; ou regenerar o script a partir do destino | sempre |
+| L4 | Staging incremental: o Fuzzy Grouping só vê os clientes do lote | Um cliente alterado é comparado só com o lote e com a `Dim_Cliente` | Coberto por L1 | com L1 |
+| L5 | `Extrair_Origem` deixa o lote em `RUNNING` se um fluxo falhar | `stg_load_control` fica com lotes presos (não afeta a data de extração, que usa só `SUCCEEDED`) | P09a: `OnError` ao nível do pacote | D8 a D9 |
+| L6 | `Carregar_Dim_Zona` não existe | `Dim_Cliente` e `Dim_Fornecedor` precisam de `SK_Zona` | P13a | D8 a D9 |
+| L7 | `Main.dtsx` completo só existe no disco do Patrick | Não está no GitHub | Commit P19 depois de `Carregar_Dim_Zona` | D8 |
+| L8 | A base de desenvolvimento teve lotes marcados `FAILED` à mão (08/12) para forçar recarga completa | Só afeta o histórico local | Nenhuma | |
+| L9 | A Leonor sem atividade no `main` desde 03/12 (L07 e L08 em ramos sem PR; L09 a L31 por fazer) | O facto (P16 a P18) depende das dimensões dela | Regra de decisão no §6 (quarta 09/12) | 09/12 |
