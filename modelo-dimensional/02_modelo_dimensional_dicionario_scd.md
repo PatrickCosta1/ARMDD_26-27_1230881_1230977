@@ -58,7 +58,7 @@ erDiagram
 
 ## 3. Dicionário de dados
 
-Convenções: não há *hashes*. A deteção de alterações nas dimensões é feita pelo componente Slowly Changing Dimension do SSIS (atributos *changing* = tipo 1, *historical* = tipo 2) e, no facto, pelos Lookups «já existe?» e «igual?» da carga; `SK_` = chave substituta (surrogate key, `int IDENTITY`); `BK_` = chave de negócio vinda da origem. Cada dimensão tem um membro "Desconhecido" com SK = −1. PK = chave primária, FK = chave estrangeira, N = nulável. Os tipos são de SQL Server.
+Convenções: não há *hashes*. A deteção de alterações nas dimensões compara cada registo da Staging com a versão corrente (atributos de tipo 1 = *changing*, de tipo 2 = *historical*), em scripts SQL executados por tarefas Execute SQL, e, no facto, pelos Lookups «já existe?» e «igual?» da carga; `SK_` = chave substituta (surrogate key, `int IDENTITY`); `BK_` = chave de negócio vinda da origem. Cada dimensão tem um membro "Desconhecido" com SK = −1. PK = chave primária, FK = chave estrangeira, N = nulável. Os tipos são de SQL Server.
 
 ### 3.1 `Fact_Vendas`
 
@@ -278,7 +278,7 @@ A origem regista data/hora de criação e de cada alteração (`create_*`, `last
 | **SCD 2** (nova versão) | Atributos que **classificam** o facto e cuja mudança alteraria relatórios passados: zona, cidade, tipo, segmento, vendedor (cliente); família, categoria, classificação, taxa de IVA (produto); zona, cidade, tipo (fornecedor); grupo, departamento, chefe (funcionário) | Fecha a versão atual (`Data_Fim`, `Versao_Atual = 0`) e cria outra |
 | Sem SCD | `Dim_Data`, `Fact_Taxa_Cambio` | Imutáveis |
 
-Convenção de vigência (a do laboratório, que o componente Slowly Changing Dimension exige): `Data_Inicio` é preenchida quando a versão é criada, `Data_Fim` é **NULL na versão corrente** e `Versao_Atual` é preenchida por uma coluna derivada no fluxo (1 = corrente). Ao abrir uma nova versão, o componente fecha a anterior com a sua `Data_Fim`. `CK_Dim_*_Vigencia` impõe: versão corrente ⇔ `Data_Fim` NULL; versão fechada ⇒ `Data_Fim ≥ Data_Inicio`. Substitui a convenção da primeira versão (`1900-01-01` e `9999-12-31`, com índices filtrados), que o assistente do componente não suporta. Cada dimensão tem um índice **não agrupado na chave de negócio**, indispensável para a pesquisa da versão corrente em cada carga (no laboratório, sem ele, 140 mil linhas demoraram cerca de uma hora). Os factos ligam sempre à versão corrente (Lookup com `Versao_Atual = 1`).
+Convenção de vigência (a do laboratório): `Data_Inicio` é preenchida quando a versão é criada, `Data_Fim` é **NULL na versão corrente** e `Versao_Atual` = 1 na corrente. Ao abrir uma nova versão, a carga fecha a anterior com a sua `Data_Fim` (a véspera do início da nova). `CK_Dim_*_Vigencia` impõe: versão corrente ⇔ `Data_Fim` NULL; versão fechada ⇒ `Data_Fim ≥ Data_Inicio`. Substitui a convenção da primeira versão (`9999-12-31` na versão corrente, com índices filtrados); a primeira versão de cada chave começa em `1900-01-01`. Cada dimensão tem um índice **não agrupado na chave de negócio**, indispensável para a pesquisa da versão corrente em cada carga (no laboratório, sem ele, 140 mil linhas demoraram cerca de uma hora). Os factos ligam sempre à versão corrente (Lookup com `Versao_Atual = 1`).
 
 Justificações-chave:
 
