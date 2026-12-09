@@ -82,7 +82,7 @@ O limiar 0,80 e o mínimo de duas corroborações foram validados sobre a amostr
 
 A decisão é persistente: depois de gravada, só se desfaz por revisão explícita (estado `DISMISSED`). Uma alteração posterior aos atributos de um cliente não a invalida, porque isso separaria o cliente absorvido do sobrevivente e as faturas novas ficariam numa versão diferente das antigas, partindo o histórico. Em cada carga o critério de 4.2 só avalia pares em que pelo menos um dos clientes ainda não tem decisão (cliente novo ou ainda isolado), comparando-o com os clientes não absorvidos; um cliente já absorvido não é reavaliado.
 
-Um novo duplicado detetado numa carga posterior só altera o mapeamento a partir dessa carga. Reapontar as faturas já carregadas ao sobrevivente não é possível: o modelo dimensional final decidiu que `Fact_Vendas` não guarda o cliente de origem (retirado o `BK_Cliente_Origem`). As faturas já carregadas mantêm o cliente com que entraram e só as faturas posteriores usam o sobrevivente. Limitação assumida (L4 do `PLANO_PARTE2.md`).
+Um novo duplicado detetado numa carga posterior só altera o mapeamento a partir dessa carga. Reapontar as faturas já carregadas ao sobrevivente não é possível: o modelo dimensional final decidiu que `Fact_Vendas` não guarda o cliente de origem (retirado o `BK_Cliente_Origem`). As faturas já carregadas mantêm o cliente com que entraram e só as faturas posteriores usam o sobrevivente. Limitação assumida (LP13 do `PLANO_PARTE2.md`).
 
 ### 4.5. Fornecedores
 
