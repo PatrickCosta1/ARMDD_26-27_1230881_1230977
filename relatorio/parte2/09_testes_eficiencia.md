@@ -52,7 +52,29 @@ Medidas de desenho que servem a eficiência exigida pelo enunciado:
 - as cargas das dimensões comparam conjuntos em vez de linha a linha, e a extração é incremental;
 - o calendário gera-se uma só vez (só se `Dim_Data` estiver vazia).
 
-**[Medições de tempo com volume sintético (500 mil linhas, com e sem chaves estrangeiras, com e sem índice na chave de negócio): por medir. Só se registam tempos medidos, não estimados.]**
+### Medições com 500 mil linhas
+
+Mediu-se com volume sintético: a origem (cópia descartável) ficou com 100 037 faturas e 500 093 linhas (as da amostra mais 100 000 faturas de 5 linhas, geradas com produtos, clientes e funcionários reais, sem erros de totais). As bases de staging e Data Mart foram novas e os pacotes correram um a um pela ordem da `Main`, com o mesmo projeto compilado. Tempos medidos (09/12/2026, SQL Server local, 1.ª carga):
+
+| Pacote | Tempo |
+|---|---:|
+| `Criar_SA` e `Criar_DM` | 3,1 s e 4,4 s |
+| `Carregar_Dim_Data` e `Carregar_Fact_Taxa_Cambio` | 1,4 s e 2,1 s |
+| `Extrair_Origem` (601 057 linhas extraídas) | 9,2 s |
+| `Carregar_Dim_Zona` e `Detetar_Duplicados_Clientes` | 0,9 s e 3,2 s |
+| `Carregar_Dim_Funcionario`, `_Fornecedor` e `_Produto` | 1,2 s, 1,3 s e 1,8 s |
+| `Carregar_Dim_Cliente` | 4,6 s |
+| `Carregar_Fact_Vendas` (500 082 linhas no facto, incluindo apagar e recriar as 7 chaves estrangeiras) | 108,1 s |
+| **Total da carga completa** | **141 s** (cerca de 2 min 20 s) |
+
+As 500 093 linhas da origem são 500 082 no facto e 11 rejeitadas (as mesmas da amostra), e a reconciliação dá 12 de 12 OK também neste volume. Depois da carga completa:
+
+| Execução da `Main` | Alterações na origem | Tempo | Resultado |
+|---|---|---:|---|
+| 2.ª (repetição) | nenhuma | 13,6 s | facto igual: 500 082 linhas |
+| 3.ª (incremental) | 1 000 faturas novas (5 000 linhas) | 25,5 s | +5 000 linhas exatas (505 082); 6 836 linhas extraídas |
+
+A carga incremental é muito mais barata do que a completa (25 s contra 141 s), porque a extração só traz o que mudou e o facto só insere as linhas novas. Não se mediram variantes sem chaves estrangeiras nem sem o índice da chave de negócio: o pacote do facto apaga e recria sempre as chaves estrangeiras, e o efeito do índice foi observado só no laboratório (sem ele, 140 mil linhas demoraram cerca de uma hora, ver `07a`).
 
 ## Implantação
 
