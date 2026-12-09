@@ -31,7 +31,7 @@ A comparação trata `NULL` como valor (`INTERSECT`), o que evita criar versões
 
 ## Resultados
 
-Sobre bases descartáveis criadas pelo próprio projeto (`Criar_SA`, `Criar_DM`, `Extrair_Origem`):
+Resultados da `Main` do zero (09/12/2026), registados em `docs/evidencias_execucao.md`; a 2.ª execução, sem alterações, não mudou nenhuma linha:
 
 | Dimensão | Registos na Staging | Carregados | Rejeitados |
 |---|---:|---:|---|
@@ -40,5 +40,7 @@ Sobre bases descartáveis criadas pelo próprio projeto (`Criar_SA`, `Criar_DM`,
 | `Dim_Produto` | 67 | 65 | 2 (`Z001` e `CORSR`, R04) |
 | `Dim_Data` | — | 5 844 (+ membro −1) | — |
 | `Fact_Taxa_Cambio` | — | 23 376 | — |
+| `Dim_Zona` | — | 5 (+ desconhecido) | — |
+| `Dim_Cliente` | 26 | 21 (+ desconhecido) | 2 (clientes 2 e 20, R03); 3 absorvidos como duplicados |
 
 Em todos os pacotes a 2.ª execução não altera linhas. O desempenho depende da pesquisa da versão corrente por chave de negócio, por isso cada dimensão tem um índice não agrupado nessa chave (no laboratório, sem ele, 140 mil linhas demoraram cerca de uma hora).
