@@ -37,8 +37,8 @@ FROM sys.tables
 WHERE name IN ('dqp_customers', 'dqp_suplliers', 'dqp_products', 'dqp_invoices', 'dqp_invoices_lines', 'dqp_purchases_lines');
 
 INSERT @T (Teste, Ok, Detalhe)
-SELECT '1.04 A base tem exatamente 21 tabelas (20 do desenho + a tabela de trabalho do Fuzzy Grouping)',
-       CASE WHEN COUNT(*) = 21 THEN 1 ELSE 0 END, CONCAT('tabelas=', COUNT(*))
+SELECT '1.04 A base tem exatamente 22 tabelas (20 do desenho + a tabela de trabalho do Fuzzy Grouping + a tabela de apoio das taxas de cambio)',
+       CASE WHEN COUNT(*) = 22 THEN 1 ELSE 0 END, CONCAT('tabelas=', COUNT(*))
 FROM sys.tables;
 
 /*------------- 2. Colunas iguais as da origem (tipo, nulabilidade) -------------*/
@@ -63,7 +63,7 @@ FROM (
     SELECT d.TABLE_NAME
     FROM INFORMATION_SCHEMA.COLUMNS d
     WHERE d.TABLE_SCHEMA = 'dbo' AND d.TABLE_NAME LIKE 'stg[_]%'
-      AND d.TABLE_NAME NOT IN ('stg_load_control', 'stg_customer_duplicate_groups', 'stg_dup_inside_source')
+      AND d.TABLE_NAME NOT IN ('stg_load_control', 'stg_customer_duplicate_groups', 'stg_dup_inside_source', 'stg_taxa_cambio_lookup')
     GROUP BY d.TABLE_NAME
     HAVING COUNT(*) <> (SELECT COUNT(*) FROM $(SRC_DB).INFORMATION_SCHEMA.COLUMNS s WHERE 'stg_' + s.TABLE_NAME = d.TABLE_NAME)
 ) x;
@@ -132,7 +132,7 @@ FROM (
     UNION ALL SELECT parent_object_id FROM sys.foreign_keys
     UNION ALL SELECT parent_object_id FROM sys.check_constraints
 ) r
-WHERE OBJECT_NAME(r.parent_object_id) NOT IN ('stg_load_control', 'stg_customer_duplicate_groups');
+WHERE OBJECT_NAME(r.parent_object_id) NOT IN ('stg_load_control', 'stg_customer_duplicate_groups', 'stg_taxa_cambio_lookup');
 
 /*------------------------ 4. Comportamento com dados ----------------------------*/
 BEGIN TRANSACTION;
