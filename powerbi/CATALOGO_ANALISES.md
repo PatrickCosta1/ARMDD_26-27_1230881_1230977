@@ -23,7 +23,11 @@ Medidas: *Vendas com IVA* = valor líquido + IVA, sem frete; valores em euros (`
 
 | # | Pergunta | Medidas | Dimensões | Hierarquia / operação | Dif. | Consulta | Autor |
 |---|---|---|---|---|---|---|---|
-| 11 a 15 | A definir (ver [plano](../PLANO_PARTE2.md), secção 9) | | | | 1 a 4 | `AN11.sql` a `AN15.sql` | Patrick |
+| 11 | Quanto se vende por trimestre e por tipo de cliente? | Vendas com IVA | Data, Cliente | Data: Ano > Trimestre | 1 | [`AN11.sql`](consultas/AN11.sql) | Patrick |
+| 12 | Que posição ocupa cada produto dentro da sua família? | Vendas com IVA | Produto | DD Família → Produto; RANK por família | 2 | [`AN12.sql`](consultas/AN12.sql) | Patrick |
+| 13 | Que peso tem o frete nas vendas, por zona do cliente? | Frete alocado, valor líquido | Cliente, Zona | RU Zona → País (ROLLUP) | 2 | [`AN13.sql`](consultas/AN13.sql) | Patrick |
+| 14 | Como evoluem as vendas e a quantidade de mês para mês? | Vendas com IVA, quantidade | Data | Data: Ano > Mês; variação face ao mês anterior (LAG) | 3 | [`AN14.sql`](consultas/AN14.sql) | Patrick |
+| 15 | Que peso e que peso acumulado (Pareto) tem cada categoria nas vendas? | Vendas com IVA | Produto | DD Categoria → Família; percentagem do total e acumulado | 4 | [`AN15.sql`](consultas/AN15.sql) | Patrick |
 | 16 | Quanto se vende por zona, cidade e cliente? | Vendas com IVA | Cliente, Zona | DD Zona → Cidade → Cliente (ROLLUP) | 1 | [`AN16.sql`](consultas/AN16.sql) | Leonor |
 | 17 | Que peso tem cada fornecedor na sua zona e que posição ocupa? | Vendas com IVA | Fornecedor, Zona | DD Zona do fornecedor → Fornecedor; percentagem e ranking por janela | 2 | [`AN17.sql`](consultas/AN17.sql) | Leonor |
 | 18 | Que categorias, famílias e produtos têm mais devoluções e que peso têm nas vendas? | Quantidade devolvida, valor devolvido e vendido | Produto | DD Categoria → Família → Produto; agregação condicional (quantidade negativa) | 4 | [`AN18.sql`](consultas/AN18.sql) | Leonor |
