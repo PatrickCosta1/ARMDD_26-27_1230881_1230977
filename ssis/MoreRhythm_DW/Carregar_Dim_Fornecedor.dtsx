@@ -9,10 +9,71 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Carregar_Dim_Fornecedor"
   DTS:PackageType="5"
-  DTS:VersionBuild="1"
+  DTS:VersionBuild="2"
   DTS:VersionGUID="{258588AD-C49F-40DB-9C90-EB0C8CEEA984}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Script carga]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{3ACA1A06-7ED7-5B72-A988-32575E842DEF}"
+      DTS:ObjectName="Script carga">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::PackagePath] + "\\SQL Scripts\\Queries\\CargaDimFornecedor.sql"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
   <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Criar sinonimos da staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{3940CC79-EE06-5319-9798-767D37BC787E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Criar sinonimos da staging"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; &#169; 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"IF OBJECT_ID('dbo.syn_stg_suplliers', 'SN') IS NOT NULL DROP SYNONYM dbo.syn_stg_suplliers; CREATE SYNONYM dbo.syn_stg_suplliers FOR [" + @[$Project::StagingAreaDBName] + "].dbo.stg_suplliers; IF OBJECT_ID('dbo.syn_dqp_suplliers', 'SN') IS NOT NULL DROP SYNONYM dbo.syn_dqp_suplliers; CREATE SYNONYM dbo.syn_dqp_suplliers FOR [" + @[$Project::StagingAreaDBName] + "].dbo.dqp_suplliers;"</DTS:PropertyExpression>
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{973930B5-5E39-4528-8287-6E91DC30D9F0}"
+          SQLTask:SqlStatementSource="SELECT 1" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Carregar Dim_Fornecedor"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{C99989DE-6609-5E9D-AFAE-15980D449DA8}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carregar Dim_Fornecedor"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; &#169; 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{973930B5-5E39-4528-8287-6E91DC30D9F0}"
+          SQLTask:SqlStmtSourceType="FileConnection"
+          SQLTask:SqlStatementSource="Script carga" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{E7F71D4A-23E0-5175-98AA-8BECDF1321FC}"
+      DTS:From="Package\Criar sinonimos da staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Carregar Dim_Fornecedor" />
+  </DTS:PrecedenceConstraints>
 </DTS:Executable>
