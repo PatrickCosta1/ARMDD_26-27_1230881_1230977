@@ -9,10 +9,145 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Carregar_Fact_Vendas"
   DTS:PackageType="5"
-  DTS:VersionBuild="1"
+  DTS:VersionBuild="2"
   DTS:VersionGUID="{D6C3BF9C-513D-4DFC-B2D1-21989CA9D27C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Script carga]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{604491BD-5CFC-4972-956E-3E9BD056BD41}"
+      DTS:ObjectName="Script carga">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::PackagePath] + "\\SQL Scripts\\Queries\\CargaFactVendas.sql"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Script DropFKs]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{325F8EB4-D726-4403-9EFC-9184F8EC7BA2}"
+      DTS:ObjectName="Script DropFKs">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::PackagePath] + "\\SQL Scripts\\Queries\\DropFKs.sql"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Script CreateFKs]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{8C01D902-6587-4848-B7E3-886569DE8394}"
+      DTS:ObjectName="Script CreateFKs">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::PackagePath] + "\\SQL Scripts\\Queries\\CreateFKs.sql"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
   <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Criar sinonimos da staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{9990C408-8541-45FD-A0E5-8485E37CC305}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Criar sinonimos da staging"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; &#169; 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"IF OBJECT_ID('dbo.syn_stg_invoices', 'SN') IS NOT NULL DROP SYNONYM dbo.syn_stg_invoices; CREATE SYNONYM dbo.syn_stg_invoices FOR [" + @[$Project::StagingAreaDBName] + "].dbo.stg_invoices; IF OBJECT_ID('dbo.syn_stg_invoices_lines', 'SN') IS NOT NULL DROP SYNONYM dbo.syn_stg_invoices_lines; CREATE SYNONYM dbo.syn_stg_invoices_lines FOR [" + @[$Project::StagingAreaDBName] + "].dbo.stg_invoices_lines; IF OBJECT_ID('dbo.syn_dqp_invoices', 'SN') IS NOT NULL DROP SYNONYM dbo.syn_dqp_invoices; CREATE SYNONYM dbo.syn_dqp_invoices FOR [" + @[$Project::StagingAreaDBName] + "].dbo.dqp_invoices; IF OBJECT_ID('dbo.syn_dqp_invoices_lines', 'SN') IS NOT NULL DROP SYNONYM dbo.syn_dqp_invoices_lines; CREATE SYNONYM dbo.syn_dqp_invoices_lines FOR [" + @[$Project::StagingAreaDBName] + "].dbo.dqp_invoices_lines; IF OBJECT_ID('dbo.syn_stg_products', 'SN') IS NOT NULL DROP SYNONYM dbo.syn_stg_products; CREATE SYNONYM dbo.syn_stg_products FOR [" + @[$Project::StagingAreaDBName] + "].dbo.stg_products; IF OBJECT_ID('dbo.syn_stg_customer_duplicate_groups', 'SN') IS NOT NULL DROP SYNONYM dbo.syn_stg_customer_duplicate_groups; CREATE SYNONYM dbo.syn_stg_customer_duplicate_groups FOR [" + @[$Project::StagingAreaDBName] + "].dbo.stg_customer_duplicate_groups;"</DTS:PropertyExpression>
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{973930B5-5E39-4528-8287-6E91DC30D9F0}"
+          SQLTask:SqlStatementSource="SELECT 1" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Apagar FK do facto"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{648FA43E-87FD-4E98-A0C9-86EC277B7D70}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Apagar FK do facto"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; &#169; 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{973930B5-5E39-4528-8287-6E91DC30D9F0}"
+          SQLTask:SqlStmtSourceType="FileConnection"
+          SQLTask:SqlStatementSource="Script DropFKs" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Carregar Fact_Vendas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{A5E53017-6DDA-40F7-AE84-517D5C2738E1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carregar Fact_Vendas"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; &#169; 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{973930B5-5E39-4528-8287-6E91DC30D9F0}"
+          SQLTask:SqlStmtSourceType="FileConnection"
+          SQLTask:SqlStatementSource="Script carga" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Criar FK do facto"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B7DA12BF-504C-4EB8-B23E-0A85C6F0D7E2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Criar FK do facto"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; &#169; 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{973930B5-5E39-4528-8287-6E91DC30D9F0}"
+          SQLTask:SqlStmtSourceType="FileConnection"
+          SQLTask:SqlStatementSource="Script CreateFKs" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{11619E69-5B59-42F0-A2B5-F6C35FE414C5}"
+      DTS:From="Package\Criar sinonimos da staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Apagar FK do facto" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{AE16D89A-EC1A-4EB3-8566-9D0C966A1839}"
+      DTS:From="Package\Apagar FK do facto"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Carregar Fact_Vendas" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{2948C066-1538-43BD-A976-E9A7076FF274}"
+      DTS:From="Package\Carregar Fact_Vendas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Criar FK do facto" />
+  </DTS:PrecedenceConstraints>
 </DTS:Executable>
