@@ -98,9 +98,12 @@ JOIN dbo.Dim_Moeda mo ON mo.SK_Moeda = t.SK_Moeda_Origem AND mo.Codigo_ISO = 'EU
 JOIN dbo.Dim_Moeda md ON md.SK_Moeda = t.SK_Moeda_Destino AND md.Codigo_ISO = 'EUR';
 
 INSERT @T (Teste, Ok, Detalhe)
-SELECT '2.03 Nao ha taxas com GBP ate Carregar_Fact_Taxa_Cambio as carregar', CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END, NULL
+SELECT '2.03 Taxas com GBP: nenhuma (antes da carga) ou sempre nos dois sentidos (depois da carga)', CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END,
+       CONCAT('taxas GBP sem o sentido inverso=', COUNT(*))
 FROM dbo.Fact_Taxa_Cambio t
-JOIN dbo.Dim_Moeda m ON m.SK_Moeda IN (t.SK_Moeda_Origem, t.SK_Moeda_Destino) WHERE m.Codigo_ISO = 'GBP';
+JOIN dbo.Dim_Moeda m ON m.SK_Moeda IN (t.SK_Moeda_Origem, t.SK_Moeda_Destino) AND m.Codigo_ISO = 'GBP'
+WHERE NOT EXISTS (SELECT 1 FROM dbo.Fact_Taxa_Cambio i
+                  WHERE i.SK_Data = t.SK_Data AND i.SK_Moeda_Origem = t.SK_Moeda_Destino AND i.SK_Moeda_Destino = t.SK_Moeda_Origem);
 
 /*----------------------- 3. Dados de teste (revertidos) --------------------*/
 DECLARE @eur smallint = (SELECT SK_Moeda FROM dbo.Dim_Moeda WHERE Codigo_ISO = 'EUR');

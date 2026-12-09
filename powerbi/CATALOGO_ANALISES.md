@@ -38,7 +38,21 @@ Graus de dificuldade: 1 = agrupamento simples com filtros; 2 = drill down ou fun
 
 ## Estado
 
-- As consultas AN06 a AN10 e AN16 a AN20 correm sem erro sobre o esquema do Data Mart. Foram verificadas com dados **sintéticos** numa base descartável (só para confirmar a sintaxe e a lógica dos níveis); os resultados reais e a comparação com os visuais ficam para depois de o `Carregar_Fact_Vendas` carregar o facto.
-- Os ficheiros `.pbix` (modelo base e visuais) e as capturas ainda não existem: dependem do facto carregado e do Power BI Desktop.
+- As consultas AN06 a AN10 e AN16 a AN20 correm sem erro sobre o esquema do Data Mart. Foram verificadas primeiro com dados sintéticos e depois sobre o Data Mart carregado (ver a secção final) (só para confirmar a sintaxe e a lógica dos níveis); os resultados reais e a comparação com os visuais ficam para depois de o `Carregar_Fact_Vendas` carregar o facto.
+- Os ficheiros `.pbix` (modelo base e visuais) e as capturas ainda não existem: dependem do Power BI Desktop (o facto já está carregado).
 - Nota para AN10: os nomes das famílias têm acento (`Acessórios`); confirmar a grafia exata no Data Mart carregado.
 - AN19 só devolve linhas se existir pelo menos um cliente com mais de uma versão. Os dados atuais podem não ter nenhum; nesse caso criar uma alteração de teste (ver `docs/resultados_scd.md`).
+
+## Verificação das análises 6 a 10 e 16 a 20 no Data Mart carregado (09/12/2026)
+
+As dez consultas correm sem erros sobre `MoreRhythm_DM` (facto com 82 linhas, de 31/01/2025 a 01/05/2025). Quatro devolvem 0 linhas porque os dados não têm vendas que cumpram o filtro, não por erro:
+
+| Análise | Resultado | Porquê |
+|---|---|---|
+| AN06 | 0 linhas | Não há vendas na semana 6 de 2025 (3 a 9 de fevereiro). Com a semana 5 a mesma consulta devolve a família e os produtos (por exemplo Part Numbers, 4,67 EUR) |
+| AN10 (10a e 10b) | 0 linhas | Não há vendas ao fim de semana e as famílias Amplificadores e Teclados não existem na amostra. Sem o filtro do fim de semana devolve zona e fornecedor (Norte, 295,20 EUR) e zona e cliente (Sul, 295,20 EUR) |
+| AN18 | 0 linhas | Não há quantidades negativas (devoluções) no facto: as faturas com sinais negativos foram rejeitadas por R06 |
+| AN19 | 0 linhas | Nenhum cliente tem mais de uma versão (não houve alterações de tipo 2 nas cargas). Com versões únicas devolve os clientes e as suas vendas |
+| AN07, AN08, AN09, AN16, AN17, AN20 | com dados | AN20: total 44 351,45 EUR em EUR, igual à reconciliação; AN17: 5 fornecedores em 3 zonas, a soma de cada zona dá 100 % |
+
+Nota de execução: com `sqlcmd` os ficheiros têm de ser lidos em UTF-8 (`-f 65001`), senão os filtros com acentos (por exemplo `Acessórios`) não encontram linhas.
