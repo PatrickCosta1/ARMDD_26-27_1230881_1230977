@@ -3,16 +3,36 @@
   DTS:refId="Package"
   DTS:CreationName="Microsoft.Package"
   DTS:DelayValidation="True"
-  DTS:DTSID="{1D3FFD1C-2501-4F04-A98A-AB9D0E2AB973}"
+  DTS:DTSID="{3A8F6C2E-9B14-4D75-A1E0-6C52D8B7F390}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="2070"
   DTS:ObjectName="Carregar_Fact_Taxa_Cambio"
   DTS:PackageType="5"
-  DTS:VersionBuild="1"
-  DTS:VersionGUID="{B289A5B6-0DC5-48FD-A685-ADEDBE106068}">
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{7D41E9B3-5A2C-4F86-B0D7-E13C8A9F5264}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carregar taxas de cambio"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B6E2A04D-3F91-4C58-8D7A-12F5C9E0B873}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carregar taxas de cambio"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"INSERT INTO [" + @[$Project::DataMartDBName] + "].dbo.Fact_Taxa_Cambio (SK_Data, SK_Moeda_Origem, SK_Moeda_Destino, Taxa_Cambio) SELECT dd.SK_Data, mo.SK_Moeda, md.SK_Moeda, l.taxa_cambio FROM [" + @[$Project::DataMartDBName] + "].dbo.Dim_Data dd CROSS JOIN dbo.stg_taxa_cambio_lookup l JOIN [" + @[$Project::DataMartDBName] + "].dbo.Dim_Moeda mo ON mo.Codigo_ISO = l.moeda_origem JOIN [" + @[$Project::DataMartDBName] + "].dbo.Dim_Moeda md ON md.Codigo_ISO = l.moeda_destino WHERE dd.SK_Data &lt;&gt; -1 AND NOT EXISTS (SELECT 1 FROM [" + @[$Project::DataMartDBName] + "].dbo.Fact_Taxa_Cambio t WHERE t.SK_Data = dd.SK_Data AND t.SK_Moeda_Origem = mo.SK_Moeda AND t.SK_Moeda_Destino = md.SK_Moeda)"</DTS:PropertyExpression>
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C555594D-66DC-4688-9E5C-44EE70A1364C}"
+          SQLTask:SqlStatementSource="SELECT 1" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
 </DTS:Executable>
