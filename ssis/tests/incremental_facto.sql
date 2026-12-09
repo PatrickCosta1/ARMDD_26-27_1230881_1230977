@@ -38,8 +38,10 @@ GO
 -------------------------------------------------------------------------------------------------- FASE 2
 IF $(FASE) = 2
 BEGIN
-	DECLARE @prod char(18), @cli numeric(10,0), @fun numeric(10,0), @dia date = CAST(SYSDATETIME() AS date), @hora time(0) = CAST(SYSDATETIME() AS time(0));
+	DECLARE @prod char(18), @prod2 char(18), @cli numeric(10,0), @fun numeric(10,0), @dia date = CAST(SYSDATETIME() AS date), @hora time(0) = CAST(SYSDATETIME() AS time(0));
 	SELECT TOP 1 @prod = product FROM [$(ORIGEM)].dbo.invoices_lines ORDER BY invoice_line_stamp_id;
+	-- dois produtos diferentes: a chave do facto nao admite o mesmo produto duas vezes na mesma fatura
+	SELECT TOP 1 @prod2 = reference FROM [$(ORIGEM)].dbo.products WHERE reference <> @prod ORDER BY reference;
 	SELECT TOP 1 @cli = customer, @fun = employee FROM [$(ORIGEM)].dbo.invoices ORDER BY invoice_stamp_id;
 
 	-- fatura nova: 250 sem IVA, frete 2,5% (6,25), IVA 23% (57,50), total 313,75 (coerente com as regras R06, R07 e R11)
@@ -49,7 +51,7 @@ BEGIN
 		VALUES ('TESTE_INC_001', @dia, @cli, @fun, @dia, 'EURO', 250, 6.25, 256.25, 57.50, 313.75, @dia, @hora, @dia, @hora);
 		INSERT [$(ORIGEM)].dbo.invoices_lines (invoice_line_stamp_id, invoice_stamp_id, product, quantity, unit_price, line_total, line_vat, create_date, create_time, last_update_date, last_update_time)
 		VALUES ('TESTE_INC_L001', 'TESTE_INC_001', @prod, 2, 100, 200, 46.00, @dia, @hora, @dia, @hora),
-		       ('TESTE_INC_L002', 'TESTE_INC_001', @prod, 1, 50, 50, 11.50, @dia, @hora, @dia, @hora);
+		       ('TESTE_INC_L002', 'TESTE_INC_001', @prod2, 1, 50, 50, 11.50, @dia, @hora, @dia, @hora);
 	END
 
 	-- fatura existente (aceite, com data de pagamento): muda a data de pagamento
