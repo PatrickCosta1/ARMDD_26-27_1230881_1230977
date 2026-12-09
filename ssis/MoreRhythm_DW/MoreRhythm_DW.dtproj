@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">PDMC994</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAM67wXjEeYUaDX+ljeDADcwAAAAACAAAAAAAQZgAAAAEAACAAAAA4Xhy/wRU/O8EMkz92KWAkwSd0ZjInuY5IGEZZSL9dmgAAAAAOgAAAAAIAACAAAAANnZ1g6yYF6wuhLa3i/T7CPhkqMp6gFmGg9QvnfI1fE5AAAAD8pQS0xctJoTGLl5gicYj2Cve91SIrK1k4dwY8b2D4ex6G3zjCM2hYYLi1c2Js3VJfX1ORT2uWvOMUjp4EGkgMem2jRG5UknumMjSayRdfd1sYXshngsgCCM5kn4XbzlsARjOWZcwjA93HcTAE17dqg/zU0JzQ+z5Xn0wPPSs0MLdt0QHvWPgagPcb66mPnkxAAAAAjNQuMRHG6j2nstBkJt9AbMgiqHksAbJlv2RggyvyfPljIoxc6GxawY0wIOens1O0F1oAxoRoOlN0I4zxyWk5Aw==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAM67wXjEeYUaDX+ljeDADcwAAAAACAAAAAAAQZgAAAAEAACAAAACMeArrx7NzWRUVM2UibS2BCpOfnM81vlzKDBPrNkqoLQAAAAAOgAAAAAIAACAAAABhxlyncHcjfyuXU86xGZ0qtyDd/La+zlvva/AbqjKKkpAAAACEP9XQvzHterYuyQjeeP3Qiv//LN0mTC+vsSMs90uCsLgzW25wHLGmz2oDfLtkT/yrBjBujFOkjAuOO08nfPTZDJNrgkypRm/WMCcMTgPo/alWItVCYBRCJbu/1ePSjtL++5Wvsya3I4yILPkEIq7vunrVHegbbAflvIHlRTUFiHkbgJUD+lHYf5ClHTZRXB1AAAAA7b+glqIlBnhU8KHEEJStnuLaaSvOFwSV5sJrG1wvGX+Ie8b6QXEOoCYbW4ZAxdkNK6HP+8MoKRZSNxGkdtvpbA==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -35,6 +35,7 @@
           <SSIS:Package SSIS:Name="Carregar_Dim_Fornecedor.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Carregar_Dim_Funcionario.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Carregar_Dim_Produto.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="Carregar_Dim_Zona.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Carregar_Fact_Taxa_Cambio.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Carregar_Fact_Vendas.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Criar_DM.dtsx" SSIS:EntryPoint="1" />
@@ -561,6 +562,23 @@
               </SSIS:Properties>
               <SSIS:Parameters />
             </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="Carregar_Dim_Zona.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{FB9CAADC-A7CE-4289-B476-F326A8174D70}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">Carregar_Dim_Zona</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{225C388A-69BA-421D-B9B7-D692B19CC94C}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
             <SSIS:PackageMetaData SSIS:Name="Carregar_Dim_Funcionario.dtsx">
               <SSIS:Properties>
                 <SSIS:Property SSIS:Name="ID">{6504403E-1986-44E4-BC19-BA51866EDFD9}</SSIS:Property>
@@ -631,14 +649,14 @@
             </SSIS:PackageMetaData>
             <SSIS:PackageMetaData SSIS:Name="Criar_DM.dtsx">
               <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{56F3AE67-2E81-41A6-B82A-25B8053F0CFE}</SSIS:Property>
+                <SSIS:Property SSIS:Name="ID">{1C4F82CA-DF13-41A2-8AD4-FAF83257D5C3}</SSIS:Property>
                 <SSIS:Property SSIS:Name="Name">Criar_DM</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{A954D6B1-5F71-40B0-958C-F2F49DB817DD}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{39E38D97-C2C9-47AB-AD44-147F35D92371}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -701,10 +719,10 @@
                 <SSIS:Property SSIS:Name="Name">Detetar_Duplicados_Clientes</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">5</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{18647D24-89BD-44AB-82E3-F3321FFC16B2}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{CACEF2BF-DAA7-4834-9259-EF91A2BF62CA}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -714,14 +732,14 @@
             </SSIS:PackageMetaData>
             <SSIS:PackageMetaData SSIS:Name="Extrair_Origem.dtsx">
               <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{3AED70AA-FE73-4EDE-B8B6-1C5F4A6C271A}</SSIS:Property>
+                <SSIS:Property SSIS:Name="ID">{FDE73D5D-5CB7-4C4E-B31B-201E5B0A84B0}</SSIS:Property>
                 <SSIS:Property SSIS:Name="Name">Extrair_Origem</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{D1B12273-3605-4448-AABC-CC1ED41175E5}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{A5C19A75-2756-4DBE-BDA1-56CD9717D93C}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
