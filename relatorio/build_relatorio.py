@@ -21,6 +21,13 @@ SAIDA_HTML = os.path.join(AQUI, "relatorio_parte1.html")
 SAIDA_PDF = os.path.join(AQUI, "relatorio_parte1.pdf")
 ALUNOS = "1230881 · 1230977"
 
+# "final" monta o relatório da 2.ª parte (relatorio_final.md); sem argumento monta o da 1.ª parte
+FINAL = "final" in sys.argv[1:]
+if FINAL:
+    FONTE = os.path.join(AQUI, "relatorio_final.md")
+    SAIDA_HTML = os.path.join(AQUI, "relatorio_final.html")
+    SAIDA_PDF = os.path.join(AQUI, "relatorio_final.pdf")
+
 NAVEGADORES = [
     os.environ.get("BROWSER", ""),
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -49,8 +56,21 @@ def expandir(texto, base):
         caminho = os.path.normpath(os.path.join(base, m.group(1)))
         opcoes = dict(re.findall(r'(\w+)=("[^"]*"|\S+)', m.group(2)))
         opcoes = {k: v.strip('"') for k, v in opcoes.items()}
-        saida.extend(extrair(ler(caminho), opcoes))
+        pasta = os.path.dirname(caminho)
+        # o ficheiro incluído pode ter @@include próprios e imagens relativas à sua pasta
+        sub = expandir("\n".join(extrair(ler(caminho), opcoes)), pasta)
+        saida.extend(reescrever_imagens(sub, pasta, base).split("\n"))
     return "\n".join(saida)
+
+
+def reescrever_imagens(texto, de, para):
+    """Reescreve os caminhos das imagens, de relativos a `de` para relativos a `para`."""
+    def troca(m):
+        if re.match(r"(https?:|data:)", m.group(2)):
+            return m.group(0)
+        novo = os.path.relpath(os.path.normpath(os.path.join(de, m.group(2))), para).replace("\\", "/")
+        return m.group(1) + novo + m.group(3)
+    return re.sub(r"(!\[[^\]]*\]\()([^)\s]+)(\))", troca, texto)
 
 
 def extrair(texto, op):
@@ -118,6 +138,7 @@ def imagem(alt, src, base):
         tipo = "image/svg+xml"
     with open(caminho, "rb") as f:
         b64 = base64.b64encode(f.read()).decode()
+    alt = alt.replace("*", "").replace("`", "")
     return '<figure><img alt="%s" src="data:%s;base64,%s"><figcaption>%s</figcaption></figure>' % (
         html.escape(alt), tipo, b64, html.escape(alt))
 
@@ -254,6 +275,13 @@ figcaption { font-size: 8.5pt; color: #555; margin-top: 3pt; }
 
 
 def capa():
+    if FINAL:
+        return (
+            '<section class="capa"><div class="inst">Mestrado em Engenharia Informática<br>Armazéns de Dados · 1.º Semestre 2026-2027</div>'
+            '<h1>Data Mart de Vendas da More Rhythm, SA</h1><div class="sub">Trabalho Prático — 2.ª parte: relatório final '
+            '(arquitetura, modelo, Staging Area, ETL em Integration Services, análises em Power BI)</div>'
+            '<div class="meta">Grupo: alunos n.º %s<br>Entrega: 13 de dezembro de 2026</div></section>' % ALUNOS
+        )
     return (
         '<section class="capa"><div class="inst">Mestrado em Engenharia Informática<br>Armazéns de Dados · 1.º Semestre 2026-2027</div>'
         '<h1>Data Mart de Vendas da More Rhythm, SA</h1><div class="sub">Trabalho Prático — 1.ª parte: arquitetura, modelo dimensional, '
@@ -270,6 +298,8 @@ def indice(corpo):
 
 def montar():
     md = expandir(ler(FONTE), AQUI)
+    # a legenda já sai da imagem (figcaption): tira a repetição em itálico que serve só para ler o .md
+    md = re.sub(r"^\*Figura – .*\*$\n\n?", "", md, flags=re.M)
     corpo = converter(md, AQUI)
     doc = '<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>Data Mart de Vendas — More Rhythm</title><style>%s</style></head><body>%s%s%s</body></html>' % (
         CSS, capa(), indice(corpo), corpo)
