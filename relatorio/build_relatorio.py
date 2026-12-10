@@ -270,7 +270,7 @@ figcaption { font-size: 8.5pt; color: #555; margin-top: 3pt; }
 .capa .sub { font-size: 14pt; color: #2c6fa8; }
 .capa .meta { margin-top: 44pt; font-size: 11pt; color: #333; line-height: 1.8; }
 .indice { page-break-after: always; }
-.indice h1 { page-break-before: avoid; }
+.indice h1 { page-break-before: always; }
 """
 
 
