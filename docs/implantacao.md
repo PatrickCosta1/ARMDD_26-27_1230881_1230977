@@ -9,11 +9,11 @@ Como pôr o projeto `MoreRhythm_DW` num servidor SQL Server e executá-lo todos 
 | Projeto compila e gera `bin/Development/MoreRhythm_DW.ispac` | Feito (*Rebuild All*, 0 erros) |
 | Pacotes executados com `DTExec` a partir do `.ispac` (modo projeto) | Feito, um a um |
 | Script `ssis/deploy/agent_job.sql` | Sintaxe validada: o job, o passo e a agenda criam-se (dentro de uma transação desfeita no fim) |
-| Catálogo `SSISDB` | **Não existe** nesta instância: por criar |
-| Serviço SQL Server Agent | **Parado** nesta instância: por iniciar |
-| Execução do Job com sucesso e capturas | **Por fazer** (depende do catálogo, do Agent e da `Main` completa no `main`) |
+| Catálogo `SSISDB`, pasta `ARMDD`, *deploy* e execução da `Main` com parâmetros | Feito a 10/12/2026 (Êxito, 38,8 s; capturas `ssis_build.png`, `ssis_deploy.png` e `ssis_execucao_ssisdb.png` em `docs/img/`) |
+| Serviço SQL Server Agent | A correr (iniciado a 10/12/2026) |
+| Job `MoreRhythm_DW diario`: criação e execução manual | Feito a 10/12/2026 (êxito em 13 s; captura `ssis_job_agent.png` em `docs/img/`) |
 
-Os passos 1 a 5 abaixo ainda não foram executados; as capturas em `docs/img/` e o resultado do Job só se juntam depois de os fazer.
+Os passos 1 a 6 abaixo foram executados. Nota: nesta máquina o `sqlcmd -i` falhou e o `-v` com `C:` foi mal interpretado, pelo que o `agent_job.sql` se correu com os valores já substituídos e lido por *stdin*; no SSMS em modo SQLCMD (como no passo 6) funciona como descrito.
 
 ## 1. Criar o catálogo SSISDB
 

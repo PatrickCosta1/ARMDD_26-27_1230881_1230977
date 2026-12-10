@@ -78,4 +78,16 @@ A carga incremental é muito mais barata do que a completa (25 s contra 141 s), 
 
 ## Implantação
 
-O procedimento de implantação no catálogo `SSISDB` (pasta `ARMDD`), a execução com parâmetros e o Job do SQL Agent diário às 02:00 estão descritos em `docs/implantacao.md`, com o *script* `ssis/deploy/agent_job.sql` (sintaxe validada). **[A execução do Job e as capturas ficam por fazer: o catálogo `SSISDB` e o serviço SQL Server Agent não estão ativos na máquina de desenvolvimento.]**
+O procedimento de implantação no catálogo `SSISDB` (pasta `ARMDD`), a execução com parâmetros e o Job do SQL Agent diário às 02:00 estão descritos em `docs/implantacao.md`, com o *script* `ssis/deploy/agent_job.sql` (sintaxe validada).
+
+O projeto foi implantado e executado no catálogo `SSISDB` a 10/12/2026. O *Rebuild All* terminou com 0 erros e 0 avisos (Figura – compilação), o assistente de implantação passou os quatro passos para a pasta `ARMDD` (Figura – implantação) e o pacote `Main`, executado a partir do catálogo com os seis parâmetros do projeto, terminou com êxito em 38,8 s (Figura – execução no catálogo). No fim, `Fact_Vendas` tinha 82 linhas, `Dim_Cliente` 22 (21 clientes e o membro desconhecido), `Dim_Data` 5 845 e `Fact_Taxa_Cambio` 23 376, e o lote de extração ficou em `SUCCEEDED`. Os avisos da execução são colunas de saída do *Fuzzy Lookup* que não são usadas depois.
+
+![Compilação do projeto: Rebuild All com 0 erros e 0 avisos](../img/ssis_build.png)
+
+![Assistente de implantação no catálogo SSISDB: os quatro passos passaram](../img/ssis_deploy.png)
+
+![Execução da Main no catálogo SSISDB: estado Êxito, 38,8 s](../img/ssis_execucao_ssisdb.png)
+
+O Job `MoreRhythm_DW diario` foi criado com `ssis/deploy/agent_job.sql` (um passo SSIS que executa a `Main` do catálogo e uma agenda diária às 02:00) e foi executado manualmente a 10/12/2026 com o serviço SQL Server Agent ligado: o passo «Executar Main» terminou com êxito em 13 s, como conta de serviço do Agent (Figura – histórico do Job). Esta foi uma segunda execução sobre dados já carregados, e o resultado não mudou: `Fact_Vendas` continuou com 82 linhas, `Dim_Cliente` com 22 e o lote de extração ficou `SUCCEEDED` (836 linhas, as mesmas da incremental anterior). A execução às 02:00 não foi esperada: validou-se o Job com um arranque manual.
+
+![Histórico do Job do SQL Agent: execução com êxito](../img/ssis_job_agent.png)

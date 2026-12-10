@@ -56,6 +56,10 @@ DTExec.exe /Project bin\Development\MoreRhythm_DW.ispac /Package Main.dtsx
 
 Bases `tmp_`: o `DTExec` não aceita `/Par` fora do SSISDB. Copia-se o `.ispac` para uma pasta temporária e trocam-se, só na cópia, os valores de `StagingAreaDBName`, `DataMartDBName` e `OrigemDBName` em `Project.params`; as bases `tmp_*` criam-se a partir da origem (`SELECT INTO` de cada tabela). O projeto e o `.ispac` originais não se alteram.
 
-## 5. Ainda por fazer neste ficheiro
+## 5. Execução no catálogo SSISDB (10/12/2026)
 
-Capturas de ecrã do Visual Studio (build e `Main` a verde) e do SQL Server, a juntar em `docs/img/` pelo Patrick.
+Catálogo `SSISDB` criado, pasta `ARMDD`, projeto implantado em `/SSISDB/ARMDD/MoreRhythm_DW` e `Main.dtsx` executado com os seis parâmetros do projeto (`PackagePath` = `C:\ARMDD\MoreRhythm_DW`). Operação 2: estado Êxito, 17:59:29 a 18:00:07 (38,792 s). Resultado: `Fact_Vendas` 82, `Dim_Cliente` 22, `Dim_Data` 5 845, `Fact_Taxa_Cambio` 23 376; lote 9 `SUCCEEDED` (836 linhas extraídas).
+
+Capturas: `docs/img/ssis_build.png` (Rebuild All, 0 erros), `docs/img/ssis_deploy.png` (implantação) e `docs/img/ssis_execucao_ssisdb.png` (relatório da execução).
+
+Job do SQL Agent `MoreRhythm_DW diario` (criado com `ssis/deploy/agent_job.sql`, agenda diária às 02:00): arranque manual a 10/12/2026 às 18:13:50, passo «Executar Main» com êxito em 13 s. Depois, `Fact_Vendas` 82, `Dim_Cliente` 22, lote 10 `SUCCEEDED` (836 linhas): sem alterações aos dados. Captura: `docs/img/ssis_job_agent.png`.
