@@ -143,6 +143,256 @@ O total em euros é igual ao total final das faturas aceites da reconciliação.
 
 *Figura – Análise 20. Vendas por moeda e trimestre, com os valores da tabela acima.*
 
+## Consultas SQL das análises
+
+As consultas das análises desta secção, tal como estão em `powerbi/consultas/`. As do Patrick estão na secção anterior.
+
+### Consulta `AN06.sql`
+
+```sql
+-- Analise 6 (enunciado): Vendas com IVA na semana 6 de 2025, clientes da zona Norte, por familia (drill down familia -> produto).
+-- Vendas com IVA = valor liquido + IVA (sem frete), em euros. ROLLUP devolve o nivel Familia (subtotal) e o nivel Produto (detalhe).
+SELECT
+	p.Familia,
+	p.Designacao AS Produto,
+	SUM(f.Valor_Liquido_EUR + f.Valor_IVA_EUR) AS Vendas_com_IVA_EUR
+FROM dbo.Fact_Vendas f
+JOIN dbo.Dim_Data d ON d.SK_Data = f.SK_Data_Fatura
+JOIN dbo.Dim_Cliente c ON c.SK_Cliente = f.SK_Cliente
+JOIN dbo.Dim_Zona z ON z.SK_Zona = c.SK_Zona
+JOIN dbo.Dim_Produto p ON p.SK_Produto = f.SK_Produto
+WHERE d.Ano = 2025 AND d.Semana_Ano = 6 AND z.Zona = N'Norte'
+GROUP BY ROLLUP (p.Familia, p.Designacao)
+HAVING GROUPING(p.Familia) = 0
+ORDER BY p.Familia, GROUPING(p.Designacao) DESC, p.Designacao;
+```
+
+### Consulta `AN07.sql`
+
+```sql
+-- Analise 7 (enunciado): Quantidade no 1.o quadrimestre de 2025, por cliente e produto, com roll up de cliente SO ATE tipo de cliente.
+-- GROUPING SETS: nivel Cliente (detalhe) e nivel Tipo de cliente (subtotal). Nao ha nivel acima do tipo (sem total geral).
+SELECT
+	p.Designacao AS Produto,
+	c.Tipo_Cliente,
+	c.Nome AS Cliente,
+	SUM(f.Quantidade) AS Quantidade
+FROM dbo.Fact_Vendas f
+JOIN dbo.Dim_Data d ON d.SK_Data = f.SK_Data_Fatura
+JOIN dbo.Dim_Cliente c ON c.SK_Cliente = f.SK_Cliente
+JOIN dbo.Dim_Produto p ON p.SK_Produto = f.SK_Produto
+WHERE d.Ano = 2025 AND d.Quadrimestre = 1
+GROUP BY GROUPING SETS ((p.Designacao, c.Tipo_Cliente, c.Nome), (p.Designacao, c.Tipo_Cliente))
+ORDER BY p.Designacao, c.Tipo_Cliente, GROUPING(c.Nome) DESC, c.Nome;
+```
+
+### Consulta `AN08.sql`
+
+```sql
+-- Analise 8 (enunciado): Valor do IVA na primavera de 2025, por cidade do cliente e familia de produto.
+SELECT
+	c.Cidade,
+	p.Familia,
+	SUM(f.Valor_IVA_EUR) AS Valor_IVA_EUR
+FROM dbo.Fact_Vendas f
+JOIN dbo.Dim_Data d ON d.SK_Data = f.SK_Data_Fatura
+JOIN dbo.Dim_Cliente c ON c.SK_Cliente = f.SK_Cliente
+JOIN dbo.Dim_Produto p ON p.SK_Produto = f.SK_Produto
+WHERE d.Ano = 2025 AND d.Estacao_Ano = 'Primavera'
+GROUP BY c.Cidade, p.Familia
+ORDER BY c.Cidade, p.Familia;
+```
+
+### Consulta `AN09.sql`
+
+```sql
+-- Analise 9 (enunciado): Valor liquido (sem IVA e sem frete) em 2025, categorias Ar, Cordas e Membranas,
+-- por cliente e mes, com roll up de cliente SO ATE zona e de mes SO ATE trimestre.
+-- Niveis devolvidos: (cliente, mes), (zona, mes), (cliente, trimestre) e (zona, trimestre).
+SELECT
+	z.Zona,
+	c.Nome AS Cliente,
+	d.Trimestre,
+	d.Mes,
+	SUM(f.Valor_Liquido_EUR) AS Valor_Liquido_EUR
+FROM dbo.Fact_Vendas f
+JOIN dbo.Dim_Data d ON d.SK_Data = f.SK_Data_Fatura
+JOIN dbo.Dim_Cliente c ON c.SK_Cliente = f.SK_Cliente
+JOIN dbo.Dim_Zona z ON z.SK_Zona = c.SK_Zona
+JOIN dbo.Dim_Produto p ON p.SK_Produto = f.SK_Produto
+WHERE d.Ano = 2025 AND p.Categoria IN (N'Ar', N'Cordas', N'Membranas')
+GROUP BY GROUPING SETS (
+	(z.Zona, c.Nome, d.Trimestre, d.Mes),
+	(z.Zona, d.Trimestre, d.Mes),
+	(z.Zona, c.Nome, d.Trimestre),
+	(z.Zona, d.Trimestre))
+ORDER BY z.Zona, d.Trimestre, GROUPING(d.Mes), d.Mes, GROUPING(c.Nome), c.Nome;
+```
+
+### Consulta `AN10.sql`
+
+```sql
+-- Analise 10 (enunciado): Vendas com IVA e Quantidade ao fim de semana do 2.o trimestre de 2025, familias Acessorios,
+-- Amplificadores e Teclados, com duas hierarquias de drill down: zona do fornecedor -> fornecedor e zona do cliente -> cliente.
+-- 10a: zona do fornecedor e fornecedor.
+SELECT
+	zf.Zona AS Zona_Fornecedor,
+	fo.Nome AS Fornecedor,
+	SUM(f.Valor_Liquido_EUR + f.Valor_IVA_EUR) AS Vendas_com_IVA_EUR,
+	SUM(f.Quantidade) AS Quantidade
+FROM dbo.Fact_Vendas f
+JOIN dbo.Dim_Data d ON d.SK_Data = f.SK_Data_Fatura
+JOIN dbo.Dim_Fornecedor fo ON fo.SK_Fornecedor = f.SK_Fornecedor
+JOIN dbo.Dim_Zona zf ON zf.SK_Zona = fo.SK_Zona
+JOIN dbo.Dim_Produto p ON p.SK_Produto = f.SK_Produto
+WHERE d.Ano = 2025 AND d.Trimestre = 2 AND d.Fim_Semana = 1
+	AND p.Familia IN (N'Acessórios', N'Amplificadores', N'Teclados')
+GROUP BY ROLLUP (zf.Zona, fo.Nome)
+HAVING GROUPING(zf.Zona) = 0
+ORDER BY zf.Zona, GROUPING(fo.Nome) DESC, fo.Nome;
+
+-- 10b: zona do cliente e cliente.
+SELECT
+	zc.Zona AS Zona_Cliente,
+	c.Nome AS Cliente,
+	SUM(f.Valor_Liquido_EUR + f.Valor_IVA_EUR) AS Vendas_com_IVA_EUR,
+	SUM(f.Quantidade) AS Quantidade
+FROM dbo.Fact_Vendas f
+JOIN dbo.Dim_Data d ON d.SK_Data = f.SK_Data_Fatura
+JOIN dbo.Dim_Cliente c ON c.SK_Cliente = f.SK_Cliente
+JOIN dbo.Dim_Zona zc ON zc.SK_Zona = c.SK_Zona
+JOIN dbo.Dim_Produto p ON p.SK_Produto = f.SK_Produto
+WHERE d.Ano = 2025 AND d.Trimestre = 2 AND d.Fim_Semana = 1
+	AND p.Familia IN (N'Acessórios', N'Amplificadores', N'Teclados')
+GROUP BY ROLLUP (zc.Zona, c.Nome)
+HAVING GROUPING(zc.Zona) = 0
+ORDER BY zc.Zona, GROUPING(c.Nome) DESC, c.Nome;
+```
+
+### Consulta `AN16.sql`
+
+```sql
+-- Analise 16 (livre, facil): Vendas com IVA por zona, cidade e cliente (hierarquia geografica do cliente, drill down).
+-- ROLLUP devolve zona, zona+cidade e zona+cidade+cliente; a ordem coloca cada subtotal antes do seu detalhe.
+SELECT
+	z.Zona,
+	c.Cidade,
+	c.Nome AS Cliente,
+	SUM(f.Valor_Liquido_EUR + f.Valor_IVA_EUR) AS Vendas_com_IVA_EUR
+FROM dbo.Fact_Vendas f
+JOIN dbo.Dim_Cliente c ON c.SK_Cliente = f.SK_Cliente
+JOIN dbo.Dim_Zona z ON z.SK_Zona = c.SK_Zona
+GROUP BY ROLLUP (z.Zona, c.Cidade, c.Nome)
+HAVING GROUPING(z.Zona) = 0
+ORDER BY z.Zona, GROUPING(c.Cidade) DESC, c.Cidade, GROUPING(c.Nome) DESC, c.Nome;
+```
+
+### Consulta `AN17.sql`
+
+```sql
+-- Analise 17 (livre, media): Vendas com IVA por zona do fornecedor e fornecedor (hierarquia do fornecedor), com a
+-- percentagem de cada fornecedor dentro da sua zona e o ranking dentro da zona. Produtos sem fornecedor ficam no membro "Sem fornecedor".
+WITH Vendas AS
+(
+	SELECT
+		zf.Zona AS Zona_Fornecedor,
+		fo.Nome AS Fornecedor,
+		SUM(f.Valor_Liquido_EUR + f.Valor_IVA_EUR) AS Vendas_com_IVA_EUR
+	FROM dbo.Fact_Vendas f
+	JOIN dbo.Dim_Fornecedor fo ON fo.SK_Fornecedor = f.SK_Fornecedor
+	JOIN dbo.Dim_Zona zf ON zf.SK_Zona = fo.SK_Zona
+	GROUP BY zf.Zona, fo.Nome
+)
+SELECT
+	Zona_Fornecedor,
+	Fornecedor,
+	Vendas_com_IVA_EUR,
+	CAST(100.0 * Vendas_com_IVA_EUR / NULLIF(SUM(Vendas_com_IVA_EUR) OVER (PARTITION BY Zona_Fornecedor), 0) AS decimal(7, 2)) AS Percentagem_da_Zona,
+	RANK() OVER (PARTITION BY Zona_Fornecedor ORDER BY Vendas_com_IVA_EUR DESC) AS Posicao_na_Zona
+FROM Vendas
+ORDER BY Zona_Fornecedor, Posicao_na_Zona;
+```
+
+### Consulta `AN18.sql`
+
+```sql
+-- Analise 18 (livre, dificuldade 4): faturas com a data de pagamento registada depois do prazo acordado com o cliente,
+-- por tipo de cliente e cliente (hierarquia do cliente). Usa os dois papeis da dimensao Data (data da fatura e data de
+-- pagamento) e agregacao condicional; o ROLLUP da os subtotais por tipo de cliente e o total.
+WITH Fatura AS
+(
+	SELECT f.Numero_Fatura, c.Tipo_Cliente, c.Nome AS Cliente, c.Dias_Pagamento AS Prazo_Acordado,
+		MIN(df.Data) AS Data_Fatura, MIN(dp.Data) AS Data_Pagamento,
+		SUM(f.Valor_Liquido_EUR + f.Valor_IVA_EUR) AS Vendas_com_IVA_EUR
+	FROM dbo.Fact_Vendas f
+	JOIN dbo.Dim_Cliente c ON c.SK_Cliente = f.SK_Cliente
+	JOIN dbo.Dim_Data df ON df.SK_Data = f.SK_Data_Fatura
+	JOIN dbo.Dim_Data dp ON dp.SK_Data = f.SK_Data_Pagamento
+	WHERE f.SK_Data_Pagamento <> -1
+	GROUP BY f.Numero_Fatura, c.Tipo_Cliente, c.Nome, c.Dias_Pagamento
+),
+Dias AS
+(
+	SELECT *, DATEDIFF(DAY, Data_Fatura, Data_Pagamento) AS Dias_Ate_Pagamento FROM Fatura
+)
+SELECT Tipo_Cliente, Cliente,
+	COUNT(*) AS Faturas,
+	AVG(Prazo_Acordado * 1.0) AS Prazo_Acordado_Medio,
+	AVG(Dias_Ate_Pagamento * 1.0) AS Dias_Medios_Ate_Pagamento,
+	SUM(CASE WHEN Dias_Ate_Pagamento > Prazo_Acordado THEN 1 ELSE 0 END) AS Faturas_Depois_do_Prazo,
+	SUM(CASE WHEN Dias_Ate_Pagamento > Prazo_Acordado THEN Vendas_com_IVA_EUR ELSE 0 END) AS Valor_Depois_do_Prazo_EUR,
+	SUM(Vendas_com_IVA_EUR) AS Vendas_com_IVA_EUR
+FROM Dias
+GROUP BY ROLLUP (Tipo_Cliente, Cliente)
+ORDER BY GROUPING(Tipo_Cliente), Tipo_Cliente, GROUPING(Cliente), Cliente;
+```
+
+### Consulta `AN19.sql`
+
+```sql
+-- Analise 19 (livre, dificuldade 3): vendas por funcionario na hierarquia Grupo > Departamento > Funcionario,
+-- com o peso de cada nivel no total do seu grupo. O ROLLUP da os subtotais por departamento e por grupo e o total geral;
+-- o peso usa uma funcao de janela sobre a linha de subtotal do grupo.
+WITH Base AS
+(
+	SELECT fu.Grupo, fu.Departamento, fu.Nome AS Funcionario,
+		SUM(f.Valor_Liquido_EUR + f.Valor_IVA_EUR) AS Vendas_com_IVA_EUR,
+		SUM(f.Quantidade) AS Quantidade,
+		COUNT(DISTINCT f.Numero_Fatura) AS Faturas
+	FROM dbo.Fact_Vendas f
+	JOIN dbo.Dim_Funcionario fu ON fu.SK_Funcionario = f.SK_Funcionario
+	GROUP BY ROLLUP (fu.Grupo, fu.Departamento, fu.Nome)
+)
+SELECT Grupo, Departamento, Funcionario, Vendas_com_IVA_EUR, Quantidade, Faturas,
+	CAST(100.0 * Vendas_com_IVA_EUR
+		/ NULLIF(MAX(CASE WHEN Grupo IS NOT NULL AND Departamento IS NULL THEN Vendas_com_IVA_EUR END) OVER (PARTITION BY Grupo), 0)
+		AS decimal(7, 2)) AS Peso_no_Grupo_Pct
+FROM Base
+ORDER BY CASE WHEN Grupo IS NULL THEN 1 ELSE 0 END, Grupo,
+	CASE WHEN Departamento IS NULL THEN 1 ELSE 0 END, Departamento,
+	CASE WHEN Funcionario IS NULL THEN 1 ELSE 0 END, Funcionario;
+```
+
+### Consulta `AN20.sql`
+
+```sql
+-- Analise 20 (livre, media): comparacao em euros e na moeda original, por ano, trimestre e moeda (hierarquia da data).
+-- A taxa media implicita = total em euros / total na moeda original; com todas as faturas em euros e 1, e a consulta
+-- mostra o efeito assim que houver outra moeda (GBP) na origem.
+SELECT
+	d.Ano,
+	d.Trimestre,
+	m.Codigo_ISO AS Moeda,
+	SUM(f.Valor_Total) AS Valor_Total_Moeda_Original,
+	SUM(f.Valor_Total_EUR) AS Valor_Total_EUR,
+	CAST(SUM(f.Valor_Total_EUR) / NULLIF(SUM(f.Valor_Total), 0) AS decimal(18, 6)) AS Taxa_Media_Implicita
+FROM dbo.Fact_Vendas f
+JOIN dbo.Dim_Data d ON d.SK_Data = f.SK_Data_Fatura
+JOIN dbo.Dim_Moeda m ON m.SK_Moeda = f.SK_Moeda
+GROUP BY ROLLUP (d.Ano, d.Trimestre), m.Codigo_ISO
+ORDER BY d.Ano, d.Trimestre, m.Codigo_ISO;
+```
+
 ## Nota sobre os resultados vazios
 
 As consultas das análises 6 e 10 correm sem erros e foram validadas com filtros mais largos; devolvem 0 linhas porque a amostra (37 faturas, 82 linhas aceites) não tem vendas que cumpram o enunciado ou os casos pedidos. Os visuais do Power BI mostrarão o mesmo resultado vazio.

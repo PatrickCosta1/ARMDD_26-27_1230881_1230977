@@ -1,6 +1,6 @@
 # ETL: extração, limpeza e duplicados
 
-Esta secção descreve os pacotes que criam as bases, extraem os dados da origem, deteta os clientes duplicados e aplicam as regras de limpeza R01 a R11. A carga das dimensões e do facto é descrita nas secções seguintes. O projeto tem 13 pacotes, e a `Main` executa-os pela ordem descrita na arquitetura.
+Esta secção descreve os pacotes que criam as bases, extraem os dados da origem, detetam os clientes duplicados e aplicam as regras de limpeza R01 a R11. A carga das dimensões e do facto é descrita nas secções seguintes. O projeto tem 13 pacotes, e a `Main` executa-os pela ordem descrita na arquitetura.
 
 ## Pacotes do projeto
 
