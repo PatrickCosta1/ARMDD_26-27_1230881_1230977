@@ -30,29 +30,29 @@ Medidas: *Vendas com IVA* = valor líquido + IVA, sem frete; valores em euros (`
 | 15 | Que peso e que peso acumulado (Pareto) tem cada categoria nas vendas? | Vendas com IVA | Produto | DD Categoria → Família; percentagem do total e acumulado | 4 | [`AN15.sql`](consultas/AN15.sql) | Patrick |
 | 16 | Quanto se vende por zona, cidade e cliente? | Vendas com IVA | Cliente, Zona | DD Zona → Cidade → Cliente (ROLLUP) | 1 | [`AN16.sql`](consultas/AN16.sql) | Leonor |
 | 17 | Que peso tem cada fornecedor na sua zona e que posição ocupa? | Vendas com IVA | Fornecedor, Zona | DD Zona do fornecedor → Fornecedor; percentagem e ranking por janela | 2 | [`AN17.sql`](consultas/AN17.sql) | Leonor |
-| 18 | Que categorias, famílias e produtos têm mais devoluções e que peso têm nas vendas? | Quantidade devolvida, valor devolvido e vendido | Produto | DD Categoria → Família → Produto; agregação condicional (quantidade negativa) | 4 | [`AN18.sql`](consultas/AN18.sql) | Leonor |
-| 19 | O que muda nas vendas de um cliente que mudou de cidade, zona, tipo ou segmento (efeito do SCD2)? | Vendas com IVA, faturas | Cliente (versões), Zona | Histórico SCD2: cada venda fica com a versão do cliente da altura | 4 | [`AN19.sql`](consultas/AN19.sql) | Leonor |
+| 18 | Que faturas têm a data de pagamento registada depois do prazo acordado com o cliente, por tipo de cliente e cliente? | Faturas, dias até ao pagamento, valor depois do prazo | Data (fatura e pagamento), Cliente | DD Tipo de cliente → Cliente (ROLLUP); agregação condicional | 4 | [`AN18.sql`](consultas/AN18.sql) | Patrick |
+| 19 | Que peso tem cada funcionário, departamento e grupo nas vendas? | Vendas com IVA, quantidade, faturas | Funcionário | DD Grupo → Departamento → Funcionário (ROLLUP); peso no grupo por janela | 3 | [`AN19.sql`](consultas/AN19.sql) | Patrick |
 | 20 | Qual é o valor em euros e na moeda original por ano, trimestre e moeda? | Valor total, valor total em EUR | Data, Moeda | RU Trimestre → Ano; taxa média implícita | 2 | [`AN20.sql`](consultas/AN20.sql) | Leonor |
 
 Graus de dificuldade: 1 = agrupamento simples com filtros; 2 = drill down ou funções de janela; 3 = vários níveis de roll up controlados (`GROUPING SETS`); 4 = agregação condicional ou análise do histórico SCD2.
 
-## Estado
+## Estado (10/12/2026)
 
-- As consultas AN06 a AN10 e AN16 a AN20 correm sem erro sobre o esquema do Data Mart. Foram verificadas primeiro com dados sintéticos e depois sobre o Data Mart carregado (ver a secção final) (só para confirmar a sintaxe e a lógica dos níveis); os resultados reais e a comparação com os visuais ficam para depois de o `Carregar_Fact_Vendas` carregar o facto.
-- Os ficheiros `.pbix` (modelo base e visuais) e as capturas ainda não existem: dependem do Power BI Desktop (o facto já está carregado).
-- Nota para AN10: os nomes das famílias têm acento (`Acessórios`); confirmar a grafia exata no Data Mart carregado.
-- AN19 só devolve linhas se existir pelo menos um cliente com mais de uma versão. Os dados atuais podem não ter nenhum; nesse caso criar uma alteração de teste (ver `docs/resultados_scd.md`).
+- As 20 análises estão feitas no Power BI sobre o Data Mart carregado: `analises_patrick.pbix` (análises 1 a 5 e 11 a 15) e `analises_leonor.pbix` (6 a 10 e 16 a 20), os dois sobre o modelo de `modelo_base.pbix`. O parâmetro `ServidorSQL` indica o servidor; para abrir noutra máquina, alterá-lo em *Transformar dados > Gerir parâmetros*.
+- Cada visual foi comparado com a consulta SQL correspondente (`consultas/ANxx.sql`) e os totais coincidem. As capturas estão em `docs/img/` (análises do Patrick) e em `relatorio/img/` (todas), e entram nas secções 9 e 10 do relatório.
+- Resultados vazios por falta de dados na amostra (explicados na secção final deste catálogo e no relatório): análises 6 e 10.
+- Nota para as consultas com `sqlcmd`: ler os ficheiros em UTF-8 (`-f 65001`), senão os filtros com acentos (por exemplo `Acessórios`) não encontram linhas.
 
 ## Verificação das análises 6 a 10 e 16 a 20 no Data Mart carregado (09/12/2026)
 
-As dez consultas correm sem erros sobre `MoreRhythm_DM` (facto com 82 linhas, de 31/01/2025 a 01/05/2025). Quatro devolvem 0 linhas porque os dados não têm vendas que cumpram o filtro, não por erro:
+As dez consultas correm sem erros sobre `MoreRhythm_DM` (facto com 82 linhas, de 31/01/2025 a 01/05/2025). Duas devolvem 0 linhas (6 e 10) porque os dados não têm vendas que cumpram o filtro, não por erro:
 
 | Análise | Resultado | Porquê |
 |---|---|---|
 | AN06 | 0 linhas | Não há vendas na semana 6 de 2025 (3 a 9 de fevereiro). Com a semana 5 a mesma consulta devolve a família e os produtos (por exemplo Part Numbers, 4,67 EUR) |
 | AN10 (10a e 10b) | 0 linhas | Não há vendas ao fim de semana e as famílias Amplificadores e Teclados não existem na amostra. Sem o filtro do fim de semana devolve zona e fornecedor (Norte, 295,20 EUR) e zona e cliente (Sul, 295,20 EUR) |
-| AN18 | 0 linhas | Não há quantidades negativas (devoluções) no facto: as faturas com sinais negativos foram rejeitadas por R06 |
-| AN19 | 0 linhas | Nenhum cliente tem mais de uma versão (não houve alterações de tipo 2 nas cargas). Com versões únicas devolve os clientes e as suas vendas |
+| AN18 | 21 linhas (com subtotais) | 30 faturas, 27 com a data de pagamento depois do prazo acordado; vendas com IVA 43 467,95 EUR. A análise compara datas registadas e não interpreta a causa dos prazos |
+| AN19 | 15 linhas (com subtotais) | 6 funcionários em 3 grupos; total 43 467,95 EUR, 268 unidades, 30 faturas |
 | AN07, AN08, AN09, AN16, AN17, AN20 | com dados | AN20: total 44 351,45 EUR em EUR, igual à reconciliação; AN17: 5 fornecedores em 3 zonas, a soma de cada zona dá 100 % |
 
 Nota de execução: com `sqlcmd` os ficheiros têm de ser lidos em UTF-8 (`-f 65001`), senão os filtros com acentos (por exemplo `Acessórios`) não encontram linhas.

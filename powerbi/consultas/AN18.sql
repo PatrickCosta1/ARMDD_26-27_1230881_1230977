@@ -1,24 +1,29 @@
--- Analise 18 (livre, dificil): devolucoes (quantidades negativas) por categoria, familia e produto (hierarquia do produto),
--- com o peso das devolucoes nas vendas da mesma categoria. Usa ROLLUP e agregacao condicional.
-WITH Base AS
+-- Analise 18 (livre, dificuldade 4): faturas com a data de pagamento registada depois do prazo acordado com o cliente,
+-- por tipo de cliente e cliente (hierarquia do cliente). Usa os dois papeis da dimensao Data (data da fatura e data de
+-- pagamento) e agregacao condicional; o ROLLUP da os subtotais por tipo de cliente e o total.
+WITH Fatura AS
 (
-	SELECT
-		p.Categoria,
-		p.Familia,
-		p.Designacao AS Produto,
-		SUM(CASE WHEN f.Quantidade < 0 THEN -f.Quantidade ELSE 0 END) AS Quantidade_Devolvida,
-		SUM(CASE WHEN f.Quantidade < 0 THEN -f.Valor_Liquido_EUR ELSE 0 END) AS Valor_Devolvido_EUR,
-		SUM(CASE WHEN f.Quantidade > 0 THEN f.Valor_Liquido_EUR ELSE 0 END) AS Valor_Vendido_EUR
+	SELECT f.Numero_Fatura, c.Tipo_Cliente, c.Nome AS Cliente, c.Dias_Pagamento AS Prazo_Acordado,
+		MIN(df.Data) AS Data_Fatura, MIN(dp.Data) AS Data_Pagamento,
+		SUM(f.Valor_Liquido_EUR + f.Valor_IVA_EUR) AS Vendas_com_IVA_EUR
 	FROM dbo.Fact_Vendas f
-	JOIN dbo.Dim_Produto p ON p.SK_Produto = f.SK_Produto
-	GROUP BY ROLLUP (p.Categoria, p.Familia, p.Designacao)
+	JOIN dbo.Dim_Cliente c ON c.SK_Cliente = f.SK_Cliente
+	JOIN dbo.Dim_Data df ON df.SK_Data = f.SK_Data_Fatura
+	JOIN dbo.Dim_Data dp ON dp.SK_Data = f.SK_Data_Pagamento
+	WHERE f.SK_Data_Pagamento <> -1
+	GROUP BY f.Numero_Fatura, c.Tipo_Cliente, c.Nome, c.Dias_Pagamento
+),
+Dias AS
+(
+	SELECT *, DATEDIFF(DAY, Data_Fatura, Data_Pagamento) AS Dias_Ate_Pagamento FROM Fatura
 )
-SELECT
-	Categoria, Familia, Produto,
-	Quantidade_Devolvida,
-	Valor_Devolvido_EUR,
-	Valor_Vendido_EUR,
-	CAST(100.0 * Valor_Devolvido_EUR / NULLIF(Valor_Vendido_EUR, 0) AS decimal(7, 2)) AS Devolucoes_sobre_Vendas_Pct
-FROM Base
-WHERE Categoria IS NOT NULL AND Quantidade_Devolvida > 0
-ORDER BY Categoria, Familia, Produto;
+SELECT Tipo_Cliente, Cliente,
+	COUNT(*) AS Faturas,
+	AVG(Prazo_Acordado * 1.0) AS Prazo_Acordado_Medio,
+	AVG(Dias_Ate_Pagamento * 1.0) AS Dias_Medios_Ate_Pagamento,
+	SUM(CASE WHEN Dias_Ate_Pagamento > Prazo_Acordado THEN 1 ELSE 0 END) AS Faturas_Depois_do_Prazo,
+	SUM(CASE WHEN Dias_Ate_Pagamento > Prazo_Acordado THEN Vendas_com_IVA_EUR ELSE 0 END) AS Valor_Depois_do_Prazo_EUR,
+	SUM(Vendas_com_IVA_EUR) AS Vendas_com_IVA_EUR
+FROM Dias
+GROUP BY ROLLUP (Tipo_Cliente, Cliente)
+ORDER BY GROUPING(Tipo_Cliente), Tipo_Cliente, GROUPING(Cliente), Cliente;

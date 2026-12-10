@@ -18,7 +18,9 @@ Os *scripts* de criação não apagam dados: o das tabelas da *staging area* esv
 
 ## Extração para a Staging
 
-O pacote `Extrair_Origem` tem 12 fluxos de dados (*Data Flow Task*), um por tabela, cada um com uma origem OLE DB sobre a base `MoreRhythm` e um destino OLE DB sobre a tabela `stg_<origem>`, agrupados em contentores: tabelas de referência, dados de negócio, e compras e stocks. Antes dos fluxos, a tarefa «Preparar» lê de `stg_load_control` o início da última execução com sucesso (variável `LastExtraction`), e a tarefa «Abrir lote» insere uma linha com o estado `RUNNING` e guarda o `load_id` (variável `LoadId`). Cada fluxo conta as linhas que copia (variáveis `Rows<tabela>`), e a tarefa «Fechar lote» regista o fim e o total de linhas extraídas e passa o estado a `SUCCEEDED`.
+O pacote `Extrair_Origem` tem 12 fluxos de dados (*Data Flow Task*), um por tabela, cada um com uma origem OLE DB sobre a base `MoreRhythm` e um destino OLE DB sobre a tabela `stg_<origem>`, agrupados em contentores: tabelas de referência, dados de negócio, e compras e stocks. Antes dos fluxos, a tarefa «Preparar» lê de `stg_load_control` o início da última execução com sucesso (variável `LastExtraction`), e a tarefa «Abrir lote» insere uma linha com o estado `RUNNING` e guarda o `load_id` (variável `LoadId`). Cada fluxo conta as linhas que copia (variáveis `Rows<tabela>`). No contentor das compras, depois da cópia de `purchases_lines`, uma tarefa **Execute SQL** («Rejeitar linhas de compra sem produto», regra R05) grava em `dqp_purchases_lines` as linhas sem produto, só se ainda não lá estiverem (a 2.ª execução não as duplica). A tarefa «Fechar lote» regista o fim e o total de linhas extraídas e passa o estado a `SUCCEEDED`.
+
+![Figura – Contentor «Compras e stocks» do pacote `Extrair_Origem`, com a tarefa «Rejeitar linhas de compra sem produto» (R05) depois da cópia de `purchases_lines`.](../img/ssis_r05_tarefa.png)
 
 A extração é incremental nas quatro tabelas de negócio com datas de auditoria (`customers`, `products`, `invoices` e `invoices_lines`). A consulta de origem devolve os registos criados ou alterados desde `LastExtraction`, e também os que não têm datas de auditoria:
 
@@ -64,7 +66,7 @@ A limpeza faz-se na carga de cada dimensão e do facto, e cada registo rejeitado
 | R02 | Email ou telemóvel em falta, email inválido, NIF não identificativo | Carga de clientes, funcionários e fornecedores | A coluna transformada fica `NULL` (email) ou `N/D` (NIF); 2 emails de funcionários passam a `NULL` |
 | R03 | Zona em falta | `Carregar_Dim_Cliente` e `Carregar_Dim_Fornecedor` | Clientes 2 e 20 em `dqp_customers`; fornecedores 3 e 13 em `dqp_suplliers` |
 | R04 | Produto sem designação, família ou categoria | `Carregar_Dim_Produto` | `Z001` e `CORSR` em `dqp_products`; produto sem fornecedor carrega com o membro «Sem fornecedor» (−1) |
-| R05 | Linha de compra sem produto | Não implementada | Sem facto de compras, `dqp_purchases_lines` fica vazia |
+| R05 | Linha de compra sem produto | `Extrair_Origem` (tarefa «Rejeitar linhas de compra sem produto») | 12 linhas em `dqp_purchases_lines`, uma só vez por linha |
 | R06 | Quantidade × preço diferente do total da linha (ou linha sem IVA) | `Carregar_Fact_Vendas` | 4 faturas rejeitadas |
 | R07 | Total de produtos do cabeçalho diferente da soma das linhas | `Carregar_Fact_Vendas` | 1 fatura rejeitada |
 | R08 | Referência sem dimensão (cliente, funcionário, produto, fornecedor, moeda, taxa ou data) | `Carregar_Fact_Vendas` | 0 faturas |

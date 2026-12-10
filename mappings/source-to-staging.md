@@ -1,5 +1,7 @@
 # Mapeamento da Base de Dados Operacional para a Staging Area
 
+> **Documento da 1.ª parte (histórico).** Descreve a *staging* inicialmente proposta, com colunas técnicas (`raw_row_hash`, `load_id`, estado de validação). A *staging* final é mais simples: cada `stg_<origem>` é uma cópia exata da tabela de origem, esvaziada a cada execução, e os registos rejeitados ficam em `dqp_<origem>`. A versão em vigor está em [`04_mapeamento_staging_datamart.md`](04_mapeamento_staging_datamart.md), nas secções «Staging Area final» e «Mapeamentos e estratégia SCD final» do relatório e nos *scripts* de `ssis/MoreRhythm_DW/SQL Scripts/Staging Area`.
+
 ## 1. Objetivo
 
 Este documento define o mapeamento entre as tabelas da base de dados operacional `MoreRhythm` e as estruturas previstas para a Staging Area do Data Mart.

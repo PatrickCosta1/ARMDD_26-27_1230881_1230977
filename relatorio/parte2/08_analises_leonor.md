@@ -90,21 +90,41 @@ A soma das percentagens de cada zona é 100 %.
 
 *Figura – Análise 17. Vendas com IVA por zona e fornecedor; o total é 43 467,95 EUR e os valores são os da tabela acima.*
 
-### Análise 18: devoluções por categoria, família e produto
+### Análise 18: faturas com o pagamento registado depois do prazo acordado, por tipo de cliente e cliente
 
-`AN18.sql`, com `ROLLUP` e agregação condicional sobre quantidades negativas. **Devolve 0 linhas**: o facto não tem quantidades negativas, porque as faturas com sinais negativos foram rejeitadas por R06 (não se pode confirmar se são devoluções).
+`AN18.sql`, com agregação condicional e `ROLLUP (Tipo_Cliente, Cliente)`. Por fatura, compara-se o número de dias entre a data da fatura e a data de pagamento registada (os dois papéis da dimensão `Dim_Data`) com o prazo de pagamento acordado com o cliente (`Dias_Pagamento`), e conta-se quantas faturas e que valor ficam depois do prazo. A análise compara datas registadas na origem e não interpreta a causa: a origem só tem `payment_date`, sem indicar se é o pagamento efetivo.
 
-![Figura – Análise 18. Matriz Categoria → Família → Designação com a quantidade, filtrada a quantidades negativas. Fica vazia, como `AN18.sql` (0 linhas).](../img/an18.png)
+| Tipo de cliente | Faturas | Prazo acordado médio (dias) | Dias médios até ao pagamento | Faturas depois do prazo | Valor depois do prazo (EUR) | Vendas com IVA (EUR) |
+|---|---:|---:|---:|---:|---:|---:|
+| Cliente Final | 14 | 30,0 | 152,0 | 12 | 19 999,80 | 26 559,39 |
+| Funcionário | 1 | 0,0 | 8,0 | 1 | 952,02 | 952,02 |
+| Revendedor | 15 | 28,0 | 135,7 | 14 | 14 452,25 | 15 956,54 |
+| **Total** | 30 | 28,0 | 139,1 | 27 | 35 404,07 | 43 467,95 |
 
-*Figura – Análise 18. Matriz Categoria → Família → Designação com a quantidade, filtrada a quantidades negativas. Fica vazia, como `AN18.sql` (0 linhas): o facto não tem devoluções.*
+Em 27 das 30 faturas a data de pagamento registada é posterior ao prazo acordado. A fatura do funcionário tem prazo 0 e a data de pagamento 8 dias depois da data da fatura. Os valores por cliente estão na figura.
 
-### Análise 19: efeito do SCD tipo 2 no cliente
+No Power BI, a matriz tem as linhas Tipo de cliente → Nome e seis medidas. As médias e as contagens de faturas fazem-se por fatura, com `LOOKUPVALUE` para obter as datas e o prazo de cada fatura, e coincidem com `AN18.sql` em todas as linhas.
 
-`AN19.sql`: vendas de cada versão de um cliente com mais de uma versão (cada venda fica com a descrição do cliente da altura). **Devolve 0 linhas**, porque nenhum cliente mudou de atributo de tipo 2 nas cargas feitas. Com `HAVING COUNT(*) >= 1` mostra os clientes e as suas vendas, por exemplo Albertino Maciel (Centro, A-dos-Bispos), 2 faturas e 3 535,02 EUR.
+![Figura – Análise 18. Matriz Tipo de cliente → Cliente com as faturas, o prazo acordado médio, os dias médios até ao pagamento, as faturas e o valor depois do prazo e as vendas com IVA. O total é igual ao de `AN18.sql`.](../img/an18.png)
 
-![Figura – Análise 19. Matriz de clientes (nome, data de início, cidade e tipo) com *Vendas com IVA*, filtrada às versões antigas (Data_Fim preenchida). Fica vazia, como `AN19.sql` (0 linhas): nenhum cliente tem mais de uma versão.](../img/an19.png)
+*Figura – Análise 18. Matriz Tipo de cliente → Cliente com as faturas, o prazo acordado médio, os dias médios até ao pagamento, as faturas e o valor depois do prazo e as vendas com IVA. O total é igual ao de `AN18.sql`.*
 
-*Figura – Análise 19. Matriz de clientes (nome, data de início, cidade e tipo) com *Vendas com IVA*, filtrada às versões antigas (Data_Fim preenchida). Fica vazia, como `AN19.sql` (0 linhas): nenhum cliente tem mais de uma versão.*
+### Análise 19: vendas por grupo, departamento e funcionário, com o peso no grupo
+
+`AN19.sql`, com `ROLLUP (Grupo, Departamento, Funcionario)` e uma função de janela sobre a linha de subtotal do grupo. Usa a hierarquia da dimensão `Dim_Funcionario` (grupo, departamento e funcionário).
+
+| Grupo | Vendas com IVA (EUR) | Quantidade | Faturas | Funcionários (peso no grupo) |
+|---|---:|---:|---:|---|
+| Administrador | 15 736,62 | 43 | 9 | Carminda Sofia Costa das Neves 55,93 %; Francisco Miguel Gamito 44,07 % |
+| Administrativo | 15 220,02 | 119 | 10 | Elvira Cristina P. Andrade 75,69 %; Jorge Junqueira 24,31 % |
+| Vendedor | 12 511,31 | 106 | 11 | Sara Sofia Ramos 57,37 %; Nuno Gama Pinto 42,63 % |
+| **Total** | 43 467,95 | 268 | 30 | |
+
+O total, as quantidades e as faturas coincidem com as outras análises. No Power BI o peso no grupo usa `ALLEXCEPT` sobre o grupo e na linha do total mostra 100 %, enquanto a consulta SQL devolve `NULL` nessa linha. Cada funcionário está num só departamento, por isso o peso do departamento no grupo é o do seu funcionário.
+
+![Figura – Análise 19. Matriz Grupo → Departamento → Funcionário com Vendas com IVA, quantidade, faturas e peso no grupo. O total é 43 467,95 EUR, igual ao de `AN19.sql`.](../img/an19.png)
+
+*Figura – Análise 19. Matriz Grupo → Departamento → Funcionário com Vendas com IVA, quantidade, faturas e peso no grupo. O total é 43 467,95 EUR, igual ao de `AN19.sql`.*
 
 ### Análise 20: vendas por moeda e trimestre, com a taxa média implícita
 
@@ -125,4 +145,4 @@ O total em euros é igual ao total final das faturas aceites da reconciliação.
 
 ## Nota sobre os resultados vazios
 
-As consultas das análises 6, 10, 18 e 19 correm sem erros e foram validadas com filtros mais largos; devolvem 0 linhas porque a amostra (37 faturas, 82 linhas aceites) não tem vendas que cumpram o enunciado ou os casos pedidos. Os visuais do Power BI mostrarão o mesmo resultado vazio.
+As consultas das análises 6 e 10 correm sem erros e foram validadas com filtros mais largos; devolvem 0 linhas porque a amostra (37 faturas, 82 linhas aceites) não tem vendas que cumpram o enunciado ou os casos pedidos. Os visuais do Power BI mostrarão o mesmo resultado vazio.

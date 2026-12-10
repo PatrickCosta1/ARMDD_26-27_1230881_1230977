@@ -2,7 +2,7 @@
 
 O trabalho consiste em construir um *data mart* com as vendas (faturação) da More Rhythm, SA, empresa do Porto que distribui instrumentos musicais em Portugal e, pontualmente, em Espanha. A gestão quer analisar o histórico das vendas a clientes, ao nível de detalhe mais elementar, e o enunciado pede ainda que o modelo aceite outras moedas, com o euro como moeda de uniformização. Este relatório corresponde à 2.ª parte e é a versão final: descreve a arquitetura, o modelo dimensional, a *staging area*, os mapeamentos com a estratégia SCD, os processos ETL implementados no *Integration Services Project*, as 20 análises em Power BI, os testes e a utilização de ferramentas de IA. Substitui o relatório da 1.ª parte.
 
-Os dados são uma amostra da base `MoreRhythm`: 12 tabelas, 1 057 registos, dos quais 37 faturas e 93 linhas de fatura, emitidas entre 31/01/2025 e 01/05/2025. Como a amostra acaba em maio, as análises da primavera e do 2.º trimestre só têm dados de parte do período, e algumas análises (por exemplo as de devoluções ou de fins de semana) ficam vazias. É uma limitação da amostra e não do modelo, e cada caso está assinalado na secção das análises.
+Os dados são uma amostra da base `MoreRhythm`: 12 tabelas, 1 057 registos, dos quais 37 faturas e 93 linhas de fatura, emitidas entre 31/01/2025 e 01/05/2025. Como a amostra acaba em maio, as análises da primavera e do 2.º trimestre só têm dados de parte do período, e algumas análises (a da semana 6 e as de fins de semana) ficam vazias. É uma limitação da amostra e não do modelo, e cada caso está assinalado na secção das análises.
 
 ## O que mudou desde a 1.ª parte
 

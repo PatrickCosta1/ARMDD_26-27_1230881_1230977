@@ -63,3 +63,7 @@ Catálogo `SSISDB` criado, pasta `ARMDD`, projeto implantado em `/SSISDB/ARMDD/M
 Capturas: `docs/img/ssis_build.png` (Rebuild All, 0 erros), `docs/img/ssis_deploy.png` (implantação) e `docs/img/ssis_execucao_ssisdb.png` (relatório da execução).
 
 Job do SQL Agent `MoreRhythm_DW diario` (criado com `ssis/deploy/agent_job.sql`, agenda diária às 02:00): arranque manual a 10/12/2026 às 18:13:50, passo «Executar Main» com êxito em 13 s. Depois, `Fact_Vendas` 82, `Dim_Cliente` 22, lote 10 `SUCCEEDED` (836 linhas): sem alterações aos dados. Captura: `docs/img/ssis_job_agent.png`.
+
+R05 (10/12/2026): o pacote `Extrair_Origem` tem uma tarefa Execute SQL «Rejeitar linhas de compra sem produto» no contentor das compras. Depois de duas execuções da `Main` com a tarefa, `dqp_purchases_lines` tem 12 linhas distintas com a regra R05 (sem duplicar), `Fact_Vendas` continua com 82 linhas e `Dim_Cliente` com 22, e a reconciliação passa 12 de 12.
+
+Depois de implantar a versão com a R05 no catálogo (18:50), a `Main` executada no `SSISDB` (execução 5, 18:51:22 a 18:51:43) terminou com êxito e `dqp_purchases_lines` manteve as 12 linhas. Captura: `docs/img/ssis_r05_tarefa.png`.

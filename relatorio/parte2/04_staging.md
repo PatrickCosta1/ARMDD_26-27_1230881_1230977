@@ -37,7 +37,7 @@ Depois de a `Main` correr do zero (09/12/2026), o lote 1 extraiu 1 057 linhas (a
 | `dqp_products` | 2 | R04: produtos `Z001` e `CORSR`, sem designação, família nem categoria |
 | `dqp_invoices` | 7 | R06 em 4 faturas, R07 em 1 e R11 em 2 |
 | `dqp_invoices_lines` | 11 | linhas das 7 faturas rejeitadas |
-| `dqp_purchases_lines` | 0 | R05 não é exercida: não há facto de compras (secção «Melhoramentos e limitações») |
+| `dqp_purchases_lines` | 12 | R05: linhas de compra sem produto, gravadas pela tarefa «Rejeitar linhas de compra sem produto» do pacote `Extrair_Origem` (não há facto de compras, por isso não chegam a ser candidatas ao *data mart*) |
 
 O mapa `stg_customer_duplicate_groups` tem 6 linhas, que correspondem aos 3 grupos de duplicados (clientes 10 e 18, 8 e 22, 5 e 26).
 

@@ -149,6 +149,6 @@ Ficam fechadas as seguintes decisões para a Fase 1:
 - **Vendas com IVA:** `Valor_Liquido + Valor_IVA`, sem frete. O frete apenas entra em `Total_Faturado` e nas análises que o pedem explicitamente. A origem indica IVA ao nível dos produtos, pelo que não se presume IVA sobre o frete.
 - **Frete incoerente (R11):** as duas faturas em que `final_total` difere de `products_total + shipping_cost + vat_value` são rejeitadas integralmente. Somadas às faturas de R06 e R07 (5 faturas, 2 656,84), as rejeições passam a 7 de 37 faturas, 11 de 93 linhas e 4 989,88 de 49 341,33 (10,1 % do valor).
 - **Frete:** é alocado proporcionalmente ao valor líquido das linhas válidas da fatura, arredondado a 6 casas, e o resíduo é atribuído à última linha por ordem estável de `invoice_line_stamp_id`. Se alguma linha da fatura for rejeitada, a fatura inteira é rejeitada.
-- **Moeda:** a taxa é a da moeda no dia da fatura (`Dim_Taxa_Cambio`); para EUR é 1. Se não existir taxa aplicável, o registo fica rejeitado; não se usa a taxa do dia anterior.
-- **Idempotência:** `source_table + source_pk + load_id` identifica a extração e `source_table + source_pk` o registo lógico. O Data Mart usa as chaves de negócio e *Lookups*; repetir o mesmo lote não cria factos adicionais.
+- **Moeda:** a taxa é a da moeda no dia da fatura (`Fact_Taxa_Cambio`); para EUR é 1. Se não existir taxa aplicável, o registo fica rejeitado; não se usa a taxa do dia anterior.
+- **Idempotência:** o registo lógico identifica-se pela chave de negócio da origem (na `Fact_Vendas`, `BK_Linha_Fatura`). A carga do Data Mart compara por essa chave (inserir se não existe, atualizar se mudou); repetir o mesmo lote não cria factos adicionais. A `stg_load_control` regista cada lote de extração.
 
