@@ -7,11 +7,11 @@ Este documento define as regras propostas para tratar os problemas de qualidade 
 
 As regras devem cumprir os seguintes princípios:
 
-- **Preservação da origem:** não alterar os dados da base operacional e preservar na Staging Area os valores extraídos necessários à auditoria.
-- **Rastreabilidade:** identificar o registo de origem, a execução de carregamento, a regra aplicada e o motivo de qualquer sinalização ou rejeição.
-- **Correção determinística:** corrigir automaticamente apenas situações para as quais exista uma regra inequívoca e fundamentada.
-- **Rejeição controlada:** os registos com problemas de qualidade que não possam ser corrigidos automaticamente devem permanecer armazenados em estruturas próprias da Staging Area e ser excluídos do carregamento para o Data Mart.
-- **Não inferência:** não inventar identificadores, classificações, valores financeiros ou relações que não sejam suportados pelos dados ou por uma regra de negócio validada.
+- Preservação da origem: não alterar os dados da base operacional e preservar na Staging Area os valores extraídos necessários à auditoria.
+- Rastreabilidade: identificar o registo de origem, a execução de carregamento, a regra aplicada e o motivo de qualquer sinalização ou rejeição.
+- Correção determinística: corrigir automaticamente apenas situações para as quais exista uma regra inequívoca e fundamentada.
+- Rejeição controlada: os registos com problemas de qualidade que não possam ser corrigidos automaticamente devem permanecer armazenados em estruturas próprias da Staging Area e ser excluídos do carregamento para o Data Mart.
+- Não inferência: não inventar identificadores, classificações, valores financeiros ou relações que não sejam suportados pelos dados ou por uma regra de negócio validada.
 
 A identificação de uma anomalia não prova, por si só, que exista um erro de negócio. Em particular, os sinais das quantidades e dos preços e as diferenças entre cabeçalhos e linhas de fatura necessitam de confirmação.
 
@@ -35,10 +35,10 @@ A identificação de uma anomalia não prova, por si só, que exista um erro de 
 
 Os registos e atributos devem ser classificados de acordo com a natureza do problema e o efeito sobre as análises:
 
-- **Correção automática segura:** apenas quando a transformação é determinística, por exemplo, remover espaços exteriores para efeitos de comparação, mantendo o valor original.
-- **Atributo opcional em falta:** preservar o valor nulo e permitir o carregamento do registo se este continuar válido para o processo analítico.
-- **Problema por investigar:** preservar os dados, registar a regra violada e não assumir uma correção sem evidência suficiente.
-- **Registo rejeitado do Data Mart:** quando um problema não pode ser corrigido automaticamente e compromete a identificação ou a interpretação correta do facto, manter o registo numa estrutura própria da Staging Area e excluí-lo do carregamento analítico.
+- Correção automática segura: apenas quando a transformação é determinística, por exemplo, remover espaços exteriores para efeitos de comparação, mantendo o valor original.
+- Atributo opcional em falta: preservar o valor nulo e permitir o carregamento do registo se este continuar válido para o processo analítico.
+- Problema por investigar: preservar os dados, registar a regra violada e não assumir uma correção sem evidência suficiente.
+- Registo rejeitado do Data Mart: quando um problema não pode ser corrigido automaticamente e compromete a identificação ou a interpretação correta do facto, manter o registo numa estrutura própria da Staging Area e excluí-lo do carregamento analítico.
 
 A rejeição deve ser aplicada ao nível do registo e com base no impacto concreto. Um atributo opcional em falta não deve provocar a rejeição de toda a venda sem justificação. Inversamente, uma linha de compra sem produto não deve ser carregada como se o produto fosse conhecido.
 
@@ -52,11 +52,11 @@ A deteção e a consolidação dos duplicados seguem os passos clássicos de lim
 
 A normalização aplica-se a cópias de comparação; os valores originais são preservados.
 
-- **Nome:** maiúsculas, sem pontuação, sem as formas jurídicas `LDA` e `SA`, espaços repetidos reduzidos a um.
-- **Morada:** maiúsculas, sem pontuação, `R` inicial expandido para `RUA`.
-- **NIF:** só é considerado se tiver 9 dígitos e não for composto só por zeros.
-- **Email:** só é considerado se tiver formato válido (um `@`, um `.` depois, sem espaços).
-- **Telefone:** dígitos de `phone` e `mobile`, sem espaços nem prefixo `+`.
+- Nome: maiúsculas, sem pontuação, sem as formas jurídicas `LDA` e `SA`, espaços repetidos reduzidos a um.
+- Morada: maiúsculas, sem pontuação, `R` inicial expandido para `RUA`.
+- NIF: só é considerado se tiver 9 dígitos e não for composto só por zeros.
+- Email: só é considerado se tiver formato válido (um `@`, um `.` depois, sem espaços).
+- Telefone: dígitos de `phone` e `mobile`, sem espaços nem prefixo `+`.
 
 ### 4.2. Critério de deteção
 
@@ -71,10 +71,10 @@ O limiar 0,80 e o mínimo de duas corroborações foram validados sobre a amostr
 
 ### 4.3. Sobrevivente e valores consolidados
 
-- **Sobrevivente:** o membro com a atualização mais recente (`last_update_date` e `last_update_time`); em caso de empate, o menor número de cliente. Resultado: 18 (grupo 10 e 18), 5 (grupo 5 e 26) e 8 (grupo 8 e 22).
-- **Atributos:** para cada atributo usa-se o valor do sobrevivente quando é válido; se for ausente ou inválido, usa-se o valor válido do membro absorvido. Assim, o grupo 5 e 26 fica com o email `coro@sapo.pt` do cliente 26 (o do cliente 5 é inválido) e o grupo 8 e 22 fica com o telefone do cliente 22.
-- **Divergências:** quando os dois valores são válidos e diferentes (NIF, nome, morada nos grupos 5 e 26 e 8 e 22), prevalece o do sobrevivente e a divergência fica registada em `review_note`. Os dados não permitem saber qual dos NIF está correto; o risco fica assumido e documentado.
-- **Chave de negócio no Data Mart:** o número do sobrevivente. As faturas de todos os membros do grupo são ligadas ao sobrevivente antes da carga de `Fact_Vendas`.
+- Sobrevivente: o membro com a atualização mais recente (`last_update_date` e `last_update_time`); em caso de empate, o menor número de cliente. Resultado: 18 (grupo 10 e 18), 5 (grupo 5 e 26) e 8 (grupo 8 e 22).
+- Atributos: para cada atributo usa-se o valor do sobrevivente quando é válido; se for ausente ou inválido, usa-se o valor válido do membro absorvido. Assim, o grupo 5 e 26 fica com o email `coro@sapo.pt` do cliente 26 (o do cliente 5 é inválido) e o grupo 8 e 22 fica com o telefone do cliente 22.
+- Divergências: quando os dois valores são válidos e diferentes (NIF, nome, morada nos grupos 5 e 26 e 8 e 22), prevalece o do sobrevivente e a divergência fica registada em `review_note`. Os dados não permitem saber qual dos NIF está correto; o risco fica assumido e documentado.
+- Chave de negócio no Data Mart: o número do sobrevivente. As faturas de todos os membros do grupo são ligadas ao sobrevivente antes da carga de `Fact_Vendas`.
 
 ### 4.4. Mapeamento e rastreabilidade
 
@@ -107,11 +107,11 @@ Os resultados atuais identificam valores em falta em atributos de clientes e pro
 
 O tratamento deve distinguir:
 
-- **Contactos em falta:** preservar os nulos; não são, por si só, motivo para excluir um facto de venda.
-- **Produto sem designação, família ou categoria (R04):** não se carrega e fica em `dqp_products`; sem fornecedor, carrega-se com o membro `Sem fornecedor`.
-- **Zona de cliente em falta (R03):** não se infere; o cliente não se carrega e fica em `dqp_customers` (ou `dqp_suplliers`).
-- **Produto em falta numa linha de compra:** não é possível atribuir a linha a um produto conhecido; manter na Staging Area de rejeições e excluir do Data Mart enquanto não for resolvida.
-- **Referência não nula sem correspondência, ou a um registo rejeitado (R08):** a fatura inteira é rejeitada.
+- Contactos em falta: preservar os nulos; não são, por si só, motivo para excluir um facto de venda.
+- Produto sem designação, família ou categoria (R04): não se carrega e fica em `dqp_products`; sem fornecedor, carrega-se com o membro `Sem fornecedor`.
+- Zona de cliente em falta (R03): não se infere; o cliente não se carrega e fica em `dqp_customers` (ou `dqp_suplliers`).
+- Produto em falta numa linha de compra: não é possível atribuir a linha a um produto conhecido; manter na Staging Area de rejeições e excluir do Data Mart enquanto não for resolvida.
+- Referência não nula sem correspondência, ou a um registo rejeitado (R08): a fatura inteira é rejeitada.
 
 Os membros desconhecidos só se usam para atributos descritivos opcionais (o fornecedor de um produto, os contactos) e nunca para ocultar um problema que, segundo o enunciado, exige a exclusão do registo do Data Mart.
 
@@ -140,15 +140,15 @@ As regras desta especificação são aplicadas pela ordem seguinte:
 
 Ficam fechadas as seguintes decisões para a Fase 1:
 
-- **Clientes duplicados:** os pares 10 e 18, 8 e 22 e 5 e 26 são consolidados no sobrevivente (ver «Normalização e duplicados de clientes»), com mapeamento origem → sobrevivente em `stg_customer_duplicate_groups`. Os identificadores originais não se perdem; a origem não é alterada.
-- **Quantidades e preços negativos:** não são convertidos para valores absolutos nem reinterpretados como devoluções. As quatro linhas financeiras e as respetivas faturas ficam `REJECTED` até existir confirmação da semântica.
-- **Divergências de cabeçalho:** as duas faturas com diferença entre o total de produtos e a soma das linhas são rejeitadas integralmente. A rejeição ao nível da fatura preserva a reconciliação do frete alocado.
-- **Produto desconhecido em compras:** as 12 linhas ficam em `dqp_purchases_lines`; não entram no Data Mart de vendas.
-- **Membro desconhecido:** só se usa para o fornecedor em falta (membro `Sem fornecedor`) e para atributos opcionais, como os contactos. Não substitui a zona do cliente, a designação, a família ou a categoria do produto (esses registos são rejeitados, R03 e R04), nem uma referência de produto, cliente, documento, quantidade, preço ou total inválida.
-- **Contactos opcionais:** permanecem `NULL`. Valores vazios são normalizados para `NULL` numa coluna transformada, conservando o valor bruto.
-- **Vendas com IVA:** `Valor_Liquido + Valor_IVA`, sem frete. O frete apenas entra em `Total_Faturado` e nas análises que o pedem explicitamente. A origem indica IVA ao nível dos produtos, pelo que não se presume IVA sobre o frete.
-- **Frete incoerente (R11):** as duas faturas em que `final_total` difere de `products_total + shipping_cost + vat_value` são rejeitadas integralmente. Somadas às faturas de R06 e R07 (5 faturas, 2 656,84), as rejeições passam a 7 de 37 faturas, 11 de 93 linhas e 4 989,88 de 49 341,33 (10,1 % do valor).
-- **Frete:** é alocado proporcionalmente ao valor líquido das linhas válidas da fatura, arredondado a 6 casas, e o resíduo é atribuído à última linha por ordem estável de `invoice_line_stamp_id`. Se alguma linha da fatura for rejeitada, a fatura inteira é rejeitada.
-- **Moeda:** a taxa é a da moeda no dia da fatura (`Fact_Taxa_Cambio`); para EUR é 1. Se não existir taxa aplicável, o registo fica rejeitado; não se usa a taxa do dia anterior.
-- **Idempotência:** o registo lógico identifica-se pela chave de negócio da origem (na `Fact_Vendas`, `BK_Linha_Fatura`). A carga do Data Mart compara por essa chave (inserir se não existe, atualizar se mudou); repetir o mesmo lote não cria factos adicionais. A `stg_load_control` regista cada lote de extração.
+- Clientes duplicados: os pares 10 e 18, 8 e 22 e 5 e 26 são consolidados no sobrevivente (ver «Normalização e duplicados de clientes»), com mapeamento origem → sobrevivente em `stg_customer_duplicate_groups`. Os identificadores originais não se perdem; a origem não é alterada.
+- Quantidades e preços negativos: não são convertidos para valores absolutos nem reinterpretados como devoluções. As quatro linhas financeiras e as respetivas faturas ficam `REJECTED` até existir confirmação da semântica.
+- Divergências de cabeçalho: as duas faturas com diferença entre o total de produtos e a soma das linhas são rejeitadas integralmente. A rejeição ao nível da fatura preserva a reconciliação do frete alocado.
+- Produto desconhecido em compras: as 12 linhas ficam em `dqp_purchases_lines`; não entram no Data Mart de vendas.
+- Membro desconhecido: só se usa para o fornecedor em falta (membro `Sem fornecedor`) e para atributos opcionais, como os contactos. Não substitui a zona do cliente, a designação, a família ou a categoria do produto (esses registos são rejeitados, R03 e R04), nem uma referência de produto, cliente, documento, quantidade, preço ou total inválida.
+- Contactos opcionais: permanecem `NULL`. Valores vazios são normalizados para `NULL` numa coluna transformada, conservando o valor bruto.
+- Vendas com IVA: `Valor_Liquido + Valor_IVA`, sem frete. O frete apenas entra em `Total_Faturado` e nas análises que o pedem explicitamente. A origem indica IVA ao nível dos produtos, pelo que não se presume IVA sobre o frete.
+- Frete incoerente (R11): as duas faturas em que `final_total` difere de `products_total + shipping_cost + vat_value` são rejeitadas integralmente. Somadas às faturas de R06 e R07 (5 faturas, 2 656,84), as rejeições passam a 7 de 37 faturas, 11 de 93 linhas e 4 989,88 de 49 341,33 (10,1 % do valor).
+- Frete: é alocado proporcionalmente ao valor líquido das linhas válidas da fatura, arredondado a 6 casas, e o resíduo é atribuído à última linha por ordem estável de `invoice_line_stamp_id`. Se alguma linha da fatura for rejeitada, a fatura inteira é rejeitada.
+- Moeda: a taxa é a da moeda no dia da fatura (`Fact_Taxa_Cambio`); para EUR é 1. Se não existir taxa aplicável, o registo fica rejeitado; não se usa a taxa do dia anterior.
+- Idempotência: o registo lógico identifica-se pela chave de negócio da origem (na `Fact_Vendas`, `BK_Linha_Fatura`). A carga do Data Mart compara por essa chave (inserir se não existe, atualizar se mudou); repetir o mesmo lote não cria factos adicionais. A `stg_load_control` regista cada lote de extração.
 

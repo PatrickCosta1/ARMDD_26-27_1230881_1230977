@@ -14,7 +14,7 @@ Execução de 09/12/2026 no SQL Server local, com o projeto compilado (0 erros, 
 | `Dim_Produto` | 66 (65 produtos + desconhecido) |
 | `Dim_Fornecedor` | 13 |
 | `Dim_Funcionario` | 7 |
-| `Fact_Vendas` | **82** |
+| `Fact_Vendas` | 82 |
 
 Rejeições na Staging (`dqp_*`): 2 clientes (R03), 2 fornecedores, 2 produtos, 7 faturas (R06 ×4, R07 ×1, R11 ×2) e 11 linhas de fatura. As 93 linhas da origem são 82 no facto mais 11 rejeitadas.
 
@@ -65,7 +65,7 @@ Mediu-se com volume sintético: a origem (cópia descartável) ficou com 100 037
 | `Carregar_Dim_Funcionario`, `_Fornecedor` e `_Produto` | 1,2 s, 1,3 s e 1,8 s |
 | `Carregar_Dim_Cliente` | 4,6 s |
 | `Carregar_Fact_Vendas` (500 082 linhas no facto, incluindo apagar e recriar as 7 chaves estrangeiras) | 108,1 s |
-| **Total da carga completa** | **141 s** (cerca de 2 min 20 s) |
+| Total da carga completa | 141 s (cerca de 2 min 20 s) |
 
 As 500 093 linhas da origem são 500 082 no facto e 11 rejeitadas (as mesmas da amostra), e a reconciliação dá 12 de 12 OK também neste volume. Depois da carga completa:
 

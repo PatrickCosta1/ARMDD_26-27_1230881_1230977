@@ -6,7 +6,7 @@ Cada análise tem uma consulta SQL em `powerbi/consultas/` (a pergunta, a hierar
 
 ### Análise 1: vendas com IVA no 1.º semestre de 2025, por zona do cliente e categoria de produto
 
-Matriz com a zona do cliente e a categoria de produto nas linhas e a medida *Vendas com IVA* nos valores, filtrada a 2025 e ao 1.º semestre (hierarquia de data Ano → Semestre). *Vendas com IVA* é o valor líquido mais o IVA, sem frete, em euros. A consulta devolve 28 pares zona-categoria e a matriz mostra os mesmos 28, com o total de **43 467,95 EUR**: Centro 18 446,31, Norte 14 832,32, Sul 6 443,97 e Espanha 3 745,35. Como a amostra acaba a 01/05/2025, o 1.º semestre só tem dados de janeiro a maio.
+Matriz com a zona do cliente e a categoria de produto nas linhas e a medida *Vendas com IVA* nos valores, filtrada a 2025 e ao 1.º semestre (hierarquia de data Ano → Semestre). *Vendas com IVA* é o valor líquido mais o IVA, sem frete, em euros. A consulta devolve 28 pares zona-categoria e a matriz mostra os mesmos 28, com o total de 43 467,95 EUR: Centro 18 446,31, Norte 14 832,32, Sul 6 443,97 e Espanha 3 745,35. Como a amostra acaba a 01/05/2025, o 1.º semestre só tem dados de janeiro a maio.
 
 Consulta `AN01.sql`:
 
@@ -33,7 +33,7 @@ ORDER BY z.Zona, p.Categoria;
 
 ### Análise 2: frete alocado em fevereiro de 2025, por cidade do cliente e família de produto
 
-Matriz com a cidade do cliente e a família de produto nas linhas e a medida *Frete* nos valores, filtrada a 2025 e ao mês 2. O frete é o alocado a cada linha (secção «ETL: carga do facto»), em euros. A consulta devolve 18 pares cidade-família e a matriz mostra os mesmos 18, com o total de **298,40 EUR**. A cidade com mais frete é Bairro Além do Rio (113,60 EUR). A cidade «Desconhecida» é a do cliente La Cartuja Musical, que na origem não tem cidade.
+Matriz com a cidade do cliente e a família de produto nas linhas e a medida *Frete* nos valores, filtrada a 2025 e ao mês 2. O frete é o alocado a cada linha (secção «ETL: carga do facto»), em euros. A consulta devolve 18 pares cidade-família e a matriz mostra os mesmos 18, com o total de 298,40 EUR. A cidade com mais frete é Bairro Além do Rio (113,60 EUR). A cidade «Desconhecida» é a do cliente La Cartuja Musical, que na origem não tem cidade.
 
 Consulta `AN02.sql`:
 
@@ -58,7 +58,7 @@ ORDER BY c.Cidade, p.Familia;
 
 ### Análise 3: quantidade vendida no 1.º trimestre de 2025, por fornecedor e funcionário
 
-Matriz com o fornecedor e o funcionário nas linhas (nível folha) e a medida *Quantidade* nos valores, filtrada a 2025 e ao 1.º trimestre. A consulta devolve 18 pares fornecedor-funcionário e a matriz mostra os mesmos 18, com o total de **218 unidades**: FaroInstrumentos 89, Bruno Silva Matos 83, MusiCarlos, Audio lda 25, FaroInstrumentos II 18 e Fernando Martins 3.
+Matriz com o fornecedor e o funcionário nas linhas (nível folha) e a medida *Quantidade* nos valores, filtrada a 2025 e ao 1.º trimestre. A consulta devolve 18 pares fornecedor-funcionário e a matriz mostra os mesmos 18, com o total de 218 unidades: FaroInstrumentos 89, Bruno Silva Matos 83, MusiCarlos, Audio lda 25, FaroInstrumentos II 18 e Fernando Martins 3.
 
 Consulta `AN03.sql`:
 
@@ -84,7 +84,7 @@ ORDER BY s.Nome, e.Nome;
 
 ### Análise 4: valor líquido e valor do IVA em 2025, por cliente e funcionário
 
-Tabela com o cliente e o funcionário (nível folha) e as medidas *Valor líquido* e *Valor IVA*, filtrada a 2025. A consulta devolve 28 pares cliente-funcionário e a tabela mostra os mesmos 28, com os totais de **35 339,80 EUR** de valor líquido e **8 128,15 EUR** de IVA.
+Tabela com o cliente e o funcionário (nível folha) e as medidas *Valor líquido* e *Valor IVA*, filtrada a 2025. A consulta devolve 28 pares cliente-funcionário e a tabela mostra os mesmos 28, com os totais de 35 339,80 EUR de valor líquido e 8 128,15 EUR de IVA.
 
 Consulta `AN04.sql`:
 
@@ -110,7 +110,7 @@ ORDER BY c.Nome, e.Nome;
 
 ### Análise 5: vendas com IVA no último dia de cada mês de 2025, por categoria, com drill down até produto
 
-Matriz com a categoria e a designação do produto nas linhas (drill down Categoria → Produto), com a medida *Vendas com IVA*, filtrada a 2025 e a `Ultimo_Dia_Mes` verdadeiro. A consulta usa `ROLLUP (Categoria, Produto)` e `HAVING GROUPING(Categoria) = 0`: a linha de subtotal (produto nulo) é o nível categoria e as outras são o nível produto. Há 10 categorias e o total é **40 792,70 EUR**, com Cordas (16 958,01 EUR) e Ar (14 195,43 EUR) à frente. A figura 1 mostra o nível categoria e a figura 2 o drill down de Ar e de Cordas.
+Matriz com a categoria e a designação do produto nas linhas (drill down Categoria → Produto), com a medida *Vendas com IVA*, filtrada a 2025 e a `Ultimo_Dia_Mes` verdadeiro. A consulta usa `ROLLUP (Categoria, Produto)` e `HAVING GROUPING(Categoria) = 0`: a linha de subtotal (produto nulo) é o nível categoria e as outras são o nível produto. Há 10 categorias e o total é 40 792,70 EUR, com Cordas (16 958,01 EUR) e Ar (14 195,43 EUR) à frente. A figura 1 mostra o nível categoria e a figura 2 o drill down de Ar e de Cordas.
 
 Consulta `AN05.sql`:
 
@@ -194,7 +194,7 @@ ORDER BY p.Familia, Posicao_na_Familia;
 
 ### Análise 13: peso do frete nas vendas, por zona do cliente (dificuldade 2)
 
-Pergunta: que peso tem o frete nas vendas, por zona do cliente? Matriz País → Zona (*roll up* da geografia do cliente) com o frete, o valor líquido e a percentagem do frete sobre o valor líquido (medida `Frete %`). A consulta usa `ROLLUP (Pais, Zona)`. O frete é de **883,50 EUR** sobre 35 339,80 EUR de valor líquido, ou seja **2,5 %** em todas as zonas. Nas faturas carregadas o frete da origem é sempre 2,5 % do valor dos produtos, e a alocação proporcional mantém esse rácio em cada linha e, por isso, em cada zona (as duas faturas com outro rácio, 2,75 % e 3,09 %, são as rejeitadas por R11). Portugal soma 807,37 EUR de frete (Centro 374,93, Norte 301,47 e Sul 130,98) e Espanha 76,13 EUR.
+Pergunta: que peso tem o frete nas vendas, por zona do cliente? Matriz País → Zona (*roll up* da geografia do cliente) com o frete, o valor líquido e a percentagem do frete sobre o valor líquido (medida `Frete %`). A consulta usa `ROLLUP (Pais, Zona)`. O frete é de 883,50 EUR sobre 35 339,80 EUR de valor líquido, ou seja 2,5 % em todas as zonas. Nas faturas carregadas o frete da origem é sempre 2,5 % do valor dos produtos, e a alocação proporcional mantém esse rácio em cada linha e, por isso, em cada zona (as duas faturas com outro rácio, 2,75 % e 3,09 %, são as rejeitadas por R11). Portugal soma 807,37 EUR de frete (Centro 374,93, Norte 301,47 e Sul 130,98) e Espanha 76,13 EUR.
 
 Consulta `AN13.sql`:
 

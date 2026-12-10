@@ -19,12 +19,12 @@ O nome `suplliers` (com o erro de grafia) e as colunas como `clity` mantêm-se c
 
 ## Decisões de desenho
 
-- **Cópia sem conversão.** Os valores guardam-se com o mesmo tipo e um `NULL` continua `NULL`; a normalização para comparar (por exemplo dos nomes dos clientes) faz-se no pacote dos duplicados e não na tabela.
-- **Esvaziar a `stg_<origem>` e não as outras.** Os *scripts* seguem o padrão `IF NOT EXISTS ... CREATE ... ELSE TRUNCATE`: a 1.ª execução cria a tabela e as seguintes esvaziam-na. As tabelas `dqp_`, `stg_load_control`, o mapa de duplicados e a tabela de taxas não se esvaziam, porque guardam o histórico das rejeições, o limite da extração, uma decisão persistente e parâmetros.
-- **Extração incremental.** Como a `stg_<origem>` só tem o que mudou, a limpeza e a carga trabalham só sobre esses registos (secção «ETL: extração, limpeza e duplicados»).
-- **Rejeição por fatura.** Uma violação de R06, R07 ou R11 rejeita a fatura inteira (cabeçalho e linhas), porque o frete é alocado sobre o conjunto das linhas.
-- **Decisão persistente nos duplicados.** O mapa de duplicados só recebe clientes que ainda não estão nele, e a decisão só se desfaz por revisão explícita (`review_status = 'DISMISSED'`), para que uma carga seguinte não mude o sobrevivente de um cliente já carregado.
-- **Sem ficheiros de dados.** O enunciado pede as «estruturas de dados (tabelas; ficheiros)». Nos exercícios das aulas os dados chegavam em ficheiros; aqui a origem é uma base SQL Server e a extração faz-se diretamente para tabelas, pelo que os ficheiros do projeto são os *scripts* SQL de criação e o ficheiro de parâmetros do projeto (`Project.params`).
+- Cópia sem conversão. Os valores guardam-se com o mesmo tipo e um `NULL` continua `NULL`; a normalização para comparar (por exemplo dos nomes dos clientes) faz-se no pacote dos duplicados e não na tabela.
+- Esvaziar a `stg_<origem>` e não as outras. Os *scripts* seguem o padrão `IF NOT EXISTS ... CREATE ... ELSE TRUNCATE`: a 1.ª execução cria a tabela e as seguintes esvaziam-na. As tabelas `dqp_`, `stg_load_control`, o mapa de duplicados e a tabela de taxas não se esvaziam, porque guardam o histórico das rejeições, o limite da extração, uma decisão persistente e parâmetros.
+- Extração incremental. Como a `stg_<origem>` só tem o que mudou, a limpeza e a carga trabalham só sobre esses registos (secção «ETL: extração, limpeza e duplicados»).
+- Rejeição por fatura. Uma violação de R06, R07 ou R11 rejeita a fatura inteira (cabeçalho e linhas), porque o frete é alocado sobre o conjunto das linhas.
+- Decisão persistente nos duplicados. O mapa de duplicados só recebe clientes que ainda não estão nele, e a decisão só se desfaz por revisão explícita (`review_status = 'DISMISSED'`), para que uma carga seguinte não mude o sobrevivente de um cliente já carregado.
+- Sem ficheiros de dados. O enunciado pede as «estruturas de dados (tabelas; ficheiros)». Nos exercícios das aulas os dados chegavam em ficheiros; aqui a origem é uma base SQL Server e a extração faz-se diretamente para tabelas, pelo que os ficheiros do projeto são os *scripts* SQL de criação e o ficheiro de parâmetros do projeto (`Project.params`).
 
 ## Conteúdo depois da carga
 
@@ -43,4 +43,4 @@ O mapa `stg_customer_duplicate_groups` tem 6 linhas, que correspondem aos 3 grup
 
 ## Testes
 
-O ficheiro `mappings/06_testes_staging.sql` verifica as 22 tabelas, a igualdade de tipo, tamanho e nulabilidade de cada coluna de negócio face à origem, as chaves e restrições, e o comportamento com dados de teste (valores por omissão, estados inválidos e mapa de duplicados). Corre sobre as bases reais e passa em **23 de 23** testes.
+O ficheiro `mappings/06_testes_staging.sql` verifica as 22 tabelas, a igualdade de tipo, tamanho e nulabilidade de cada coluna de negócio face à origem, as chaves e restrições, e o comportamento com dados de teste (valores por omissão, estados inválidos e mapa de duplicados). Corre sobre as bases reais e passa em 23 de 23 testes.

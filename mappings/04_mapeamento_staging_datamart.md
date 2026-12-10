@@ -127,10 +127,10 @@ A tabela de factos não tem estratégia SCD: as suas linhas apontam para a vers�
 1. `Carregar_Dim_Zona` (Patrick) carrega primeiro a `Dim_Zona`, de que dependem as dimensões Cliente e Fornecedor.
 2. Cada `Carregar_Dim_<X>` cria os sinónimos da Staging e corre o script `Carga<X>.sql` sobre o Data Mart. A Staging só traz o que mudou; na 1.ª execução vem tudo.
 3. O script limpa os atributos (`limpa`, R02), aplica as regras de rejeição (R03 e R04, com registo em `dqp_<origem>`) e procura a versão corrente por BK (`Versao_Atual = 1`, com índice não agrupado na BK):
-   - **não existe** → inserir versão com `Data_Inicio = 1900-01-01`;
-   - **atributos de tipo 1 diferentes** → atualizar **todas** as versões desse BK (sem nova versão);
-   - **atributos de tipo 2 diferentes** → fechar a versão corrente (`Data_Fim`, `Versao_Atual = 0`) e inserir a nova versão com os atributos de tipo 1 atuais;
-   - **nada diferente** → nada a fazer (repetir a carga não altera nada).
+   - não existe → inserir versão com `Data_Inicio = 1900-01-01`;
+   - atributos de tipo 1 diferentes → atualizar **todas** as versões desse BK (sem nova versão);
+   - atributos de tipo 2 diferentes → fechar a versão corrente (`Data_Fim`, `Versao_Atual = 0`) e inserir a nova versão com os atributos de tipo 1 atuais;
+   - nada diferente → nada a fazer (repetir a carga não altera nada).
 4. Em `Dim_Cliente`, partir só dos sobreviventes do mapa `stg_customer_duplicate_groups` e consolidar os atributos do grupo.
 5. As dimensões carregam **antes** dos factos. Os factos ligam à versão corrente de cada dimensão e não são re-apontados quando a dimensão muda de versão.
 

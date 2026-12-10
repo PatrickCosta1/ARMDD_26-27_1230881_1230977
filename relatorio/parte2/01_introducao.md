@@ -8,19 +8,19 @@ Os dados são uma amostra da base `MoreRhythm`: 12 tabelas, 1 057 registos, dos 
 
 Na 1.ª parte fizeram-se o *profiling*, o modelo, a *staging area*, os mapeamentos e as regras de limpeza, e a lógica de carga foi experimentada em T-SQL (pasta `prototipo-carga`). Nesta parte construiu-se o processo ETL real, e os comentários do docente à 1.ª parte levaram a alterar o desenho. As principais alterações foram:
 
-- **Tabela de factos sem chave substituta.** `Fact_Vendas` tem chave primária composta (a data da fatura em primeiro lugar, que ajuda as consultas por data) e deixou de ter chave substituta, *hashes*, identificador de lote e a taxa de câmbio. A chave de negócio da linha (`BK_Linha_Fatura`) tem um índice único.
-- **Conversão de moeda em tabela de factos própria.** A taxa por dia e par de moedas fica em `Fact_Taxa_Cambio`, e o facto guarda os valores em moeda original e em euros.
-- **Zona como dimensão.** `Dim_Zona` é uma dimensão própria, partilhada por clientes e fornecedores. A família e a categoria ficam dentro de `Dim_Produto`.
-- **Convenção de vigência do laboratório.** `Data_Fim` é nula na versão corrente, e a comparação para detetar alterações é feita atributo a atributo, sem *hashes*.
-- **Staging simplificada.** Cada tabela `stg_<origem>` é uma cópia exata da origem, esvaziada em cada execução, e a limpeza passou para a carga das dimensões e do facto. Os registos rejeitados ficam em tabelas `dqp_<origem>`.
-- **Camada de exploração.** O Power BI liga ao *data mart* e implementa as 20 análises, cada uma verificada contra a consulta SQL correspondente.
+- Tabela de factos sem chave substituta. `Fact_Vendas` tem chave primária composta (a data da fatura em primeiro lugar, que ajuda as consultas por data) e deixou de ter chave substituta, *hashes*, identificador de lote e a taxa de câmbio. A chave de negócio da linha (`BK_Linha_Fatura`) tem um índice único.
+- Conversão de moeda em tabela de factos própria. A taxa por dia e par de moedas fica em `Fact_Taxa_Cambio`, e o facto guarda os valores em moeda original e em euros.
+- Zona como dimensão. `Dim_Zona` é uma dimensão própria, partilhada por clientes e fornecedores. A família e a categoria ficam dentro de `Dim_Produto`.
+- Convenção de vigência do laboratório. `Data_Fim` é nula na versão corrente, e a comparação para detetar alterações é feita atributo a atributo, sem *hashes*.
+- Staging simplificada. Cada tabela `stg_<origem>` é uma cópia exata da origem, esvaziada em cada execução, e a limpeza passou para a carga das dimensões e do facto. Os registos rejeitados ficam em tabelas `dqp_<origem>`.
+- Camada de exploração. O Power BI liga ao *data mart* e implementa as 20 análises, cada uma verificada contra a consulta SQL correspondente.
 
 ## Resultados em síntese
 
 Os números abaixo são os da execução de 09/12/2026 (`docs/evidencias_execucao.md`) e repetem-se, com o detalhe, nas secções respetivas.
 
 - O pacote `Main` corre do zero (bases novas) em 16 s e, repetido sem alterações, em 7 s, sem erros e sem alterar nenhuma linha.
-- O facto tem **82 linhas** e há **11 linhas rejeitadas** (7 faturas: R06 em 4, R07 em 1 e R11 em 2), o que dá as 93 linhas da origem e é o mesmo resultado do protótipo da 1.ª parte.
+- O facto tem 82 linhas e há 11 linhas rejeitadas (7 faturas: R06 em 4, R07 em 1 e R11 em 2), o que dá as 93 linhas da origem e é o mesmo resultado do protótipo da 1.ª parte.
 - `Dim_Cliente` tem 21 clientes (mais o membro desconhecido): dos 26 de origem saíram 3 duplicados consolidados e 2 rejeitados por falta de zona.
 - Os controlos de reconciliação passam (12 de 12), e a soma do frete alocado é igual ao frete da fatura nas 30 faturas carregadas.
 - Os testes automáticos passam: 23 de 23 na *staging*, 6 de 6 nos duplicados, 15 de 15 e 8 de 8 nas dimensões, 5 de 5 e 2 de 2 na carga incremental do facto, e 50 de 50 no esquema do *data mart*.

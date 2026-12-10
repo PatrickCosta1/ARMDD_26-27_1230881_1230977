@@ -8,7 +8,7 @@ Cada análise tem uma consulta SQL em `powerbi/consultas/` (a pergunta, a hierar
 
 ### Análise 6: semana 6 de 2025, clientes da zona Norte, por família com drill down até produto
 
-`AN06.sql`, com `ROLLUP (Família, Produto)`: o nível família é o subtotal e o nível produto é o detalhe. **A consulta devolve 0 linhas**, porque a base não tem vendas na semana 6 (3 a 9 de fevereiro de 2025); as faturas começam a 31/01 (semana 5). Com a semana 5 devolve a família Part Numbers, 4,67 EUR no total, com os produtos Fusível duplo (2,46), Fusível master (1,23) e Fusível simples (0,98).
+`AN06.sql`, com `ROLLUP (Família, Produto)`: o nível família é o subtotal e o nível produto é o detalhe. A consulta devolve 0 linhas, porque a base não tem vendas na semana 6 (3 a 9 de fevereiro de 2025); as faturas começam a 31/01 (semana 5). Com a semana 5 devolve a família Part Numbers, 4,67 EUR no total, com os produtos Fusível duplo (2,46), Fusível master (1,23) e Fusível simples (0,98).
 
 ![Figura – Análise 6. Matriz Família → Designação com *Vendas com IVA*, filtrada a 2025, semana 6 e zona Norte. Fica vazia, como `AN06.sql` (0 linhas): a base não tem vendas na semana 6.](../img/an06.png)
 
@@ -52,7 +52,7 @@ Cada análise tem uma consulta SQL em `powerbi/consultas/` (a pergunta, a hierar
 
 ### Análise 10: fim de semana do 2.º trimestre, famílias Acessórios, Amplificadores e Teclados, drill down da zona do fornecedor ao fornecedor e da zona do cliente ao cliente
 
-`AN10.sql` (10a, fornecedor; 10b, cliente). **As duas consultas devolvem 0 linhas**: a base não tem vendas ao fim de semana, e as famílias Amplificadores e Teclados não existem na amostra. Sem o filtro do fim de semana, devolve a zona Norte com o fornecedor MusiCarlos, Audio lda (295,20 EUR, 5 unidades) e a zona Sul com o cliente Sons e Ritmos (295,20 EUR, 5 unidades).
+`AN10.sql` (10a, fornecedor; 10b, cliente). As duas consultas devolvem 0 linhas: a base não tem vendas ao fim de semana, e as famílias Amplificadores e Teclados não existem na amostra. Sem o filtro do fim de semana, devolve a zona Norte com o fornecedor MusiCarlos, Audio lda (295,20 EUR, 5 unidades) e a zona Sul com o cliente Sons e Ritmos (295,20 EUR, 5 unidades).
 
 ![Figura – Análise 10. Zona do fornecedor (esquerda) e zona do cliente (direita) com *Vendas com IVA* e Quantidade, filtradas a 2025, 2.º trimestre, fim de semana e família Acessórios. As duas ficam vazias, como `AN10.sql` (0 linhas).](../img/an10.png)
 
@@ -99,7 +99,7 @@ A soma das percentagens de cada zona é 100 %.
 | Cliente Final | 14 | 30,0 | 152,0 | 12 | 19 999,80 | 26 559,39 |
 | Funcionário | 1 | 0,0 | 8,0 | 1 | 952,02 | 952,02 |
 | Revendedor | 15 | 28,0 | 135,7 | 14 | 14 452,25 | 15 956,54 |
-| **Total** | 30 | 28,0 | 139,1 | 27 | 35 404,07 | 43 467,95 |
+| Total | 30 | 28,0 | 139,1 | 27 | 35 404,07 | 43 467,95 |
 
 Em 27 das 30 faturas a data de pagamento registada é posterior ao prazo acordado. A fatura do funcionário tem prazo 0 e a data de pagamento 8 dias depois da data da fatura. Os valores por cliente estão na figura.
 
@@ -118,7 +118,7 @@ No Power BI, a matriz tem as linhas Tipo de cliente → Nome e seis medidas. As 
 | Administrador | 15 736,62 | 43 | 9 | Carminda Sofia Costa das Neves 55,93 %; Francisco Miguel Gamito 44,07 % |
 | Administrativo | 15 220,02 | 119 | 10 | Elvira Cristina P. Andrade 75,69 %; Jorge Junqueira 24,31 % |
 | Vendedor | 12 511,31 | 106 | 11 | Sara Sofia Ramos 57,37 %; Nuno Gama Pinto 42,63 % |
-| **Total** | 43 467,95 | 268 | 30 | |
+| Total | 43 467,95 | 268 | 30 | |
 
 O total, as quantidades e as faturas coincidem com as outras análises. No Power BI o peso no grupo usa `ALLEXCEPT` sobre o grupo e na linha do total mostra 100 %, enquanto a consulta SQL devolve `NULL` nessa linha. Cada funcionário está num só departamento, por isso o peso do departamento no grupo é o do seu funcionário.
 

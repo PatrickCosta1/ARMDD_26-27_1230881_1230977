@@ -18,7 +18,7 @@ Os *scripts* de criação não apagam dados: o das tabelas da *staging area* esv
 
 ## Extração para a Staging
 
-O pacote `Extrair_Origem` tem 12 fluxos de dados (*Data Flow Task*), um por tabela, cada um com uma origem OLE DB sobre a base `MoreRhythm` e um destino OLE DB sobre a tabela `stg_<origem>`, agrupados em contentores: tabelas de referência, dados de negócio, e compras e stocks. Antes dos fluxos, a tarefa «Preparar» lê de `stg_load_control` o início da última execução com sucesso (variável `LastExtraction`), e a tarefa «Abrir lote» insere uma linha com o estado `RUNNING` e guarda o `load_id` (variável `LoadId`). Cada fluxo conta as linhas que copia (variáveis `Rows<tabela>`). No contentor das compras, depois da cópia de `purchases_lines`, uma tarefa **Execute SQL** («Rejeitar linhas de compra sem produto», regra R05) grava em `dqp_purchases_lines` as linhas sem produto, só se ainda não lá estiverem (a 2.ª execução não as duplica). A tarefa «Fechar lote» regista o fim e o total de linhas extraídas e passa o estado a `SUCCEEDED`.
+O pacote `Extrair_Origem` tem 12 fluxos de dados (*Data Flow Task*), um por tabela, cada um com uma origem OLE DB sobre a base `MoreRhythm` e um destino OLE DB sobre a tabela `stg_<origem>`, agrupados em contentores: tabelas de referência, dados de negócio, e compras e stocks. Antes dos fluxos, a tarefa «Preparar» lê de `stg_load_control` o início da última execução com sucesso (variável `LastExtraction`), e a tarefa «Abrir lote» insere uma linha com o estado `RUNNING` e guarda o `load_id` (variável `LoadId`). Cada fluxo conta as linhas que copia (variáveis `Rows<tabela>`). No contentor das compras, depois da cópia de `purchases_lines`, uma tarefa Execute SQL («Rejeitar linhas de compra sem produto», regra R05) grava em `dqp_purchases_lines` as linhas sem produto, só se ainda não lá estiverem (a 2.ª execução não as duplica). A tarefa «Fechar lote» regista o fim e o total de linhas extraídas e passa o estado a `SUCCEEDED`.
 
 ![Figura – Contentor «Compras e stocks» do pacote `Extrair_Origem`, com a tarefa «Rejeitar linhas de compra sem produto» (R05) depois da cópia de `purchases_lines`.](../img/ssis_r05_tarefa.png)
 
@@ -38,23 +38,23 @@ Na 1.ª execução não há lote concluído e extrai-se tudo (1 057 linhas). Num
 
 O pacote `Detetar_Duplicados_Clientes` segue a técnica do Exercício 8 do laboratório (*Fuzzy Lookup* e *Fuzzy Grouping*). O fluxo lê os clientes da *staging area* (número, nome, NIF, morada e cidade), limpa as colunas de comparação, e executa:
 
-1. **Lookup** contra a `Dim_Cliente` por chave de negócio, para separar os clientes que já existem dos novos.
-2. **Fuzzy Lookup** (semelhança mínima 0,77) dos clientes novos contra a `Dim_Cliente` já carregada.
-3. **Fuzzy Grouping** (semelhança mínima **0,70**) dos clientes novos entre si, sobre o nome, o NIF, a morada e a cidade, com destino na tabela de trabalho `stg_dup_inside_source`.
-4. Uma tarefa **Execute SQL** «Gravar mapa de duplicados» passa cada grupo com mais de um membro para `stg_customer_duplicate_groups`: o sobrevivente é o registo canónico do grupo e só se inserem clientes que ainda não estão no mapa. A tarefa «Limpar tabela de trabalho» esvazia antes a `stg_dup_inside_source`.
+1. Lookup contra a `Dim_Cliente` por chave de negócio, para separar os clientes que já existem dos novos.
+2. Fuzzy Lookup (semelhança mínima 0,77) dos clientes novos contra a `Dim_Cliente` já carregada.
+3. Fuzzy Grouping (semelhança mínima 0,70) dos clientes novos entre si, sobre o nome, o NIF, a morada e a cidade, com destino na tabela de trabalho `stg_dup_inside_source`.
+4. Uma tarefa Execute SQL «Gravar mapa de duplicados» passa cada grupo com mais de um membro para `stg_customer_duplicate_groups`: o sobrevivente é o registo canónico do grupo e só se inserem clientes que ainda não estão no mapa. A tarefa «Limpar tabela de trabalho» esvazia antes a `stg_dup_inside_source`.
 
 O mapa é lido depois por `Carregar_Dim_Cliente`, em que `BK_Cliente = COALESCE(sobrevivente, número)`, e por `Carregar_Fact_Vendas`, que liga as faturas do cliente absorvido ao sobrevivente.
 
-**Calibração do limiar.** Os limiares calibraram-se por tentativa e erro sobre uma amostra com duplicados conhecidos, como no laboratório: os 3 pares identificados no *profiling* da 1.ª parte (clientes 10 e 18, 8 e 22, 5 e 26).
+Calibração do limiar. Os limiares calibraram-se por tentativa e erro sobre uma amostra com duplicados conhecidos, como no laboratório: os 3 pares identificados no *profiling* da 1.ª parte (clientes 10 e 18, 8 e 22, 5 e 26).
 
 | Limiar do Fuzzy Grouping | Pares verdadeiros agrupados | Falsos positivos | Resultado |
 |---|---|---|---|
 | 0,47 (valor do laboratório) | 3 de 3 | 1 (clientes 20 e 25, semelhança 0,591) | recusado |
-| **0,70** | 3 de 3 | 0 | **escolhido** |
+| 0,70 | 3 de 3 | 0 | escolhido |
 
 O falso positivo eram o cliente interno `MaisRitmo (interno)` e `MaisRitmo - Filial Porto (interno)`: entidades distintas, com nomes parecidos e quase todos os outros campos vazios. Os pares verdadeiros têm semelhança 1,000 (10 e 18), 0,865 (8 e 22) e 0,808 (5 e 26), e o falso positivo 0,591, pelo que qualquer limiar entre 0,60 e 0,80 dá o resultado certo; escolheu-se 0,70 por ficar a meio, com folga dos dois lados. O teste `ssis/tests/duplicados_esperados.sql` confirma os 3 grupos, cada par no mesmo grupo e sem falsos positivos (6 de 6 testes), e a 2.ª execução do pacote não duplica o mapa.
 
-**Limitações.** O limiar foi calibrado com 26 clientes e deve ser revalidado se o volume ou os dados mudarem. O limiar do *Fuzzy Lookup* (0,77) é o do laboratório e não foi calibrado, porque a `Dim_Cliente` estava vazia na altura da calibração. As saídas dos clientes já existentes na `Dim_Cliente` (os que o *Lookup* e o *Fuzzy Lookup* encontram) não têm destino no pacote: um cliente novo que fosse duplicado de um já carregado seria detetado mas não ficaria no mapa. Nenhuma carga da amostra o exige, e fica como melhoramento (secção «Melhoramentos e limitações»).
+Limitações. O limiar foi calibrado com 26 clientes e deve ser revalidado se o volume ou os dados mudarem. O limiar do *Fuzzy Lookup* (0,77) é o do laboratório e não foi calibrado, porque a `Dim_Cliente` estava vazia na altura da calibração. As saídas dos clientes já existentes na `Dim_Cliente` (os que o *Lookup* e o *Fuzzy Lookup* encontram) não têm destino no pacote: um cliente novo que fosse duplicado de um já carregado seria detetado mas não ficaria no mapa. Nenhuma carga da amostra o exige, e fica como melhoramento (secção «Melhoramentos e limitações»).
 
 ## Regras de limpeza e rejeição
 

@@ -17,12 +17,12 @@ A *staging area* e o *data mart* estão no mesmo servidor, em duas bases de dado
 
 O pacote `Main` executa, por esta ordem, os pacotes do projeto:
 
-1. **Criar as bases e as tabelas** (`Criar_SA`, `Criar_DM`): criam a base de dados e as tabelas que ainda não existam, sem apagar nada do que existe.
-2. **Calendário e taxas de câmbio** (`Carregar_Dim_Data`, `Carregar_Fact_Taxa_Cambio`): só inserem o que ainda não existe.
-3. **Extração** (`Extrair_Origem`): abre um lote em `stg_load_control`, copia as 12 tabelas de origem para a *staging area* (só o que mudou, nas tabelas de negócio) e fecha o lote.
-4. **Zonas e deteção de duplicados** (`Carregar_Dim_Zona`, `Detetar_Duplicados_Clientes`): correm em paralelo; os duplicados ficam no mapa `stg_customer_duplicate_groups`.
-5. **Dimensões de negócio** (`Carregar_Dim_Funcionario`, `Carregar_Dim_Fornecedor`, `Carregar_Dim_Produto`, em paralelo) e `Carregar_Dim_Cliente`, que corre assim que o funcionário (o vendedor do cliente) e a zona estão carregados, sem esperar pelo fornecedor nem pelo produto. O fornecedor também espera pela zona.
-6. **Facto** (`Carregar_Fact_Vendas`): apaga as chaves estrangeiras, carrega o facto e recria-as.
+1. Criar as bases e as tabelas (`Criar_SA`, `Criar_DM`): criam a base de dados e as tabelas que ainda não existam, sem apagar nada do que existe.
+2. Calendário e taxas de câmbio (`Carregar_Dim_Data`, `Carregar_Fact_Taxa_Cambio`): só inserem o que ainda não existe.
+3. Extração (`Extrair_Origem`): abre um lote em `stg_load_control`, copia as 12 tabelas de origem para a *staging area* (só o que mudou, nas tabelas de negócio) e fecha o lote.
+4. Zonas e deteção de duplicados (`Carregar_Dim_Zona`, `Detetar_Duplicados_Clientes`): correm em paralelo; os duplicados ficam no mapa `stg_customer_duplicate_groups`.
+5. Dimensões de negócio (`Carregar_Dim_Funcionario`, `Carregar_Dim_Fornecedor`, `Carregar_Dim_Produto`, em paralelo) e `Carregar_Dim_Cliente`, que corre assim que o funcionário (o vendedor do cliente) e a zona estão carregados, sem esperar pelo fornecedor nem pelo produto. O fornecedor também espera pela zona.
+6. Facto (`Carregar_Fact_Vendas`): apaga as chaves estrangeiras, carrega o facto e recria-as.
 
 Cada passo tem uma restrição de precedência de sucesso: se um pacote falha, os seguintes não correm e a `Main` termina com erro.
 

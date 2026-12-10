@@ -12,11 +12,11 @@ A Staging Area funcionará como uma camada intermédia entre a origem dos dados 
 
 O processo de extração para a Staging Area deverá respeitar os seguintes princípios:
 
-- **Preservação dos dados de origem:** os valores extraídos devem ser conservados antes da aplicação de regras de transformação ou limpeza.
-- **Rastreabilidade:** cada registo deverá poder ser associado à tabela de origem e à execução de extração correspondente.
-- **Validação:** os registos deverão ser analisados quanto à completude, validade, consistência e integridade referencial.
-- **Tratamento explícito de erros:** os registos problemáticos não deverão ser eliminados silenciosamente. Quando não puderem ser corrigidos com segurança, deverão permanecer disponíveis para análise e ser excluídos do carregamento final até resolução.
-- **Separação de responsabilidades:** a extração, a validação, a transformação e o carregamento para o Data Warehouse deverão constituir etapas distintas.
+- Preservação dos dados de origem: os valores extraídos devem ser conservados antes da aplicação de regras de transformação ou limpeza.
+- Rastreabilidade: cada registo deverá poder ser associado à tabela de origem e à execução de extração correspondente.
+- Validação: os registos deverão ser analisados quanto à completude, validade, consistência e integridade referencial.
+- Tratamento explícito de erros: os registos problemáticos não deverão ser eliminados silenciosamente. Quando não puderem ser corrigidos com segurança, deverão permanecer disponíveis para análise e ser excluídos do carregamento final até resolução.
+- Separação de responsabilidades: a extração, a validação, a transformação e o carregamento para o Data Warehouse deverão constituir etapas distintas.
 
 ## 3. Estruturas de destino propostas
 
