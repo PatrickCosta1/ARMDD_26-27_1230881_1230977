@@ -91,3 +91,12 @@ O projeto foi implantado e executado no catálogo `SSISDB` a 10/12/2026. O *Rebu
 O Job `MoreRhythm_DW diario` foi criado com `ssis/deploy/agent_job.sql` (um passo SSIS que executa a `Main` do catálogo e uma agenda diária às 02:00) e foi executado manualmente a 10/12/2026 com o serviço SQL Server Agent ligado: o passo «Executar Main» terminou com êxito em 13 s, como conta de serviço do Agent (Figura – histórico do Job). Esta foi uma segunda execução sobre dados já carregados, e o resultado não mudou: `Fact_Vendas` continuou com 82 linhas, `Dim_Cliente` com 22 e o lote de extração ficou `SUCCEEDED` (836 linhas, as mesmas da incremental anterior). A execução às 02:00 não foi esperada: validou-se o Job com um arranque manual.
 
 ![Histórico do Job do SQL Agent: execução com êxito](../img/ssis_job_agent.png)
+
+## Como executar o projeto entregue
+
+O projeto está em `ssis/MoreRhythm_DW` (abrir `MoreRhythm_DW.slnx` no Visual Studio). Para o executar:
+
+1. Copiar a pasta `ssis/MoreRhythm_DW` para `C:\ARMDD\MoreRhythm_DW`, que é o valor de `PackagePath` já definido em `Project.params`. Se for usada outra pasta, alterar `PackagePath` nos parâmetros do projeto.
+2. Nos mesmos parâmetros, indicar o servidor SQL Server em `OrigemServerName` e `ServerName` (o valor entregue é `localhost`). Os nomes das bases (`MoreRhythm`, `MoreRhythm_STG`, `MoreRhythm_DM`) só mudam se se quiserem outras bases.
+3. A base de origem `MoreRhythm` tem de existir no servidor; a `MoreRhythm_STG` e a `MoreRhythm_DM` são criadas pelo pacote `Main`.
+4. Executar `Main.dtsx`. Repetir a execução não duplica nem apaga dados.

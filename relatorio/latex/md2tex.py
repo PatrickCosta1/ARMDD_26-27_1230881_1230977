@@ -23,6 +23,24 @@ import tempfile
 import time
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+ROTULOS = {}      # titulo normalizado -> etiqueta, preenchido por converter()
+
+
+def norm(t):
+    return re.sub(r"\s+", " ", re.sub(r"[*`]", "", t)).strip().lower()
+
+
+def titulo_limpo(linha):
+    """Texto de um titulo Markdown sem os marcadores de nivel e sem a numeracao propria."""
+    m = eh_titulo(linha)
+    return re.sub(r"^(?:[A-Z]\.)?\d+(?:\.\d+)*\.?\s+", "", linha[len(m.group(1)) + 1:].strip())
+
+
+def legenda_curta(cap):
+    """Primeira frase (ou as duas primeiras, se a legenda abre com 'Analise N.') para a lista de figuras."""
+    partes = re.split(r"(?<=\.)\s+", cap)
+    n = 2 if cap.startswith("An\u00e1lise") and len(partes) > 1 else 1
+    return " ".join(partes[:n]).replace("`", "")
 
 NAVEGADORES = [
     os.environ.get("BROWSER", ""),
@@ -53,14 +71,25 @@ def expandir(texto, base):
         opcoes = dict(re.findall(r'(\w+)=("[^"]*"|\S+)', m.group(2)))
         opcoes = {k: v.strip('"') for k, v in opcoes.items()}
         incluido = "\n".join(extrair(ler(caminho), opcoes))
-        saida.extend(expandir(incluido, os.path.dirname(caminho)).split("\n"))
+        pasta = os.path.dirname(caminho)
+        saida.extend(reescrever_imagens(expandir(incluido, pasta), pasta, base).split("\n"))
     return "\n".join(saida)
+
+
+def reescrever_imagens(texto, de, para):
+    """Caminhos das imagens: de relativos a `de` para relativos a `para` (o ficheiro incluidor)."""
+    def troca(m):
+        if re.match(r"(https?:|data:)", m.group(2)):
+            return m.group(0)
+        novo = os.path.relpath(os.path.normpath(os.path.join(de, m.group(2))), para).replace("\\", "/")
+        return m.group(1) + novo + m.group(3)
+    return re.sub(r"(!\[[^\]]*\]\()([^)\s]+)(\))", troca, texto)
 
 
 def extrair(texto, op):
     linhas = texto.split("\n")
     i = 0
-    while i < len(linhas) and (not linhas[i].strip() or (linhas[i].startswith("# ") and not linhas[i].startswith("# Anexo"))
+    while i < len(linhas) and (not linhas[i].strip() or linhas[i].startswith("# ")
                                or linhas[i].startswith(">")):
         i += 1
     linhas = linhas[i:]
@@ -163,6 +192,16 @@ def inline(t):
         return "\x00%d\x00" % (len(codigos) - 1)
 
     t = re.sub(r"`([^`]+)`", guarda, t)
+
+    def ref_seccao(m):
+        rot = ROTULOS.get(norm(m.group(2)))
+        if not rot:
+            print("AVISO: referencia a seccao sem titulo correspondente:", m.group(2), file=sys.stderr)
+            return m.group(0)
+        codigos.append(m.group(1) + r"~\ref{" + rot + "} (" + esc("\u00ab" + m.group(2) + "\u00bb") + r", p.~\pageref{" + rot + "})")
+        return "\x00%d\x00" % (len(codigos) - 1)
+
+    t = re.sub(r"(sec\u00e7(?:\u00e3o|\u00f5es))\s+\u00ab([^\u00bb]+)\u00bb", ref_seccao, t)
     t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", t)       # ligacoes: so o texto
     t = aspas(t)
@@ -323,6 +362,15 @@ def tabela_latex(linhas):
 # --------------------------------------------------------------------- documento
 def converter(md, base, pasta_fig):
     linhas = md.split("\n")
+    ROTULOS.clear()
+    fora, n = False, 0
+    for l in linhas:
+        if l.startswith("```"):
+            fora = not fora
+        elif not fora and eh_titulo(l):
+            n += 1
+            ROTULOS.setdefault(norm(titulo_limpo(l)), "sec:%d" % n)
+    usados = set()
     out, i = [], 0
     em_anexo = False
     figura_n = 0
@@ -344,12 +392,22 @@ def converter(md, base, pasta_fig):
             texto = re.sub(r"^(?:[A-Z]\.)?\d+(?:\.\d+)*\.?\s+", "", texto)   # numeracao propria do LaTeX
             if nivel == 1 and texto.startswith("Anexo"):
                 texto = re.sub(r"^Anexo\s+[A-Z]\s*[\u2014\u2013:-]\s*", "", texto)
+                texto = texto[:1].upper() + texto[1:]
                 if not em_anexo:
                     out.append(r"\appendix")
                     out.append(r"\titleformat{\section}{\Large\bfseries\color{azul}}{Anexo~\thesection}{0.6em}{}[\titlerule]")
                     em_anexo = True
             cmd = {1: r"\section", 2: r"\subsection", 3: r"\subsubsection", 4: r"\paragraph"}.get(nivel, r"\subparagraph")
-            out.append(cmd + "{" + para_titulo(inline(texto)) + "}")
+            rot = ROTULOS.get(norm(titulo_limpo(l)), "")
+            if rot in usados:
+                rot = ""
+            usados.add(rot)
+            if nivel == 1 and texto == "Glossário":
+                out.append(r"\phantomsection\addcontentsline{toc}{section}{Glossário}")
+                cmd = r"\section*"
+            out.append(cmd + "{" + para_titulo(inline(texto)) + "}" + (r"\label{" + rot + "}" if rot and cmd != r"\section*" else ""))
+            if cmd == r"\section*":
+                out.append(r"\markright{" + texto + "}")
             out.append("")
             i += 1
             continue
@@ -357,9 +415,10 @@ def converter(md, base, pasta_fig):
         if mi:
             figura_n += 1
             ficheiro = preparar_figura(mi.group(2), base, pasta_fig)
+            cap = re.sub(r"^Figura\s*[\u2013-]\s*", "", mi.group(1))
             out += [r"\begin{figure}[htbp]", r"\centering",
                     r"\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{" + ficheiro + "}",
-                    r"\caption{" + inline(mi.group(1)) + "}", r"\end{figure}", ""]
+                    r"\caption[" + inline(legenda_curta(cap)) + "]{" + inline(cap) + "}", r"\end{figure}", ""]
             i += 1
             continue
         if l.startswith("|") and i + 1 < len(linhas) and re.match(r"^\|[\s:|-]+\|?\s*$", linhas[i + 1]):
@@ -386,11 +445,16 @@ def converter(md, base, pasta_fig):
                     break
             out.extend(lista_latex(itens))
             continue
+        if re.match(r"^\*Figura\s*[\u2013-] ", l):      # legenda repetida por baixo da figura (so serve ao HTML)
+            i += 1
+            continue
         if l.startswith(">"):
             blocos = []
             while i < len(linhas) and linhas[i].startswith(">"):
                 blocos.append(linhas[i].lstrip("> "))
                 i += 1
+            if blocos and blocos[0].startswith("Rascunho a rever"):
+                continue
             out += [r"\begin{quote}", inline(" ".join(blocos)), r"\end{quote}", ""]
             continue
         if not l.strip() or re.match(r"^-{3,}\s*$", l):
@@ -426,15 +490,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=os.path.normpath(os.path.join(AQUI, "..", "..")))
     ap.add_argument("--saida", default=os.path.join(AQUI, "saida"))
+    ap.add_argument("--fonte", default="relatorio_final.md", help="ficheiro Markdown principal, dentro de relatorio/")
     ap.add_argument("--zip", action="store_true", help="criar overleaf_projeto.zip")
     a = ap.parse_args()
-    fonte = os.path.join(a.repo, "relatorio", "relatorio_parte1.md")
+    fonte = os.path.join(a.repo, "relatorio", a.fonte)
     base = os.path.dirname(fonte)
     os.makedirs(a.saida, exist_ok=True)
     md = expandir(ler(fonte), base)
     tex = converter(md, base, os.path.join(a.saida, "figuras"))
     with open(os.path.join(a.saida, "conteudo.tex"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("% Gerado por md2tex.py a partir de relatorio_parte1.md (nao editar a mao: voltar a gerar)\n" + tex + "\n")
+        f.write("% Gerado por md2tex.py a partir do Markdown do relatorio (nao editar a mao: voltar a gerar)\n" + tex + "\n")
     shutil.copyfile(os.path.join(AQUI, "main.tex"), os.path.join(a.saida, "main.tex"))
     print("OK:", os.path.join(a.saida, "conteudo.tex"))
     if a.zip:

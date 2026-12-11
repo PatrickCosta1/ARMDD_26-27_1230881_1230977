@@ -1,6 +1,6 @@
 # Análises 1 a 5 e 11 a 15
 
-Cada análise tem uma consulta SQL em `powerbi/consultas/` (a pergunta, a hierarquia e a medida estão em `powerbi/CATALOGO_ANALISES.md`) e um visual no Power BI, feito sobre o modelo `powerbi/modelo_base.pbix` (ficheiro `powerbi/analises_patrick.pbix`). Os resultados saem de `MoreRhythm_DM` carregado pela `Main` (facto com 82 linhas, faturas de 31/01/2025 a 01/05/2025). *Vendas com IVA* é o valor líquido mais o IVA, sem frete, em euros. O valor de cada visual foi comparado com o da consulta correspondente, e os totais são os mesmos. As análises 6 a 10 e 16 a 20 estão na secção seguinte.
+Cada análise tem uma consulta SQL em `powerbi/consultas/` (a pergunta, a hierarquia e a medida estão em `powerbi/CATALOGO_ANALISES.md`) e um visual no Power BI, feito sobre o modelo `powerbi/modelo_base.pbix` (ficheiro `powerbi/analises_patrick.pbix`). Os resultados saem de `MoreRhythm_DM` carregado pela `Main` (facto com 82 linhas, faturas de 31/01/2025 a 01/05/2025). *Vendas com IVA* é o valor líquido mais o IVA, sem frete, em euros. O valor de cada visual foi comparado com o da consulta correspondente, e os totais são os mesmos. As análises 6 a 10 e 16 a 20 estão na secção «Análises 6 a 10 e 16 a 20».
 
 ## Análises do enunciado
 
@@ -110,7 +110,7 @@ ORDER BY c.Nome, e.Nome;
 
 ### Análise 5: vendas com IVA no último dia de cada mês de 2025, por categoria, com drill down até produto
 
-Matriz com a categoria e a designação do produto nas linhas (drill down Categoria → Produto), com a medida *Vendas com IVA*, filtrada a 2025 e a `Ultimo_Dia_Mes` verdadeiro. A consulta usa `ROLLUP (Categoria, Produto)` e `HAVING GROUPING(Categoria) = 0`: a linha de subtotal (produto nulo) é o nível categoria e as outras são o nível produto. Há 10 categorias e o total é 40 792,70 EUR, com Cordas (16 958,01 EUR) e Ar (14 195,43 EUR) à frente. A figura 1 mostra o nível categoria e a figura 2 o drill down de Ar e de Cordas.
+Matriz com a categoria e a designação do produto nas linhas (drill down Categoria → Produto), com a medida *Vendas com IVA*, filtrada a 2025 e a `Ultimo_Dia_Mes` verdadeiro. A consulta usa `ROLLUP (Categoria, Produto)` e `HAVING GROUPING(Categoria) = 0`: a linha de subtotal (produto nulo) é o nível categoria e as outras são o nível produto. Há 10 categorias e o total é 40 792,70 EUR, com Cordas (16 958,01 EUR) e Ar (14 195,43 EUR) à frente. A primeira figura mostra o nível categoria e a segunda o drill down de Ar e de Cordas.
 
 Consulta `AN05.sql`:
 

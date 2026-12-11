@@ -1,5 +1,5 @@
 % !TEX program = pdflatex
-% Relatório da 1.ª parte — Armazéns de Dados 2026-2027
+% Relatório final (2.ª parte), Armazéns de Dados 2026-2027
 % Compilar com pdfLaTeX (compilador por omissão do Overleaf). O corpo está em conteudo.tex,
 % gerado por md2tex.py a partir dos ficheiros Markdown: não o editar à mão, voltar a gerá-lo.
 \documentclass[a4paper,11pt]{article}
@@ -15,21 +15,21 @@
 \usepackage{array}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\definecolor{azul}{RGB}{23,66,107}
 \usepackage{caption}
 \usepackage{fvextra}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=azul,urlcolor=azul,citecolor=azul,bookmarksnumbered=true,pdftitle={Data Mart de Vendas da More Rhythm, SA},pdfauthor={Grupo 1230881 e 1230977}]{hyperref}
 
 % ---- Dados da capa: PREENCHER ---------------------------------------------------------
 \newcommand{\NomeA}{Patrick Dias Mendes da Costa}
 \newcommand{\NumA}{1230881}
 \newcommand{\NomeB}{Leonor Ferraz Marinho}
 \newcommand{\NumB}{1230977}
-\newcommand{\DataEntrega}{Novembro de 2026}
+\newcommand{\DataEntrega}{13 de dezembro de 2026}
 % ---------------------------------------------------------------------------------------
 
-\definecolor{azul}{RGB}{23,66,107}
 
 % Caracteres Unicode que possam escapar à conversão
 \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
@@ -75,9 +75,9 @@
   \vspace*{3.2cm}
   {\Huge\bfseries\color{azul} Data Mart de Vendas\\[4pt] da More Rhythm, SA\par}
   \vspace{1cm}
-  {\Large Trabalho Prático, 1.ª parte\par}
+  {\Large Trabalho Prático, 2.ª parte: relatório final\par}
   \vspace{4pt}
-  {\large Arquitetura, modelo dimensional, \emph{staging area} e mapeamentos\par}
+  {\large Arquitetura, modelo, \emph{staging area}, ETL em Integration Services e análises em Power BI\par}
   \vfill
   \begin{tabular}{ll}
     \NomeA & \NumA \\
@@ -90,6 +90,8 @@
 
 \pagenumbering{roman}
 \tableofcontents
+\clearpage
+\listoffigures
 \clearpage
 \pagenumbering{arabic}
 

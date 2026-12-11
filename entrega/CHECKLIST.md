@@ -13,7 +13,7 @@ Estado a 10/12/2026. `[x]` = verificado (com a verificação indicada); `[ ]` = 
 - [x] 20 análises em Power BI, cada uma com consulta e captura no relatório. *`.pbix` com as páginas AN01 a AN20; capturas em `relatorio/img/`. As análises 6 e 10 não têm linhas por falta de dados na amostra (explicado no relatório).*
 - [x] Nenhuma referência a `SK_Venda`, *hash*, `ID_Lote_ETL`, `Dim_Taxa_Cambio` no relatório nem nos *scripts* de carga. *Verificado a 10/12: só aparecem em testes que verificam a sua ausência e em `mappings/source-to-staging.md`, assinalado como documento histórico da 1.ª parte.*
 - [x] Verificado numa pasta nova. *10/12: clone do GitHub (`5bcdbba`), *Rebuild All* sem erros, `Main` do zero e 2.ª execução (82 linhas, 0 duplicados, lotes 1 057 e 836), reconciliação 12/12, duplicados 6/6, frete 30 faturas sem diferenças.*
-- [x] PDF final regenerado (103 páginas, 10/12). *Repetir `python -I relatorio/build_relatorio.py final` e refazer o ZIP se o texto mudar.*
+- [x] PDF final gerado em LaTeX (103 páginas, 11/12), com índice e lista de figuras clicáveis e referências cruzadas. *Se o texto mudar: `relatorio/latex/LEIA-ME.md` (gerar `saida/main.pdf`) e refazer o ZIP.*
 - [ ] Ambos preparados para a discussão oral: cada um sabe explicar **todo** o projeto, não só a sua parte. *(Por fazer: ensaio; incluir a justificação de carregar dimensões e facto com T-SQL em vez dos componentes SCD e Lookup dos laboratórios.)*
 
 ## Verificações a repetir no congelamento (sex 11/12)

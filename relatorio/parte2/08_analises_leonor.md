@@ -145,7 +145,7 @@ O total em euros é igual ao total final das faturas aceites da reconciliação.
 
 ## Consultas SQL das análises
 
-As consultas das análises desta secção, tal como estão em `powerbi/consultas/`. As do Patrick estão na secção anterior.
+As consultas das análises desta secção, tal como estão em `powerbi/consultas/`. As do Patrick estão na secção «Análises 1 a 5 e 11 a 15».
 
 ### Consulta `AN06.sql`
 
