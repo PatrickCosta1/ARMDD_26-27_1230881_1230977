@@ -30,7 +30,7 @@ O enunciado exige, para cada atributo, a origem, as operações de transformaç�
 | Morada `nvarchar(55)` | `customers.address` | `limpa` | 1 |
 | Codigo_Postal `varchar(45)` | `customers.zip_code` | `limpa` | 1 |
 | Cidade `nvarchar(43)` | `customers.clity` (grafia da origem) | `limpa`; vazio → `Desconhecida` (cliente 21, em Espanha, com 2 faturas). A zona do cliente define a hierarquia geográfica e o país e é critério de várias análises, por isso a sua falta rejeita o cliente; a cidade só rotula, e a falta fica visível como «Desconhecida». Rejeitar o cliente 21 por causa da cidade perderia 2 faturas (3 821,48, 7,7 % do valor) | **2** |
-| SK_Zona `int` (FK de `Dim_Zona`) | `customers.zone` → `Dim_Zona.BK_Zona` | `NULL` ou sem correspondência em `Dim_Zona` → **cliente rejeitado** (R03); a zona nunca se infere. O nome da zona e o país estão em `Dim_Zona`, partilhada com os fornecedores (decisão D1) | **2** |
+| SK_Zona `int` (FK de `Dim_Zona`) | `customers.zone` → `Dim_Zona.BK_Zona` | `NULL` ou sem correspondência em `Dim_Zona` → **cliente rejeitado** (R03); a zona nunca se infere. O nome da zona e o país estão em `Dim_Zona`, partilhada com os fornecedores | **2** |
 | Tipo_Cliente `nvarchar(20)` | `customers.type` | `limpa` | **2** |
 | Segmento `nvarchar(25)` | `customers.segment` | `limpa` | **2** |
 | Vendedor_Atribuido `nvarchar(30)` | `employees.name` via `customers.seller` | `seller = 0` → `NULL` (4 clientes). A comparação SCD2 usa o **número** do vendedor, não o nome | **2** |
@@ -68,7 +68,7 @@ Uma família ou categoria que mude de nome (tipo 2) abre uma versão nova em tod
 | Tipo_Fornecedor `nvarchar(20)` | `suplliers.type` | `limpa` | **2** |
 | Nacionalidade `nvarchar(20)` | `suplliers.nationality` | `limpa`; vazio → `NULL` | 1 |
 | Cidade `nvarchar(43)` | `suplliers.city` | `limpa`; vazio → `Desconhecida` | **2** |
-| SK_Zona `int` (FK de `Dim_Zona`) | `suplliers.zone` → `Dim_Zona.BK_Zona` | `NULL` ou sem correspondência → **fornecedor rejeitado** (R03; fornecedores 3 e 13, sem produtos nem vendas), em `dqp_suplliers`. Mesma `Dim_Zona` do cliente (D1) | **2** |
+| SK_Zona `int` (FK de `Dim_Zona`) | `suplliers.zone` → `Dim_Zona.BK_Zona` | `NULL` ou sem correspondência → **fornecedor rejeitado** (R03; fornecedores 3 e 13, sem produtos nem vendas), em `dqp_suplliers`. Mesma `Dim_Zona` do cliente | **2** |
 | Morada, Codigo_Postal, Contacto, Cargo_Contacto, Email, Telefone, Telemovel | `address`, `zip_code`, `contact`, `contact_position`, `email`, `phone`, `mobile` | `limpa`; vazio → `NULL` (também o email com formato inválido) | 1 |
 | Dias_Pagamento `smallint` | `suplliers.days_pay_invoices` | Cópia | 1 |
 
@@ -124,7 +124,7 @@ A tabela de factos não tem estratégia SCD: as suas linhas apontam para a vers�
 
 ## 8. Algoritmo de carga das dimensões (por execução)
 
-1. `Carregar_Dim_Zona` (Patrick) carrega primeiro a `Dim_Zona`, de que dependem as dimensões Cliente e Fornecedor.
+1. `Carregar_Dim_Zona` carrega primeiro a `Dim_Zona`, de que dependem as dimensões Cliente e Fornecedor.
 2. Cada `Carregar_Dim_<X>` cria os sinónimos da Staging e corre o script `Carga<X>.sql` sobre o Data Mart. A Staging só traz o que mudou; na 1.ª execução vem tudo.
 3. O script limpa os atributos (`limpa`, R02), aplica as regras de rejeição (R03 e R04, com registo em `dqp_<origem>`) e procura a versão corrente por BK (`Versao_Atual = 1`, com índice não agrupado na BK):
    - não existe → inserir versão com `Data_Inicio = 1900-01-01`;
@@ -144,7 +144,7 @@ A Staging tem 20 tabelas: 12 `stg_<origem>`, 6 tabelas de rejeição `dqp_<orige
 |---|---|
 | Todas as colunas de negócio das 9 tabelas acima, com o tipo da origem (incluindo `BBAN`, que **não** sobe para o Data Mart) | `stg_customers`, `stg_products`, `stg_families`, `stg_categories`, `stg_suplliers`, `stg_zones`, `stg_employees`, `stg_invoices`, `stg_invoices_lines` |
 | Colunas técnicas (`load_id`, `validation_status`, `raw_row_hash`) | **Não existem** nas tabelas `stg_<origem>`: são cópia 1:1 da origem. A deteção de alterações faz-se no Data Mart, atributo a atributo (secção 1) |
-| Frete alocado e totais de controlo da fatura | Calculados por `Carregar_Fact_Vendas` (Patrick); não são colunas da Staging |
+| Frete alocado e totais de controlo da fatura | Calculados por `Carregar_Fact_Vendas`; não são colunas da Staging |
 | Mapa origem → sobrevivente dos clientes duplicados | `stg_customer_duplicate_groups` (`source_customer_number`, `survivor_customer_number`, `review_status`) |
 | Registos rejeitados, com a regra e a descrição do problema | tabelas `dqp_<origem>` (padrão DQP das aulas). R06, R07 e R11 rejeitam a fatura inteira |
 | Marca para a carga incremental | `stg_load_control`: `extraction_started_at` da última execução `SUCCEEDED` é o limite da extração seguinte. Produtos (os que não têm datas), categorias e zonas vêm sempre; os restantes só se mudaram. As dimensões comparam atributo a atributo, por isso receber um registo repetido não cria versões |

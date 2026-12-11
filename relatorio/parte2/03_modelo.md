@@ -1,6 +1,6 @@
 # Modelo dimensional final
 
-Esta secção substitui a da 1.ª parte. As alterações face à primeira versão respondem aos apontamentos do docente e à decisão D1: a tabela de factos tem chave primária composta (a data da fatura em primeiro lugar, que ajuda a otimização das consultas por data) e deixou de ter chave substituta, *hashes*, identificador de lote e a taxa de câmbio; as medidas passam a incluir o valor total (líquido + IVA + frete) em moeda original e em euros; a conversão de moeda passa a ter uma tabela de factos própria, `Fact_Taxa_Cambio`; as dimensões seguem a convenção de vigência do laboratório (`Data_Fim` nula na versão corrente); e a zona é uma dimensão própria, `Dim_Zona`, partilhada por clientes e fornecedores.
+Esta secção substitui a da 1.ª parte. As alterações face à primeira versão respondem aos apontamentos do docente: a tabela de factos tem chave primária composta (a data da fatura em primeiro lugar, que ajuda a otimização das consultas por data) e deixou de ter chave substituta, *hashes*, identificador de lote e a taxa de câmbio; as medidas passam a incluir o valor total (líquido + IVA + frete) em moeda original e em euros; a conversão de moeda passa a ter uma tabela de factos própria, `Fact_Taxa_Cambio`; as dimensões seguem a convenção de vigência do laboratório (`Data_Fim` nula na versão corrente); e a zona é uma dimensão própria, `Dim_Zona`, partilhada por clientes e fornecedores.
 
 @@include ../../modelo-dimensional/03_relatorio_seccao_modelo_dimensional.md shift=0
 

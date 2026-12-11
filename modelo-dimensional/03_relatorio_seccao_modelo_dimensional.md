@@ -2,7 +2,7 @@
 
 ## Metodologia
 
-O data mart foi desenhado segundo a metodologia de Kimball, que organiza a modelação em quatro passos: escolher o processo de negócio, definir a granularidade, identificar as dimensões e identificar os factos. A gestão da More Rhythm quer analisar historicamente as vendas a clientes, pelo que o processo de negócio é a faturação. O resultado é um esquema em estrela, com uma tabela de factos e seis dimensões, que respeita as exigências do enunciado: consultas ao nível de detalhe mais elementar, histórico das alterações e o euro como moeda de uniformização.
+O data mart foi desenhado segundo a metodologia de Kimball, que organiza a modelação em quatro passos: escolher o processo de negócio, definir a granularidade, identificar as dimensões e identificar os factos. A gestão da More Rhythm quer analisar historicamente as vendas a clientes, pelo que o processo de negócio é a faturação. O resultado é um esquema em estrela, com duas tabelas de factos (vendas e taxas de câmbio) e sete dimensões, que respeita as exigências do enunciado: consultas ao nível de detalhe mais elementar, histórico das alterações e o euro como moeda de uniformização.
 
 ## Requisitos analíticos
 
@@ -13,7 +13,7 @@ As dez análises do enunciado foram decompostas em medidas, filtros, atributos d
 - tipo de cliente como nível de *roll up* distinto da geografia;
 - vendas com e sem IVA e custos de expedição ao nível de família e de produto.
 
-As análises são **indicativas**, por isso o modelo inclui também outros atributos (segmento, grupo e chefia do funcionário, nacionalidade do fornecedor, prazo de pagamento) que permitem muitas outras consultas.
+As análises são indicativas, por isso o modelo inclui também outros atributos (segmento, grupo e chefia do funcionário, nacionalidade do fornecedor, prazo de pagamento) que permitem muitas outras consultas.
 
 ## Granularidade
 

@@ -6,12 +6,12 @@
 
 | Passo | Decisão |
 |---|---|
-| 1. Processo de negócio | **Vendas a clientes (faturação)** da More Rhythm, SA |
-| 2. Granularidade | **Uma linha de fatura** (um produto numa fatura). É o nível mais elementar disponível (`invoices_lines`), como o enunciado exige |
+| 1. Processo de negócio | Vendas a clientes (faturação) da More Rhythm, SA |
+| 2. Granularidade | Uma linha de fatura (um produto numa fatura). É o nível mais elementar disponível (`invoices_lines`), como o enunciado exige |
 | 3. Dimensões | Data (2 papéis), Cliente, Produto, Fornecedor, Funcionário, Moeda |
 | 4. Factos | Quantidade, valor líquido, IVA, frete alocado e valor total (originais e em EUR) |
 
-Esquema: estrela, com a tabela de factos de vendas (`Fact_Vendas`) e uma tabela de factos de conversão de moeda (`Fact_Taxa_Cambio`, que a aula de modelação chama *currency conversion fact table*). A decisão D1 do grupo (apontamento do docente sobre hierarquias por chave estrangeira) separa apenas a **zona** numa dimensão própria, `Dim_Zona`, partilhada por clientes e fornecedores e ligada a cada uma por chave estrangeira (um *snowflake* de um só nível, que também resolve «zona do cliente» contra «zona do fornecedor»). As restantes hierarquias (cidade, categoria, família) ficam desnormalizadas na dimensão, como a aula recomenda.
+Esquema: estrela, com a tabela de factos de vendas (`Fact_Vendas`) e uma tabela de factos de conversão de moeda (`Fact_Taxa_Cambio`, que a aula de modelação chama *currency conversion fact table*). A decisão D1 do grupo (apontamento do docente sobre hierarquias por chave estrangeira) separa apenas a zona numa dimensão própria, `Dim_Zona`, partilhada por clientes e fornecedores e ligada a cada uma por chave estrangeira (um *snowflake* de um só nível, que também resolve «zona do cliente» contra «zona do fornecedor»). As restantes hierarquias (cidade, categoria, família) ficam desnormalizadas na dimensão, como a aula recomenda.
 
 ### Porquê esta granularidade
 
@@ -62,14 +62,14 @@ Convenções: não há *hashes*. A deteção de alterações nas dimensões comp
 
 ### 3.1 `Fact_Vendas`
 
-Granularidade: uma linha de fatura. **Chave primária composta**, o conjunto das chaves das dimensões: `(SK_Data_Fatura, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda, Numero_Fatura)`, com a data em primeiro lugar (otimização por data). Não há chave substituta própria; a fatura é dimensão degenerada. A unicidade desta chave na origem foi verificada: as 93 linhas da amostra dão 93 pares fatura + produto. Se a origem passar a ter um produto repetido na mesma fatura, acrescenta-se `Numero_Linha` à chave. Chave natural para a carga incremental: `BK_Linha_Fatura` (única).
+Granularidade: uma linha de fatura. Chave primária composta, o conjunto das chaves das dimensões: `(SK_Data_Fatura, SK_Cliente, SK_Produto, SK_Fornecedor, SK_Funcionario, SK_Moeda, Numero_Fatura)`, com a data em primeiro lugar (otimização por data). Não há chave substituta própria; a fatura é dimensão degenerada. A unicidade desta chave na origem foi verificada: as 93 linhas da amostra dão 93 pares fatura + produto. Se a origem passar a ter um produto repetido na mesma fatura, acrescenta-se `Numero_Linha` à chave. Chave natural para a carga incremental: `BK_Linha_Fatura` (única).
 
 | Coluna | Tipo | PK/FK | Nulável | Descrição | Origem |
 |---|---|---|---|---|---|
 | SK_Data_Fatura | int | PK, FK → Dim_Data | N | Data da fatura (papel principal; 1.ª coluna da chave) | `invoices.invoice_date` |
 | SK_Cliente | int | PK, FK → Dim_Cliente | N | Versão do cliente (sobrevivente, se houver duplicado) à data da venda | `invoices.customer` e mapa de duplicados |
 | SK_Produto | int | PK, FK → Dim_Produto | N | Versão do produto à data da venda | `invoices_lines.product` |
-| SK_Fornecedor | int | PK, FK → Dim_Fornecedor | N | Fornecedor do produto vendido; **−1 ("Sem fornecedor")** quando `products.supplyer` é nulo (12 produtos na amostra) | `products.supplyer` |
+| SK_Fornecedor | int | PK, FK → Dim_Fornecedor | N | Fornecedor do produto vendido; −1 ("Sem fornecedor") quando `products.supplyer` é nulo (12 produtos na amostra) | `products.supplyer` |
 | SK_Funcionario | int | PK, FK → Dim_Funcionario | N | Funcionário que emitiu a fatura | `invoices.employee` |
 | SK_Moeda | smallint | PK, FK → Dim_Moeda | N | Moeda original da fatura | `invoices.currency` |
 | Numero_Fatura | char(25) | PK, dim. degenerada | N | Identificador da fatura | `invoices.invoice_stamp_id` |
@@ -90,7 +90,7 @@ Granularidade: uma linha de fatura. **Chave primária composta**, o conjunto das
 
 `SK_Data_Pagamento` usa SK −1 ("sem data") quando a fatura ainda não foi paga.
 
-Restrições físicas (ver [04_ddl_data_mart.sql](04_ddl_data_mart.sql)): `CK_Fact_Fatura_Dia` (`SK_Data_Fatura <> −1`, a data da fatura é obrigatória). As chaves estrangeiras criam-se **depois** da carga e apagam-se antes (`CreateFKs.sql` / `DropFKs.sql`), como no laboratório. Há um índice de coluna única por chave estrangeira (a data da fatura já é coberta pela chave primária, que a tem em primeiro lugar) e um índice único em `BK_Linha_Fatura`. Uma linha sem taxa de câmbio no dia da fatura é rejeitada na carga (Lookup a `Fact_Taxa_Cambio`).
+Restrições físicas (ver [04_ddl_data_mart.sql](04_ddl_data_mart.sql)): `CK_Fact_Fatura_Dia` (`SK_Data_Fatura <> −1`, a data da fatura é obrigatória). As chaves estrangeiras criam-se depois da carga e apagam-se antes (`CreateFKs.sql` / `DropFKs.sql`), como no laboratório. Há um índice de coluna única por chave estrangeira (a data da fatura já é coberta pela chave primária, que a tem em primeiro lugar) e um índice único em `BK_Linha_Fatura`. Uma linha sem taxa de câmbio no dia da fatura é rejeitada na carga (Lookup a `Fact_Taxa_Cambio`).
 
 ### 3.2 `Dim_Data` (papéis: Data da Fatura, Data de Pagamento)
 
@@ -117,7 +117,7 @@ Carregada uma só vez (por exemplo 2020 a 2035). Sem SCD (valores imutáveis).
 | Estacao_Ano | varchar(10) | | N | Primavera/Verão/Outono/Inverno (análise 8) |
 | Ano | smallint | | N | 2025 |
 | Feriado_Nacional | bit | | N | 1 se feriado em Portugal |
-| Nome_Feriado | varchar(60) | | **S** | Preenchido só nos feriados |
+| Nome_Feriado | varchar(60) | | S | Preenchido só nos feriados |
 
 Estações (hemisfério Norte, datas fixas em todos os anos): Primavera 20/03 a 20/06 · Verão 21/06 a 22/09 · Outono 23/09 a 20/12 · Inverno 21/12 a 19/03. Os equinócios e solstícios reais variam um dia entre anos (ver «Limitações»).
 
@@ -133,20 +133,20 @@ Origem: `customers` + `zones` + `stg_customer_duplicate_groups`. Uma linha por c
 | BK_Cliente | numeric(10,0) | | N | `COALESCE(survivor_customer_number, number)` | |
 | Nome | nvarchar(55) | | N | Nome | 1 |
 | NIF | varchar(20) | | N | `taxpayer_number` (um dos atributos usados na deteção de duplicados). Vazio ou só zeros → `N/D` (4 clientes na amostra: um em branco, `0`, `00` e `000000000`) | 1 |
-| Contacto | nvarchar(30) | | **S** | Pessoa de contacto | 1 |
-| Email | varchar(45) | | **S** | Email; vazio ou com formato inválido (por exemplo `coro.sapo.pt`) → `NULL` (R02); o valor original fica na Staging | 1 |
-| Telefone | varchar(60) | | **S** | `phone` | 1 |
-| Telemovel | varchar(45) | | **S** | `mobile` | 1 |
-| Morada | nvarchar(55) | | **S** | Morada | 1 |
-| Codigo_Postal | varchar(45) | | **S** | Código postal | 1 |
-| Cidade | nvarchar(43) | | N | Cidade (`customers.clity`) | **2** |
-| SK_Zona | int | FK → Dim_Zona | N | Zona do cliente (Norte, Centro, Sul, Ilhas, Espanha) e, através dela, o país. `customers.zone` é nulável na origem (2 clientes na amostra): sem zona → o cliente é rejeitado (R03) e não carrega; a zona nunca se infere | **2** |
-| Tipo_Cliente | nvarchar(20) | | N | Cliente Final, Revendedor, Funcionário, Interno | **2** |
-| Segmento | nvarchar(25) | | N | Alto, Médio, Baixo | **2** |
-| Vendedor_Atribuido | nvarchar(30) | | **S** | Nome do funcionário em `customers.seller`; `seller = 0` (4 clientes) significa "sem vendedor" e fica NULL | **2** |
-| Dias_Pagamento | smallint | | **S** | Prazo de pagamento | 1 |
+| Contacto | nvarchar(30) | | S | Pessoa de contacto | 1 |
+| Email | varchar(45) | | S | Email; vazio ou com formato inválido (por exemplo `coro.sapo.pt`) → `NULL` (R02); o valor original fica na Staging | 1 |
+| Telefone | varchar(60) | | S | `phone` | 1 |
+| Telemovel | varchar(45) | | S | `mobile` | 1 |
+| Morada | nvarchar(55) | | S | Morada | 1 |
+| Codigo_Postal | varchar(45) | | S | Código postal | 1 |
+| Cidade | nvarchar(43) | | N | Cidade (`customers.clity`) | 2 |
+| SK_Zona | int | FK → Dim_Zona | N | Zona do cliente (Norte, Centro, Sul, Ilhas, Espanha) e, através dela, o país. `customers.zone` é nulável na origem (2 clientes na amostra): sem zona → o cliente é rejeitado (R03) e não carrega; a zona nunca se infere | 2 |
+| Tipo_Cliente | nvarchar(20) | | N | Cliente Final, Revendedor, Funcionário, Interno | 2 |
+| Segmento | nvarchar(25) | | N | Alto, Médio, Baixo | 2 |
+| Vendedor_Atribuido | nvarchar(30) | | S | Nome do funcionário em `customers.seller`; `seller = 0` (4 clientes) significa "sem vendedor" e fica NULL | 2 |
+| Dias_Pagamento | smallint | | S | Prazo de pagamento | 1 |
 | Data_Inicio | date | | N | Início de validade da versão | |
-| Data_Fim | date | | **S** | Fim de validade; **NULL na versão corrente** (convenção do laboratório) | |
+| Data_Fim | date | | S | Fim de validade; NULL na versão corrente (convenção do laboratório) | |
 | Versao_Atual | bit | | N | 1 se for a versão corrente | |
 | Data_Criacao_Origem / Data_Atualizacao_Origem | datetime2(0) | | N | Rastreabilidade | |
 
@@ -167,12 +167,12 @@ Origem: `products` + `families` + `categories`.
 | BK_Produto | char(18) | | N | `products.reference` | |
 | Designacao | nvarchar(60) | | N | Nome do produto | 1 |
 | BK_Familia | varchar(18) | | N | `families.reference` | |
-| Familia | nvarchar(60) | | N | Nome da família (Amplificadores, Teclados, …) | **2** |
-| Classificacao_Familia | nvarchar(20) | | **S** | `families.classification` (Instrumentos, Acessórios, …); vazio nalgumas famílias | **2** |
+| Familia | nvarchar(60) | | N | Nome da família (Amplificadores, Teclados, …) | 2 |
+| Classificacao_Familia | nvarchar(20) | | S | `families.classification` (Instrumentos, Acessórios, …); vazio nalgumas famílias | 2 |
 | BK_Categoria | int | | N | `categories.Code` | |
-| Categoria | nvarchar(35) | | N | Ar, Cordas, Membranas, … | **2** |
-| Classificacao_Produto | nvarchar(20) | | **S** | `products.classification` | **2** |
-| Taxa_IVA | decimal(5,2) | | **S** | `vat_rate` em vigor | **2** |
+| Categoria | nvarchar(35) | | N | Ar, Cordas, Membranas, … | 2 |
+| Classificacao_Produto | nvarchar(20) | | S | `products.classification` | 2 |
+| Taxa_IVA | decimal(5,2) | | S | `vat_rate` em vigor | 2 |
 | Data_Inicio / Data_Fim / Versao_Atual | date / date / bit | | N | Controlo SCD2 | |
 | Data_Criacao_Origem / Data_Atualizacao_Origem | datetime2(0) | | N | Rastreabilidade | |
 
@@ -184,7 +184,7 @@ Hierarquias: (duas independentes, porque família e categoria são atributos par
 
 ### 3.4b `Dim_Zona`
 
-Origem: `zones`. Partilhada por `Dim_Cliente` e `Dim_Fornecedor` (decisão D1). Sem SCD de tipo 2: o nome só se corrige (tipo 1). A mudança de zona de um cliente ou fornecedor é que gera versão (`SK_Zona` é atributo de tipo 2 nas duas dimensões).
+Origem: `zones`. Partilhada por `Dim_Cliente` e `Dim_Fornecedor`. Sem SCD de tipo 2: o nome só se corrige (tipo 1). A mudança de zona de um cliente ou fornecedor é que gera versão (`SK_Zona` é atributo de tipo 2 nas duas dimensões).
 
 | Coluna | Tipo | PK/FK | Nulável | Descrição |
 |---|---|---|---|---|
@@ -203,14 +203,14 @@ Origem: `suplliers` + `zones`. O fornecedor associa-se à linha via produto (`pr
 | BK_Fornecedor | numeric(10,0) | | N | `suplliers.number` | |
 | Nome | nvarchar(55) | | N | Nome | 1 |
 | NIF | varchar(20) | | N | `taxpayer_number` | 1 |
-| Tipo_Fornecedor | nvarchar(20) | | N | Material / Serviços | **2** |
-| Nacionalidade | nvarchar(20) | | **S** | Vazia nalguns registos | 1 |
-| Cidade | nvarchar(43) | | N | Cidade | **2** |
-| SK_Zona | int | FK → Dim_Zona | N | Zona do fornecedor (análise 10), a mesma dimensão que a do cliente. Sem zona → o fornecedor é rejeitado (R03), como o cliente | **2** |
-| Morada / Codigo_Postal | nvarchar(55) / varchar(45) | | **S** | Endereço | 1 |
-| Contacto / Cargo_Contacto | nvarchar(30) / nvarchar(15) | | **S** | Pessoa de contacto e cargo | 1 |
-| Email / Telefone / Telemovel | varchar | | **S** | Contactos | 1 |
-| Dias_Pagamento | smallint | | **S** | Prazo de pagamento | 1 |
+| Tipo_Fornecedor | nvarchar(20) | | N | Material / Serviços | 2 |
+| Nacionalidade | nvarchar(20) | | S | Vazia nalguns registos | 1 |
+| Cidade | nvarchar(43) | | N | Cidade | 2 |
+| SK_Zona | int | FK → Dim_Zona | N | Zona do fornecedor (análise 10), a mesma dimensão que a do cliente. Sem zona → o fornecedor é rejeitado (R03), como o cliente | 2 |
+| Morada / Codigo_Postal | nvarchar(55) / varchar(45) | | S | Endereço | 1 |
+| Contacto / Cargo_Contacto | nvarchar(30) / nvarchar(15) | | S | Pessoa de contacto e cargo | 1 |
+| Email / Telefone / Telemovel | varchar | | S | Contactos | 1 |
+| Dias_Pagamento | smallint | | S | Prazo de pagamento | 1 |
 | Data_Inicio / Data_Fim / Versao_Atual | date / date / bit | | N | Controlo SCD2 | |
 
 Hierarquia geográfica: Zona > Cidade > Fornecedor. A zona é nulável na origem (fornecedores 3 e 13, sem produtos nem vendas): como a análise 10 depende da zona do fornecedor, aplica-se a mesma regra dos clientes e o fornecedor não carrega (R03).
@@ -225,11 +225,11 @@ Origem: `employees`.
 | BK_Funcionario | numeric(6,0) | | N | `employees.number` | |
 | Codigo | varchar(20) | | N | `code` (login) | 1 |
 | Nome | nvarchar(30) | | N | Nome | 1 |
-| Email | varchar(100) | | **S** | Email; vazio ou com formato inválido (por exemplo dois `@`, nos funcionários 2 e 5) → `NULL` (R02), como nos clientes e fornecedores; o valor original fica na Staging | 1 |
-| Grupo | nvarchar(20) | | N | Vendedor, Administrativo, Administrador | **2** |
-| Departamento | nvarchar(20) | | N | Armazenagem, Administrativo, Direcção | **2** |
-| BK_Chefe | numeric(6,0) | | **S** | Número do chefe (vazio para a direção) | **2** |
-| Nome_Chefe | nvarchar(30) | | **S** | Nome do chefe; o SCD2 é acionado pelo `BK_Chefe`, e um novo nome do mesmo chefe atualiza todas as versões | **2** (por BK) |
+| Email | varchar(100) | | S | Email; vazio ou com formato inválido (por exemplo dois `@`, nos funcionários 2 e 5) → `NULL` (R02), como nos clientes e fornecedores; o valor original fica na Staging | 1 |
+| Grupo | nvarchar(20) | | N | Vendedor, Administrativo, Administrador | 2 |
+| Departamento | nvarchar(20) | | N | Armazenagem, Administrativo, Direcção | 2 |
+| BK_Chefe | numeric(6,0) | | S | Número do chefe (vazio para a direção) | 2 |
+| Nome_Chefe | nvarchar(30) | | S | Nome do chefe; o SCD2 é acionado pelo `BK_Chefe`, e um novo nome do mesmo chefe atualiza todas as versões | 2 (por BK) |
 | Data_Inicio / Data_Fim / Versao_Atual | date / date / bit | | N | Controlo SCD2 | |
 
 Hierarquias: Departamento > Grupo > Funcionário, e Chefe > Funcionário (hierarquia irregular, pai-filho, achatada em 2 níveis).
@@ -238,12 +238,12 @@ Hierarquias: Departamento > Grupo > Funcionário, e Chefe > Funcionário (hierar
 
 | Coluna | Tipo | PK/FK | Nulável | Descrição |
 |---|---|---|---|---|
-| **Dim_Moeda** | | | | |
+| Dim_Moeda | | | | |
 | SK_Moeda | smallint | PK | N | Chave substituta |
 | Codigo_ISO | char(3) | UK | N | EUR, GBP |
 | Nome | nvarchar(30) | | N | Euro, Libra esterlina |
 | Simbolo | nvarchar(3) | | N | €, £ |
-| **Fact_Taxa_Cambio** | | | | |
+| Fact_Taxa_Cambio | | | | |
 | SK_Data | int | PK, FK → Dim_Data | N | Dia da cotação |
 | SK_Moeda_Origem | smallint | PK, FK → Dim_Moeda | N | Moeda de origem |
 | SK_Moeda_Destino | smallint | PK, FK → Dim_Moeda | N | Moeda de destino |
@@ -274,11 +274,11 @@ A origem regista data/hora de criação e de cada alteração (`create_*`, `last
 
 | Tipo | Quando se usa | Efeito |
 |---|---|---|
-| **SCD 1** (sobrescreve) | Correções e atributos que não explicam resultados passados: nome, NIF, email, telefone, morada, contactos, prazos de pagamento, designação do produto | Atualiza a versão atual; sem histórico |
-| **SCD 2** (nova versão) | Atributos que **classificam** o facto e cuja mudança alteraria relatórios passados: zona, cidade, tipo, segmento, vendedor (cliente); família, categoria, classificação, taxa de IVA (produto); zona, cidade, tipo (fornecedor); grupo, departamento, chefe (funcionário) | Fecha a versão atual (`Data_Fim`, `Versao_Atual = 0`) e cria outra |
+| SCD 1 (sobrescreve) | Correções e atributos que não explicam resultados passados: nome, NIF, email, telefone, morada, contactos, prazos de pagamento, designação do produto | Atualiza a versão atual; sem histórico |
+| SCD 2 (nova versão) | Atributos que classificam o facto e cuja mudança alteraria relatórios passados: zona, cidade, tipo, segmento, vendedor (cliente); família, categoria, classificação, taxa de IVA (produto); zona, cidade, tipo (fornecedor); grupo, departamento, chefe (funcionário) | Fecha a versão atual (`Data_Fim`, `Versao_Atual = 0`) e cria outra |
 | Sem SCD | `Dim_Data`, `Fact_Taxa_Cambio` | Imutáveis |
 
-Convenção de vigência (a do laboratório): `Data_Inicio` é preenchida quando a versão é criada, `Data_Fim` é **NULL na versão corrente** e `Versao_Atual` = 1 na corrente. Ao abrir uma nova versão, a carga fecha a anterior com a sua `Data_Fim` (a véspera do início da nova). `CK_Dim_*_Vigencia` impõe: versão corrente ⇔ `Data_Fim` NULL; versão fechada ⇒ `Data_Fim ≥ Data_Inicio`. Substitui a convenção da primeira versão (`9999-12-31` na versão corrente, com índices filtrados); a primeira versão de cada chave começa em `1900-01-01`. Cada dimensão tem um índice **não agrupado na chave de negócio**, indispensável para a pesquisa da versão corrente em cada carga (no laboratório, sem ele, 140 mil linhas demoraram cerca de uma hora). Os factos ligam sempre à versão corrente (Lookup com `Versao_Atual = 1`).
+Convenção de vigência (a do laboratório): `Data_Inicio` é preenchida quando a versão é criada, `Data_Fim` é NULL na versão corrente e `Versao_Atual` = 1 na corrente. Ao abrir uma nova versão, a carga fecha a anterior com a sua `Data_Fim` (a véspera do início da nova). `CK_Dim_*_Vigencia` impõe: versão corrente ⇔ `Data_Fim` NULL; versão fechada ⇒ `Data_Fim ≥ Data_Inicio`. Substitui a convenção da primeira versão (`9999-12-31` na versão corrente, com índices filtrados); a primeira versão de cada chave começa em `1900-01-01`. Cada dimensão tem um índice não agrupado na chave de negócio, indispensável para a pesquisa da versão corrente em cada carga (no laboratório, sem ele, 140 mil linhas demoraram cerca de uma hora). Os factos ligam sempre à versão corrente (Lookup com `Versao_Atual = 1`).
 
 Justificações-chave:
 
@@ -307,13 +307,13 @@ Princípio comum: atributo descritivo opcional em falta (por exemplo o fornecedo
 | Situação (amostra) | Regra | Tratamento no Data Mart |
 |---|---|---|
 | 12 produtos sem fornecedor (R04) | Fornecedor é descritivo | `SK_Fornecedor = −1` ("Sem fornecedor"); a venda é carregada |
-| 2 clientes sem zona (R03) | A zona não se infere e as análises dependem dela | **Cliente rejeitado**; as suas faturas também (R08). Sem faturas na amostra (clientes 2 e 20) |
+| 2 clientes sem zona (R03) | A zona não se infere e as análises dependem dela | Cliente rejeitado; as suas faturas também (R08). Sem faturas na amostra (clientes 2 e 20) |
 | 4 clientes com NIF não identificativo: em branco, `0`, `00`, `000000000` (R02) | NIF não identifica | `NIF = 'N/D'`; fora da deteção de duplicados |
 | Email ou telemóvel em falta, ou email com formato inválido (R02: 1 cliente e 2 funcionários) | Atributos opcionais | Ficam `NULL`; o valor original fica na Staging |
-| 2 produtos sem designação/família/categoria (R04) | As análises dependem da família e da categoria | **Produto rejeitado**; as suas linhas também (R08). Sem vendas na amostra (`Z001` e `CORSR`) |
-| 4 linhas de fatura com `line_total ≠ quantidade × preço` (R06) | Sinal incerto | **Rejeitar a fatura** enquanto a regra de sinal não for confirmada (ver abaixo) |
-| 2 faturas com cabeçalho ≠ soma das linhas (R07) | Valor correto desconhecido | **Rejeitar a fatura** |
-| 2 faturas com `final_total ≠ produtos + frete + IVA` (R11): `shipping_cost` excede em 2,50 e 5,00 o frete incluído no total | Qual dos fretes é o efetivo é desconhecido | **Rejeitar a fatura** |
+| 2 produtos sem designação/família/categoria (R04) | As análises dependem da família e da categoria | Produto rejeitado; as suas linhas também (R08). Sem vendas na amostra (`Z001` e `CORSR`) |
+| 4 linhas de fatura com `line_total ≠ quantidade × preço` (R06) | Sinal incerto | Rejeitar a fatura enquanto a regra de sinal não for confirmada (ver abaixo) |
+| 2 faturas com cabeçalho ≠ soma das linhas (R07) | Valor correto desconhecido | Rejeitar a fatura |
+| 2 faturas com `final_total ≠ produtos + frete + IVA` (R11): `shipping_cost` excede em 2,50 e 5,00 o frete incluído no total | Qual dos fretes é o efetivo é desconhecido | Rejeitar a fatura |
 | 12 linhas de compra sem produto (R05) | | Fora do âmbito deste data mart (compras); ficam rejeitadas na Staging |
 
 Porquê rejeitar a fatura inteira, e não só a linha? O frete é alocado sobre o conjunto das linhas da fatura. Se uma linha fosse retirada, o frete das outras ficava sobrestimado e a soma deixava de reconciliar com `shipping_cost`. Rejeitar a fatura mantém o controlo `Σ frete_alocado = shipping_cost` válido em tudo o que é carregado.

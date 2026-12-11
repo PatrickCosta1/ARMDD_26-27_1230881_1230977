@@ -32,7 +32,7 @@ Cada análise tem uma consulta SQL em `powerbi/consultas/` (a pergunta, a hierar
 
 ### Análise 8: valor do IVA na primavera de 2025, por cidade do cliente e família
 
-`AN08.sql`. 31 linhas (cidade por família). Por exemplo, em Almodena, Aparelhos Electrónicos pesa 500,25 EUR de IVA, e em A-dos-Bispos, Artigos de Pilhas 1,84 EUR. A primavera vem do atributo `Estacao_Ano` da `Dim_Data`, que usa datas fixas para as estações (limitação registada em `10_melhoramentos.md`).
+`AN08.sql`. 31 linhas (cidade por família). Por exemplo, em Almodena, Aparelhos Electrónicos pesa 500,25 EUR de IVA, e em A-dos-Bispos, Artigos de Pilhas 1,84 EUR. A primavera vem do atributo `Estacao_Ano` da `Dim_Data`, que usa datas fixas para as estações (limitação registada na secção «Melhoramentos possíveis e limitações»).
 
 ![Figura – Análise 8 (1/2). Valor do IVA por cidade do cliente e família, na primavera de 2025.](../img/an08_a.png)
 

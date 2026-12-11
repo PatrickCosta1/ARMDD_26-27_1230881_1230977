@@ -41,7 +41,7 @@ Cada pacote foi executado duas vezes seguidas sobre a mesma base: `Criar_SA` e `
 
 ## Reconciliação e carga incremental do facto
 
-A reconciliação confirma que nada se perde nem se duplica entre a origem e o facto: as 93 linhas e as 37 faturas da origem dividem-se entre o facto (82 linhas) e as rejeições (11 linhas, 7 faturas), e o valor líquido, o IVA, o frete e o total final das faturas aceites batem com a origem. No teste incremental, uma fatura nova entra com as suas linhas, uma fatura com a data de pagamento alterada é atualizada sem criar linhas, e repetir a carga sem alterações não muda nada. Nos dados reais não há faturas com o mesmo produto em duas linhas, caso que a chave primária do facto não admite (limitação LP10 do plano).
+A reconciliação confirma que nada se perde nem se duplica entre a origem e o facto: as 93 linhas e as 37 faturas da origem dividem-se entre o facto (82 linhas) e as rejeições (11 linhas, 7 faturas), e o valor líquido, o IVA, o frete e o total final das faturas aceites batem com a origem. No teste incremental, uma fatura nova entra com as suas linhas, uma fatura com a data de pagamento alterada é atualizada sem criar linhas, e repetir a carga sem alterações não muda nada. Nos dados reais não há faturas com o mesmo produto em duas linhas, caso que a chave primária do facto não admite.
 
 ## Eficiência
 
@@ -74,13 +74,13 @@ As 500 093 linhas da origem são 500 082 no facto e 11 rejeitadas (as mesmas da 
 | 2.ª (repetição) | nenhuma | 13,6 s | facto igual: 500 082 linhas |
 | 3.ª (incremental) | 1 000 faturas novas (5 000 linhas) | 25,5 s | +5 000 linhas exatas (505 082); 6 836 linhas extraídas |
 
-A carga incremental é muito mais barata do que a completa (25 s contra 141 s), porque a extração só traz o que mudou e o facto só insere as linhas novas. Não se mediram variantes sem chaves estrangeiras nem sem o índice da chave de negócio: o pacote do facto apaga e recria sempre as chaves estrangeiras, e o efeito do índice foi observado só no laboratório (sem ele, 140 mil linhas demoraram cerca de uma hora, ver `07a`).
+A carga incremental é muito mais barata do que a completa (25 s contra 141 s), porque a extração só traz o que mudou e o facto só insere as linhas novas. Não se mediram variantes sem chaves estrangeiras nem sem o índice da chave de negócio: o pacote do facto apaga e recria sempre as chaves estrangeiras, e o efeito do índice foi observado só no laboratório (sem ele, 140 mil linhas demoraram cerca de uma hora, ver a secção «ETL: carga das dimensões»).
 
 ## Implantação
 
 O procedimento de implantação no catálogo `SSISDB` (pasta `ARMDD`), a execução com parâmetros e o Job do SQL Agent diário às 02:00 estão descritos em `docs/implantacao.md`, com o *script* `ssis/deploy/agent_job.sql` (sintaxe validada).
 
-O projeto foi implantado e executado no catálogo `SSISDB` a 10/12/2026. O *Rebuild All* terminou com 0 erros e 0 avisos (Figura – compilação), o assistente de implantação passou os quatro passos para a pasta `ARMDD` (Figura – implantação) e o pacote `Main`, executado a partir do catálogo com os seis parâmetros do projeto, terminou com êxito em 38,8 s (Figura – execução no catálogo). No fim, `Fact_Vendas` tinha 82 linhas, `Dim_Cliente` 22 (21 clientes e o membro desconhecido), `Dim_Data` 5 845 e `Fact_Taxa_Cambio` 23 376, e o lote de extração ficou em `SUCCEEDED`. Os avisos da execução são colunas de saída do *Fuzzy Lookup* que não são usadas depois.
+O projeto foi implantado e executado no catálogo `SSISDB` a 10/12/2026. O *Rebuild All* terminou com 0 erros e 0 avisos, o assistente de implantação passou os quatro passos para a pasta `ARMDD` e o pacote `Main`, executado a partir do catálogo com os seis parâmetros do projeto, terminou com êxito em 38,8 s. No fim, `Fact_Vendas` tinha 82 linhas, `Dim_Cliente` 22 (21 clientes e o membro desconhecido), `Dim_Data` 5 845 e `Fact_Taxa_Cambio` 23 376, e o lote de extração ficou em `SUCCEEDED`. Os avisos da execução são colunas de saída do *Fuzzy Lookup* que não são usadas depois.
 
 ![Compilação do projeto: Rebuild All com 0 erros e 0 avisos](../img/ssis_build.png)
 
@@ -88,7 +88,7 @@ O projeto foi implantado e executado no catálogo `SSISDB` a 10/12/2026. O *Rebu
 
 ![Execução da Main no catálogo SSISDB: estado Êxito, 38,8 s](../img/ssis_execucao_ssisdb.png)
 
-O Job `MoreRhythm_DW diario` foi criado com `ssis/deploy/agent_job.sql` (um passo SSIS que executa a `Main` do catálogo e uma agenda diária às 02:00) e foi executado manualmente a 10/12/2026 com o serviço SQL Server Agent ligado: o passo «Executar Main» terminou com êxito em 13 s, como conta de serviço do Agent (Figura – histórico do Job). Esta foi uma segunda execução sobre dados já carregados, e o resultado não mudou: `Fact_Vendas` continuou com 82 linhas, `Dim_Cliente` com 22 e o lote de extração ficou `SUCCEEDED` (836 linhas, as mesmas da incremental anterior). A execução às 02:00 não foi esperada: validou-se o Job com um arranque manual.
+O Job `MoreRhythm_DW diario` foi criado com `ssis/deploy/agent_job.sql` (um passo SSIS que executa a `Main` do catálogo e uma agenda diária às 02:00) e foi executado manualmente a 10/12/2026 com o serviço SQL Server Agent ligado: o passo «Executar Main» terminou com êxito em 13 s, como conta de serviço do Agent. Esta foi uma segunda execução sobre dados já carregados, e o resultado não mudou: `Fact_Vendas` continuou com 82 linhas, `Dim_Cliente` com 22 e o lote de extração ficou `SUCCEEDED` (836 linhas, as mesmas da incremental anterior). A execução às 02:00 não foi esperada: validou-se o Job com um arranque manual.
 
 ![Histórico do Job do SQL Agent: execução com êxito](../img/ssis_job_agent.png)
 
