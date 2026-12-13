@@ -1,5 +1,5 @@
 -- Data Mart: dimensao Zona (Norte, Centro, Sul, Ilhas, Espanha), partilhada por clientes e fornecedores.
--- Decisao D1: a zona e uma dimensao propria ligada por FK (CreateFKDimZona.sql). Sem SCD: o nome so se corrige (tipo 1).
+-- Decisao de modelacao: a zona e uma dimensao propria ligada por FK (CreateFKDimZona.sql). Sem SCD: o nome so se corrige (tipo 1).
 -- Pais derivado da zona. So cria se nao existir; nunca apaga nem esvazia.
 IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Dim_Zona')
 	CREATE TABLE [dbo].[Dim_Zona]

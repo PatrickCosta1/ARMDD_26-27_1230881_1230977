@@ -23,7 +23,7 @@ A comparação trata `NULL` como valor (`INTERSECT`), o que evita criar versões
 
 | Dimensão | Tipo 1 | Tipo 2 | Rejeições | Observações |
 |---|---|---|---|---|
-| `Dim_Funcionario` | código, nome, email | grupo, departamento, chefe | — | Nome do chefe por auto-junção (BK do chefe), acompanha o nome corrente do chefe em todas as versões; email com dois `@` (funcionários 2 e 5) passa a `NULL` |
+| `Dim_Funcionario` | código, nome, email | grupo, departamento, chefe | 0 | Nome do chefe por auto-junção (BK do chefe), acompanha o nome corrente do chefe em todas as versões; email com dois `@` (funcionários 2 e 5) passa a `NULL` |
 | `Dim_Fornecedor` | nome, NIF, contactos, morada, prazo de pagamento | tipo, cidade, zona | R03 → `dqp_suplliers` | Fornecedores 3 e 13 (sem zona) não carregam; a zona vem de `Dim_Zona`, partilhada com o cliente |
 | `Dim_Produto` | designação | família, categoria, classificação, taxa de IVA | R04 → `dqp_products` | `Z001` e `CORSR` não carregam; se uma família ou categoria muda de nome, todos os produtos dela ganham nova versão, mesmo os que não vieram na Staging |
 
@@ -38,9 +38,9 @@ Resultados da `Main` do zero (09/12/2026), registados em `docs/evidencias_execuc
 | `Dim_Funcionario` | 6 | 6 | 0 (2 emails passam a `NULL`) |
 | `Dim_Fornecedor` | 14 | 12 | 2 (fornecedores 3 e 13, R03) |
 | `Dim_Produto` | 67 | 65 | 2 (`Z001` e `CORSR`, R04) |
-| `Dim_Data` | — | 5 844 (+ membro −1) | — |
-| `Fact_Taxa_Cambio` | — | 23 376 | — |
-| `Dim_Zona` | — | 5 (+ desconhecido) | — |
+| `Dim_Data` | sem staging | 5 844 (+ membro −1) | 0 |
+| `Fact_Taxa_Cambio` | sem staging | 23 376 | 0 |
+| `Dim_Zona` | sem staging | 5 (+ desconhecido) | 0 |
 | `Dim_Cliente` | 26 | 21 (+ desconhecido) | 2 (clientes 2 e 20, R03); 3 absorvidos como duplicados |
 
 Em todos os pacotes a 2.ª execução não altera linhas. O desempenho depende da pesquisa da versão corrente por chave de negócio, por isso cada dimensão tem um índice não agrupado nessa chave (no laboratório, sem ele, 140 mil linhas demoraram cerca de uma hora).

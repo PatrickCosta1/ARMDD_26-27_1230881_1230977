@@ -788,7 +788,7 @@ IF NOT EXISTS (SELECT name FROM sys.indexes WHERE name = 'IX_Dim_Produto_BK' AND
 
 ```sql
 -- Data Mart: dimensao Zona (Norte, Centro, Sul, Ilhas, Espanha), partilhada por clientes e fornecedores.
--- Decisao D1: a zona e uma dimensao propria ligada por FK (CreateFKDimZona.sql). Sem SCD: o nome so se corrige (tipo 1).
+-- Decisao de modelacao: a zona e uma dimensao propria ligada por FK (CreateFKDimZona.sql). Sem SCD: o nome so se corrige (tipo 1).
 -- Pais derivado da zona. So cria se nao existir; nunca apaga nem esvazia.
 IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Dim_Zona')
 	CREATE TABLE [dbo].[Dim_Zona]
@@ -973,7 +973,7 @@ Consultas e *scripts* de carga chamados pelos pacotes `Carregar_*` (carga das di
 -- dbo.syn_stg_customer_duplicate_groups (criados por Carregar_Dim_Cliente). A staging so traz o que mudou. Idempotente.
 -- Duplicados (R01): BK_Cliente = COALESCE(sobrevivente, numero). Cada atributo usa o valor valido do sobrevivente e, se
 --   faltar, o do cliente absorvido (que tem de vir no mesmo lote). Um sobrevivente que nao veio no lote nao e atualizado
---   por causa de um absorvido (limitacao conhecida, ver PLANO_PARTE2.md).
+--   por causa de um absorvido (limitacao conhecida, ver a seccao Melhoramentos possiveis e limitacoes do relatorio).
 -- SCD1: Nome, NIF, Contacto, Email, Telefone, Telemovel, Morada, Codigo_Postal, Dias_Pagamento
 -- SCD2: Cidade, SK_Zona, Tipo_Cliente, Segmento, Vendedor_Atribuido
 -- R02: NIF nao identificativo -> 'N/D'; email invalido -> NULL; cliente sem nome nao carrega.
@@ -1425,7 +1425,7 @@ COMMIT TRANSACTION;
 ### CargaDimZona.sql
 
 ```sql
--- Data Mart: carga de Dim_Zona (tipo 1, sem SCD: decisao D1). Corre sobre a base do Data Mart e le a staging pelo
+-- Data Mart: carga de Dim_Zona (tipo 1, sem SCD: decisao de modelacao). Corre sobre a base do Data Mart e le a staging pelo
 -- sinonimo dbo.syn_stg_zones (criado por Carregar_Dim_Zona). Pais derivado: Espanha se a zona for Espanha, senao Portugal.
 -- Idempotente: so insere zonas novas e corrige nome/pais; nunca apaga. O membro desconhecido (SK -1) nao e tocado.
 SET NOCOUNT ON;

@@ -1,4 +1,4 @@
--- Data Mart: carga de Dim_Zona (tipo 1, sem SCD: decisao D1). Corre sobre a base do Data Mart e le a staging pelo
+-- Data Mart: carga de Dim_Zona (tipo 1, sem SCD: decisao de modelacao). Corre sobre a base do Data Mart e le a staging pelo
 -- sinonimo dbo.syn_stg_zones (criado por Carregar_Dim_Zona). Pais derivado: Espanha se a zona for Espanha, senao Portugal.
 -- Idempotente: so insere zonas novas e corrige nome/pais; nunca apaga. O membro desconhecido (SK -1) nao e tocado.
 SET NOCOUNT ON;

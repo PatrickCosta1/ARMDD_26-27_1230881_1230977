@@ -3,7 +3,7 @@
 -- dbo.syn_stg_customer_duplicate_groups (criados por Carregar_Dim_Cliente). A staging so traz o que mudou. Idempotente.
 -- Duplicados (R01): BK_Cliente = COALESCE(sobrevivente, numero). Cada atributo usa o valor valido do sobrevivente e, se
 --   faltar, o do cliente absorvido (que tem de vir no mesmo lote). Um sobrevivente que nao veio no lote nao e atualizado
---   por causa de um absorvido (limitacao conhecida, ver PLANO_PARTE2.md).
+--   por causa de um absorvido (limitacao conhecida, ver a seccao Melhoramentos possiveis e limitacoes do relatorio).
 -- SCD1: Nome, NIF, Contacto, Email, Telefone, Telemovel, Morada, Codigo_Postal, Dias_Pagamento
 -- SCD2: Cidade, SK_Zona, Tipo_Cliente, Segmento, Vendedor_Atribuido
 -- R02: NIF nao identificativo -> 'N/D'; email invalido -> NULL; cliente sem nome nao carrega.
