@@ -24,9 +24,3 @@ Os números abaixo são os da execução de 09/12/2026 (`docs/evidencias_execuca
 - `Dim_Cliente` tem 21 clientes (mais o membro desconhecido): dos 26 de origem saíram 3 duplicados consolidados e 2 rejeitados por falta de zona.
 - Os controlos de reconciliação passam (12 de 12), e a soma do frete alocado é igual ao frete da fatura nas 30 faturas carregadas.
 - Os testes automáticos passam: 23 de 23 na *staging*, 6 de 6 nos duplicados, 15 de 15 e 8 de 8 nas dimensões, 5 de 5 e 2 de 2 na carga incremental do facto, e 50 de 50 no esquema do *data mart*.
-
-## Organização do relatório e do projeto
-
-O relatório segue a ordem do enunciado: arquitetura, modelo dimensional, *staging area*, mapeamentos e SCD, processo ETL (extração, limpeza e duplicados; dimensões; facto), análises, testes e eficiência, melhoramentos e limitações, e utilização de IA. Os anexos reúnem a matriz de requisitos, o dicionário de dados e as estratégias SCD, e todos os *scripts* SQL criados.
-
-O projeto `MoreRhythm_DW` (Visual Studio, *Integration Services Project*) está na pasta `ssis`; os *scripts* e as consultas dos pacotes estão em `SQL Scripts`, os testes em `ssis/tests` e as 20 consultas das análises em `powerbi/consultas`. O repositório contém o histórico de *commits* de cada elemento do grupo.

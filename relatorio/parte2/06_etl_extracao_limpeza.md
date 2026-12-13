@@ -43,7 +43,7 @@ O pacote `Detetar_Duplicados_Clientes` segue a técnica do Exercício 8 do labor
 3. Fuzzy Grouping (semelhança mínima 0,70) dos clientes novos entre si, sobre o nome, o NIF, a morada e a cidade, com destino na tabela de trabalho `stg_dup_inside_source`.
 4. Uma tarefa Execute SQL «Gravar mapa de duplicados» passa cada grupo com mais de um membro para `stg_customer_duplicate_groups`: o sobrevivente é o registo canónico do grupo e só se inserem clientes que ainda não estão no mapa. A tarefa «Limpar tabela de trabalho» esvazia antes a `stg_dup_inside_source`.
 
-O mapa é lido depois por `Carregar_Dim_Cliente`, em que `BK_Cliente = COALESCE(sobrevivente, número)`, e por `Carregar_Fact_Vendas`, que liga as faturas do cliente absorvido ao sobrevivente.
+O mapa é lido depois por `Carregar_Dim_Cliente`, onde a chave do cliente passa a ser `COALESCE(sobrevivente, número)`, e por `Carregar_Fact_Vendas`, que liga as faturas do cliente absorvido ao sobrevivente.
 
 Calibração do limiar. Os limiares calibraram-se por tentativa e erro sobre uma amostra com duplicados conhecidos, como no laboratório: os 3 pares identificados no *profiling* da 1.ª parte (clientes 10 e 18, 8 e 22, 5 e 26).
 

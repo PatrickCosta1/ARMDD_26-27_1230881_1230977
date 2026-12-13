@@ -33,7 +33,7 @@ def norm(t):
 def titulo_limpo(linha):
     """Texto de um titulo Markdown sem os marcadores de nivel e sem a numeracao propria."""
     m = eh_titulo(linha)
-    return re.sub(r"^(?:[A-Z]\.)?\d+(?:\.\d+)*\.?\s+", "", linha[len(m.group(1)) + 1:].strip())
+    return re.sub(r"^(?:[A-Z]\.)?\d+(?:\.\d+)*[a-z]?\.?\s+", "", linha[len(m.group(1)) + 1:].strip())
 
 
 def legenda_curta(cap):
@@ -319,7 +319,10 @@ def larguras(cab, corpo):
         mx = max(len(t) for t in textos)
         med = sum(len(t) for t in textos) / len(textos)
         comp.append(max(4.0, min(mx, 70) * 0.35 + min(med, 70) * 0.65))
-        maior.append(min(24, max(max(pedacos(t), default=0) for t in textos)))
+        # o cabecalho vai a negrito e maiusculas largas (ex.: PK/FK): conta 90 % a mais nos curtos
+        cab_p = max(pedacos(textos[0]), default=0)
+        cab_p *= 1.9 if cab_p <= 6 else 1.1
+        maior.append(min(24, max([cab_p] + [max(pedacos(t), default=0) for t in textos[1:]])))
     for tam, unidade in (("footnotesize", 5.4), ("scriptsize", 4.7)):
         minimos = [(m * unidade + 8.0) / LARGURA_TEXTO for m in maior]
         if sum(minimos) <= 0.97:
@@ -350,6 +353,14 @@ def tabela_latex(linhas):
             pecas.append("{}" + t)         # {} evita que um "[" inicial seja lido como argumento opcional
         return " & ".join(pecas) + r" \\ \hline"
 
+    # tabelas curtas: tabular simples (o longtable so serve para as que atravessam paginas e
+    # interage mal com as figuras flutuantes: rodape sobreposto ao texto)
+    if len(corpo) <= 10 and sum(len(c) for r in corpo for c in r) < 1400:
+        s = ["\\par\\medskip\\noindent{\\" + tam + r"\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}",
+             r"\begin{tabular}{" + cols + "}", r"\hline", linha(cab, True)]
+        s += [linha(r) for r in corpo]
+        s += [r"\end{tabular}}\par\medskip", ""]
+        return "\n".join(s)
     s = ["{\\" + tam + r"\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}",
          r"\begin{longtable}{" + cols + "}",
          r"\hline", linha(cab, True), r"\endfirsthead",
@@ -389,7 +400,7 @@ def converter(md, base, pasta_fig):
         if m:
             nivel = len(m.group(1))
             texto = l[nivel + 1:].strip()
-            texto = re.sub(r"^(?:[A-Z]\.)?\d+(?:\.\d+)*\.?\s+", "", texto)   # numeracao propria do LaTeX
+            texto = re.sub(r"^(?:[A-Z]\.)?\d+(?:\.\d+)*[a-z]?\.?\s+", "", texto)   # numeracao propria do LaTeX
             if nivel == 1 and texto.startswith("Anexo"):
                 texto = re.sub(r"^Anexo\s+[A-Z]\s*[\u2014\u2013:-]\s*", "", texto)
                 texto = texto[:1].upper() + texto[1:]
@@ -403,9 +414,21 @@ def converter(md, base, pasta_fig):
                 rot = ""
             usados.add(rot)
             if nivel == 1 and texto == "Glossário":
+                out.append(r"\clearpage")
                 out.append(r"\phantomsection\addcontentsline{toc}{section}{Glossário}")
                 cmd = r"\section*"
-            out.append(cmd + "{" + para_titulo(inline(texto)) + "}" + (r"\label{" + rot + "}" if rot and cmd != r"\section*" else ""))
+            curto = ""
+            if nivel == 2 and len(texto.replace("`", "")) > 44:
+                # titulo curto para o cabecalho corrente (e indice), que so tem metade da largura da pagina
+                partes = texto.split(", ") if "`" in texto else texto.split(" ")
+                sep = ", " if "`" in texto else " "
+                acum = partes[0]
+                for pt in partes[1:]:
+                    if len((acum + sep + pt).replace("`", "")) > 38:
+                        break
+                    acum += sep + pt
+                curto = "[" + para_titulo(inline(acum + sep.rstrip() + " ...")).replace("...", "\\ldots{}") + "]"
+            out.append(cmd + curto + "{" + para_titulo(inline(texto)) + "}" + (r"\label{" + rot + "}" if rot and cmd != r"\section*" else ""))
             if cmd == r"\section*":
                 out.append(r"\markright{" + texto + "}")
             out.append("")
