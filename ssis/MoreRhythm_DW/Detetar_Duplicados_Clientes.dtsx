@@ -19,6 +19,7 @@
   <DTS:Variables />
   <DTS:Executables>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Detetar duplicados"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
@@ -2211,6 +2212,7 @@ where [refTable].[NIF] = ? and [refTable].[Nome] = ? and [refTable].[Morada] = ?
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Limpar tabela de trabalho"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -2229,6 +2231,7 @@ where [refTable].[NIF] = ? and [refTable].[Nome] = ? and [refTable].[Morada] = ?
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Gravar mapa de duplicados"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"

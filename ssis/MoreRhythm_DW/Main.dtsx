@@ -16,6 +16,7 @@
   <DTS:Variables />
   <DTS:Executables>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Criar_SA"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -33,6 +34,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Criar_DM"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -50,6 +52,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Carregar_Dim_Data"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -67,6 +70,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Carregar_Fact_Taxa_Cambio"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -84,6 +88,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Extrair_Origem"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -101,6 +106,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Detetar_Duplicados_Clientes"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -118,6 +124,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Carregar_Dim_Funcionario"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -135,6 +142,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Carregar_Dim_Fornecedor"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -152,6 +160,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Carregar_Dim_Produto"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -169,6 +178,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Carregar_Dim_Zona"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -186,6 +196,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Carregar_Dim_Cliente"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"
@@ -203,6 +214,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Carregar_Fact_Vendas"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Execute Package Task"

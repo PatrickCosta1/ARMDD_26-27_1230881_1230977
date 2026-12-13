@@ -51,6 +51,7 @@
   <DTS:Variables />
   <DTS:Executables>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Criar sinonimos da staging"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -70,6 +71,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Apagar FK do facto"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -88,6 +90,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Carregar Fact_Vendas"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -106,6 +109,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Criar FK do facto"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"

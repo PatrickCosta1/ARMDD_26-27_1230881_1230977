@@ -40,6 +40,7 @@
   </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Criar BD DM"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -65,6 +66,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Foreach script DM"
       DTS:CreationName="STOCK:FOREACHLOOP"
       DTS:Description="Foreach Loop Container"
@@ -94,6 +96,7 @@
       <DTS:Variables />
       <DTS:Executables>
         <DTS:Executable
+          DTS:DelayValidation="True"
           DTS:refId="Package\Foreach script DM\Executar script DM"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"

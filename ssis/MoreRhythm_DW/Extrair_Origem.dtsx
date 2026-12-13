@@ -157,6 +157,7 @@
   </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Compras e stocks"
       DTS:CreationName="STOCK:SEQUENCE"
       DTS:Description="Sequence Container"
@@ -2333,6 +2334,7 @@
           </DTS:ObjectData>
         </DTS:Executable>
         <DTS:Executable
+          DTS:DelayValidation="True"
           DTS:refId="Package\Compras e stocks\Rejeitar linhas de compra sem produto"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"
@@ -2362,6 +2364,7 @@
       </DTS:PrecedenceConstraints>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Dados de negocio"
       DTS:CreationName="STOCK:SEQUENCE"
       DTS:Description="Sequence Container"
@@ -5506,6 +5509,7 @@
       </DTS:Executables>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Fechar lote"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
@@ -5537,6 +5541,7 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Preparar"
       DTS:CreationName="STOCK:SEQUENCE"
       DTS:Description="Sequence Container"
@@ -5547,6 +5552,7 @@
       <DTS:Variables />
       <DTS:Executables>
         <DTS:Executable
+          DTS:DelayValidation="True"
           DTS:refId="Package\Preparar\Abrir lote"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"
@@ -5575,6 +5581,7 @@
       </DTS:Executables>
     </DTS:Executable>
     <DTS:Executable
+      DTS:DelayValidation="True"
       DTS:refId="Package\Tabelas de referencia"
       DTS:CreationName="STOCK:SEQUENCE"
       DTS:Description="Sequence Container"
